@@ -1,0 +1,419 @@
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Ornamento } from '../componentes/Ornamento'
+import {
+  CENARIO_SUGESTOES,
+  EMOCAO_SUGESTOES,
+  SIMBOLOS,
+} from '../dados'
+import {
+  carregarPerfil,
+  carregarSonhosProprios,
+  dataHoje,
+  salvarSonhoProprio,
+} from '../dadosLocal'
+import type { Personagem, Visibilidade } from '../tipos'
+
+export function Registrar() {
+  const navegar = useNavigate()
+  const perfil = carregarPerfil()
+
+  const [titulo, setTitulo] = useState('')
+  const [relato, setRelato] = useState('')
+  const [data, setData] = useState(dataHoje())
+  const [visibilidade, setVisibilidade] = useState<Visibilidade>('publico')
+  const [lucido, setLucido] = useState(false)
+  const [emocoes, setEmocoes] = useState<string[]>([])
+  const [novaEmocao, setNovaEmocao] = useState('')
+  const [personagens, setPersonagens] = useState<Personagem[]>([])
+  const [personagemNome, setPersonagemNome] = useState('')
+  const [personagemPapel, setPersonagemPapel] = useState('')
+  const [cenarios, setCenarios] = useState<string[]>([])
+  const [novoCenario, setNovoCenario] = useState('')
+  const [simbolos, setSimbolos] = useState<string[]>([])
+  const [registroFeito, setRegistroFeito] = useState<string | null>(null)
+
+  const podeRegistrar =
+    titulo.trim().length > 0 && relato.trim().length > 0 && Boolean(perfil)
+
+  const simbolosSelecionados = useMemo(
+    () =>
+      simbolos
+        .map((id) => SIMBOLOS.find((s) => s.id === id))
+        .filter((s): s is NonNullable<typeof s> => Boolean(s)),
+    [simbolos],
+  )
+
+  function alternarEmocao(nome: string) {
+    setEmocoes((atual) =>
+      atual.includes(nome)
+        ? atual.filter((e) => e !== nome)
+        : [...atual, nome],
+    )
+  }
+
+  function alternarSimbolo(id: string) {
+    setSimbolos((atual) =>
+      atual.includes(id) ? atual.filter((s) => s !== id) : [...atual, id],
+    )
+  }
+
+  function addEmocao() {
+    const nome = novaEmocao.trim().toLowerCase()
+    if (!nome || emocoes.includes(nome)) return
+    setEmocoes([...emocoes, nome])
+    setNovaEmocao('')
+  }
+
+  function addPersonagem() {
+    const nome = personagemNome.trim()
+    if (!nome) return
+    setPersonagens([...personagens, { nome, papel: personagemPapel.trim() }])
+    setPersonagemNome('')
+    setPersonagemPapel('')
+  }
+
+  function addCenario() {
+    const nome = novoCenario.trim()
+    if (!nome || cenarios.includes(nome)) return
+    setCenarios([...cenarios, nome])
+    setNovoCenario('')
+  }
+
+  function registrar() {
+    if (!podeRegistrar || !perfil) return
+    const id = `p-${Date.now().toString(36)}`
+    const agora = new Date().toISOString()
+    salvarSonhoProprio(
+      {
+        id,
+        titulo: titulo.trim(),
+        relato: relato,
+        data,
+        registradoEm: agora,
+        autor: perfil.pseudonimo,
+        visibilidade,
+        emocoes,
+        personagens,
+        cenarios,
+        simbolos,
+        lucido,
+      },
+      carregarSonhosProprios(),
+    )
+    setRegistroFeito(id)
+  }
+
+  if (registroFeito) {
+    return (
+      <div className="confirmacao">
+        <Ornamento>✶</Ornamento>
+        <h2>Sonho confiado ao Arquivo</h2>
+        <p className="subtitulo" style={{ margin: 0 }}>
+          O relato foi guardado exatamente como foi escrito. Você pode vê-lo no
+          seu detalhe agora — se for privado, só você o encontrará.
+        </p>
+        <div className="form-acoes" style={{ justifyContent: 'center' }}>
+          <button
+            type="button"
+            className="btn-fantasma"
+            onClick={() => navegar('/')}
+          >
+            Ir ao Arquivo
+          </button>
+          <button
+            type="button"
+            className="btn-principal"
+            onClick={() => navegar(`/sonho/${registroFeito}`)}
+          >
+            Ver o sonho
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      <section className="visao-cab">
+        <span className="antetitulo">Registrar uma experiência onírica</span>
+        <h1>Registrar</h1>
+        <p className="subtitulo">
+          Escreva o sonho como você o lembra. O relato original é preservado
+          sem alterações — comentários e interpretações ficam sempre separados.
+        </p>
+      </section>
+
+      {!perfil && (
+        <p className="aviso-privado" style={{ textAlign: 'center' }}>
+          Escolha um pseudônimo no topo da página para poder registrar sonhos.
+        </p>
+      )}
+
+      <form
+        className="form-sonho"
+        onSubmit={(e) => {
+          e.preventDefault()
+          registrar()
+        }}
+      >
+        <div className="campo">
+          <label htmlFor="titulo">Título</label>
+          <input
+            id="titulo"
+            value={titulo}
+            onChange={(e) => setTitulo(e.target.value)}
+            placeholder="Um nome para o sonho"
+            maxLength={120}
+          />
+        </div>
+
+        <div className="campo">
+          <label htmlFor="relato">Relato original</label>
+          <textarea
+            id="relato"
+            value={relato}
+            onChange={(e) => setRelato(e.target.value)}
+            placeholder="Conte o sonho com as suas palavras…"
+          />
+          <span className="ajuda">
+            O texto será preservado exatamente como está aqui.
+          </span>
+        </div>
+
+        <div className="linha-duo">
+          <div className="campo">
+            <label htmlFor="data">Data do sonho</label>
+            <input
+              id="data"
+              type="date"
+              value={data}
+              max={dataHoje()}
+              onChange={(e) => setData(e.target.value)}
+            />
+          </div>
+          <div className="campo">
+            <label>Visibilidade</label>
+            <div className="chave-visibilidade">
+              <button
+                type="button"
+                className={`filtro${visibilidade === 'publico' ? ' ativo' : ''}`}
+                onClick={() => setVisibilidade('publico')}
+              >
+                Público
+              </button>
+              <button
+                type="button"
+                className={`filtro${visibilidade === 'privado' ? ' ativo' : ''}`}
+                onClick={() => setVisibilidade('privado')}
+              >
+                Privado
+              </button>
+            </div>
+            {visibilidade === 'privado' && (
+              <span className="ajuda">
+                Sonhos privados ficam no seu registro local e não aparecem no
+                Arquivo público.
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="campo">
+          <label>Emoções do sonho</label>
+          <div className="etiquetas">
+            {[...new Set([...EMOCAO_SUGESTOES, ...emocoes])].map((nome) => (
+              <button
+                key={nome}
+                type="button"
+                className={`etiqueta${emocoes.includes(nome) ? ' ativa' : ''}`}
+                onClick={() => alternarEmocao(nome)}
+              >
+                {nome}
+              </button>
+            ))}
+          </div>
+          <div className="sugestao-linha">
+            <input
+              value={novaEmocao}
+              onChange={(e) => setNovaEmocao(e.target.value)}
+              placeholder="Outra emoção…"
+              maxLength={40}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  addEmocao()
+                }
+              }}
+            />
+            <button
+              type="button"
+              className="btn-add"
+              onClick={addEmocao}
+              disabled={!novaEmocao.trim()}
+            >
+              Adicionar
+            </button>
+          </div>
+        </div>
+
+        <div className="campo">
+          <label>Personagens</label>
+          {personagens.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {personagens.map((p, i) => (
+                <div key={`${p.nome}-${i}`} className="lista-item">
+                  <span>
+                    {p.nome}
+                    {p.papel ? <small> — {p.papel}</small> : null}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Remover ${p.nome}`}
+                    onClick={() =>
+                      setPersonagens(
+                        personagens.filter((_, j) => j !== i),
+                      )
+                    }
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <span className="lista-vazia">
+              Nenhum personagem adicionado — opcional.
+            </span>
+          )}
+          <div className="linha-duo">
+            <input
+              value={personagemNome}
+              onChange={(e) => setPersonagemNome(e.target.value)}
+              placeholder="Quem apareceu?"
+              maxLength={60}
+            />
+            <input
+              value={personagemPapel}
+              onChange={(e) => setPersonagemPapel(e.target.value)}
+              placeholder="Papel no sonho (opcional)"
+              maxLength={60}
+            />
+          </div>
+          <button
+            type="button"
+            className="btn-add"
+            onClick={addPersonagem}
+            disabled={!personagemNome.trim()}
+            style={{ alignSelf: 'flex-start' }}
+          >
+            Adicionar personagem
+          </button>
+        </div>
+
+        <div className="campo">
+          <label>Cenários</label>
+          <div className="etiquetas">
+            {[...new Set([...CENARIO_SUGESTOES, ...cenarios])].map((nome) => (
+              <button
+                key={nome}
+                type="button"
+                className={`etiqueta${cenarios.includes(nome) ? ' ativa' : ''}`}
+                onClick={() =>
+                  setCenarios((atual) =>
+                    atual.includes(nome)
+                      ? atual.filter((c) => c !== nome)
+                      : [...atual, nome],
+                  )
+                }
+              >
+                {nome}
+              </button>
+            ))}
+          </div>
+          <div className="sugestao-linha">
+            <input
+              value={novoCenario}
+              onChange={(e) => setNovoCenario(e.target.value)}
+              placeholder="Outro cenário…"
+              maxLength={60}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  addCenario()
+                }
+              }}
+            />
+            <button
+              type="button"
+              className="btn-add"
+              onClick={addCenario}
+              disabled={!novoCenario.trim()}
+            >
+              Adicionar
+            </button>
+          </div>
+        </div>
+
+        <div className="campo">
+          <label>Símbolos presentes</label>
+          <div className="etiquetas">
+            {SIMBOLOS.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`etiqueta${simbolos.includes(s.id) ? ' ativa' : ''}`}
+                onClick={() => alternarSimbolo(s.id)}
+                title={s.nota}
+              >
+                {s.nome}
+              </button>
+            ))}
+          </div>
+          {simbolosSelecionados.length > 0 && (
+            <div className="pilares">
+              {simbolosSelecionados.map((s) => (
+                <div key={s.id} className="pilar">
+                  <em>{s.nome}</em>
+                  <small>{s.significados.join(' · ')}</small>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="campo">
+          <label>Qualidade do sonho</label>
+          <button
+            type="button"
+            className={`etiqueta${lucido ? ' ativa' : ''}`}
+            onClick={() => setLucido(!lucido)}
+            style={{ alignSelf: 'flex-start' }}
+          >
+            Sonho lúcido
+          </button>
+        </div>
+
+        <div className="form-acoes">
+          <button
+            type="button"
+            className="btn-fantasma"
+            onClick={() => navegar('/')}
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            className="btn-principal"
+            onClick={registrar}
+            disabled={!podeRegistrar}
+          >
+            Registrar sonho
+          </button>
+        </div>
+      </form>
+
+      <Ornamento />
+    </>
+  )
+}

@@ -1,0 +1,47 @@
+import { useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { Cabecalho } from './componentes/Cabecalho'
+import { Arquivo } from './visoes/Arquivo'
+import { Registrar } from './visoes/Registrar'
+import { Atlas } from './visoes/Atlas'
+import { DetalheSonho } from './visoes/DetalheSonho'
+import './app.css'
+
+function RolarTopo() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+function Rodape() {
+  return (
+    <footer className="rodape">
+      <span>ARQUIVO ONÍRICO</span>
+      <span className="rodape-nota">
+        Os relatos são preservados como foram escritos. As interpretações
+        pertencem a quem as assina.
+      </span>
+    </footer>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <RolarTopo />
+      <Cabecalho />
+      <main className="conteudo">
+        <Routes>
+          <Route path="/" element={<Arquivo />} />
+          <Route path="/registrar" element={<Registrar />} />
+          <Route path="/atlas" element={<Atlas />} />
+          <Route path="/sonho/:id" element={<DetalheSonho />} />
+          <Route path="*" element={<Arquivo />} />
+        </Routes>
+      </main>
+      <Rodape />
+    </BrowserRouter>
+  )
+}
