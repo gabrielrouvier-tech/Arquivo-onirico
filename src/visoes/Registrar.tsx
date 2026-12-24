@@ -13,6 +13,7 @@ import {
   salvarSonhoProprio,
 } from '../dadosLocal'
 import type { Personagem, Visibilidade } from '../tipos'
+import { salvarSonhoSupabase } from '../sonhosSupabase'
 
 export function Registrar() {
   const navegar = useNavigate()
@@ -80,29 +81,44 @@ export function Registrar() {
     setNovoCenario('')
   }
 
-  function registrar() {
-    if (!podeRegistrar || !perfil) return
-    const id = `p-${Date.now().toString(36)}`
-    const agora = new Date().toISOString()
-    salvarSonhoProprio(
-      {
-        id,
-        titulo: titulo.trim(),
-        relato: relato,
-        data,
-        registradoEm: agora,
-        autor: perfil.pseudonimo,
-        visibilidade,
-        emocoes,
-        personagens,
-        cenarios,
-        simbolos,
-        lucido,
-      },
-      carregarSonhosProprios(),
-    )
-    setRegistroFeito(id)
+async function registrar() {
+  if (!podeRegistrar || !perfil) return
+
+  const agora = new Date().toISOString()
+
+  const sonho = {
+    titulo: titulo.trim(),
+    relato,
+    data,
+    registradoEm: agora,
+    autor: perfil.pseudonimo,
+    visibilidade,
+    emocoes,
+    personagens,
+    cenarios,
+    simbolos,
+    lucido,
   }
+
+  try {
+    if (visibilidade === 'publico') {
+      const id = await salvarSonhoSupabase(sonho)
+      setRegistroFeito(id)
+    } else {
+      const id = `p-${Date.now().toString(36)}`
+
+      salvarSonhoProprio(
+        { ...sonho, id },
+        carregarSonhosProprios(),
+      )
+
+      setRegistroFeito(id)
+    }
+  } catch (erro) {
+    console.error('Erro ao registrar sonho:', erro)
+    alert('Não foi possível salvar o sonho. Tente novamente.')
+  }
+}
 
   if (registroFeito) {
     return (
