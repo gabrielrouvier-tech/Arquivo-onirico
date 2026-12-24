@@ -116,7 +116,7 @@ async function registrar() {
     }
   } catch (erro) {
     console.error('Erro ao registrar sonho:', erro)
-    alert('Não foi possível salvar o sonho. Tente novamente.')
+    alert(JSON.stringify(erro))
   }
 }
 
