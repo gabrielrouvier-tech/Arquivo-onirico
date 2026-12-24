@@ -343,63 +343,28 @@ async function registrar() {
             Adicionar personagem
           </button>
         </div>
-
-<div className="campo">
-  <label>Símbolos presentes</label>
-
-  <div className="etiquetas">
-    {SIMBOLOS.map((s) => (
-      <button
-        key={s.id}
-        type="button"
-        className={`etiqueta${simbolos.includes(s.id) ? ' ativa' : ''}`}
-        onClick={() => alternarSimbolo(s.id)}
-        title={s.nota}
-      >
-        {s.nome}
-      </button>
-    ))}
-  </div>
-
-  <div className="sugestao-linha">
-    <input
-      value={novoSimbolo}
-      onChange={(e) => setNovoSimbolo(e.target.value)}
-      placeholder="Escreva outro símbolo..."
-    />
-    <button
-      type="button"
-      className="btn-add"
-      onClick={addSimbolo}
-    >
-      Adicionar
-    </button>
-  </div>
-
-  {simbolosSelecionados.length > 0 && (
-    <div className="pilares">
-      {simbolosSelecionados.map((s) => (
-        <div key={s.id} className="pilar">
-          <em>{s.nome}</em>
-          <small>{s.significados.join(' · ')}</small>
-        </div>
-      ))}
-    </div>
-  )}
-
-  {simbolos
-    .filter((id) => !SIMBOLOS.some((s) => s.id === id))
-    .map((nome) => (
-      <div key={nome} className="pilar">
-        <em>{nome}</em>
-      </div>
-    ))}
-</div>
-
+ 
+        <div className="campo">
+          <label>Cenários</label>
+          <div className="etiquetas">
+            {CENARIO_SUGESTOES.map((nome) => (
+              <button
+                key={nome}
+                type="button"
+                className={`etiqueta${cenarios.includes(nome) ? ' ativa' : ''}`}
+                onClick={() =>
+                  setCenarios((atual) =>
+                    atual.includes(nome)
+                      ? atual.filter((c) => c !== nome)
+                      : [...atual, nome],
+                  )
+                }
+              >
                 {nome}
               </button>
             ))}
           </div>
+
           <div className="sugestao-linha">
             <input
               value={novoCenario}
@@ -426,21 +391,8 @@ async function registrar() {
 
         <div className="campo">
           <label>Símbolos presentes</label>
+
           <div className="etiquetas">
-            <div className="sugestao-linha">
-  <input
-    value={novoSimbolo}
-    onChange={(e) => setNovoSimbolo(e.target.value)}
-    placeholder="Escreva outro símbolo..."
-  />
-  <button
-    type="button"
-    className="btn-add"
-    onClick={addSimbolo}
-  >
-    Adicionar
-  </button>
-</div>
             {SIMBOLOS.map((s) => (
               <button
                 key={s.id}
@@ -453,6 +405,22 @@ async function registrar() {
               </button>
             ))}
           </div>
+
+          <div className="sugestao-linha">
+            <input
+              value={novoSimbolo}
+              onChange={(e) => setNovoSimbolo(e.target.value)}
+              placeholder="Escreva outro símbolo..."
+            />
+            <button
+              type="button"
+              className="btn-add"
+              onClick={addSimbolo}
+            >
+              Adicionar
+            </button>
+          </div>
+
           {simbolosSelecionados.length > 0 && (
             <div className="pilares">
               {simbolosSelecionados.map((s) => (
@@ -463,6 +431,14 @@ async function registrar() {
               ))}
             </div>
           )}
+
+          {simbolos
+            .filter((id) => !SIMBOLOS.some((s) => s.id === id))
+            .map((nome) => (
+              <div key={nome} className="pilar">
+                <em>{nome}</em>
+              </div>
+            ))}
         </div>
 
         <div className="campo">
