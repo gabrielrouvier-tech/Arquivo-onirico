@@ -1,5 +1,13 @@
+
 import { supabase } from './supabase'
-import type { Sonho } from './tipos'
+import type { Sonho, Comentario, Interpretacao } from './tipos'
+
+function validarSonhoId(sonhoId: string) {
+  if (!/^\d+$/.test(sonhoId)) {
+    throw new Error('Este sonho não possui um ID válido no banco de dados.')
+  }
+  return sonhoId
+}
 
 export async function salvarSonhoSupabase(sonho: Omit<Sonho, 'id'>) {
   const { data, error } = await supabase
@@ -22,7 +30,7 @@ export async function salvarSonhoSupabase(sonho: Omit<Sonho, 'id'>) {
 
   if (error) throw error
 
-return String(data.id)
+  return String(data.id)
 }
 
 export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
@@ -35,7 +43,7 @@ export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
   if (error) throw error
 
   return (data ?? []).map((row: any) => ({
-  id: String(row.id),
+    id: String(row.id),
     titulo: row.titulo,
     relato: row.relato,
     data: row.data,
@@ -48,4 +56,99 @@ export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
     simbolos: row.simbolos ?? [],
     lucido: row.lucido ?? false,
   }))
+}
+
+export async function carregarComentariosSupabase(
+  sonhoId: string,
+): Promise<Comentario[]> {
+  const { data, error } = await supabase
+    .from('comentarios')
+    .select('*')
+    .eq('sonho_id', validarSonhoId(sonhoId))
+    .order('criado_em', { ascending: true })
+
+  if (error) throw error
+
+  return (data ?? []).map((row: any) => ({
+    id: String(row.id),
+    sonhoId: String(row.sonho_id),
+    autor: row.autor,
+    quando: row.criado_em,
+    texto: row.conteudo,
+  }))
+}
+
+export async function salvarComentarioSupabase(
+  sonhoId: string,
+  autor: string,
+  texto: string,
+): Promise<Comentario> {
+  const { data, error } = await supabase
+    .from('comentarios')
+    .insert({
+      sonho_id: validarSonhoId(sonhoId),
+      autor,
+      conteudo: texto,
+    })
+    .select('*')
+    .single()
+
+  if (error) throw error
+
+  return {
+    id: String(data.id),
+    sonhoId: String(data.sonho_id),
+    autor: data.autor,
+    quando: data.criado_em,
+    texto: data.conteudo,
+  }
+}
+
+export async function carregarInterpretacoesSupabase(
+  sonhoId: string,
+): Promise<Interpretacao[]> {
+  const { data, error } = await supabase
+    .from('interpretacoes')
+    .select('*')
+    .eq('sonho_id', validarSonhoId(sonhoId))
+    .order('criado_em', { ascending: true })
+
+  if (error) throw error
+
+  return (data ?? []).map((row: any) => ({
+    id: String(row.id),
+    sonhoId: String(row.sonho_id),
+    autor: row.autor,
+    quando: row.criado_em,
+    escola: 'livre',
+    texto: row.conteudo,
+  }))
+}
+
+export async function salvarInterpretacaoSupabase(
+  sonhoId: string,
+  autor: string,
+  texto: string,
+): Promise<Interpretacao> {
+  const { data, error } = await supabase
+    .from('interpretacoes')
+    .insert({
+      sonho_id: validarSonhoId(sonhoId),
+      autor,
+      tipo: 'livre',
+      conteudo: texto,
+    })
+    .select('*')
+    .single()
+
+  if (error) throw error
+
+  return {
+    id: String(data.id),
+    sonhoId: String(data.sonho_id),
+    autor: data.autor,
+    quando: data.criado_em,
+    escola: 'livre',
+    texto: data.conteudo,
+  }
 }
