@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Ornamento } from '../componentes/Ornamento'
@@ -7,9 +8,20 @@ import {
   SIMBOLOS,
   SONHOS,
 } from '../dados'
-import { carregarPerfil, carregarSonhosProprios, formatarData } from '../dadosLocal'
+import {
+  carregarPerfil,
+  carregarSonhosProprios,
+  formatarData,
+} from '../dadosLocal'
 import type { Comentario, Interpretacao, Sonho } from '../tipos'
-import { carregarSonhosPublicosSupabase } from '../sonhosSupabase'
+import {
+  carregarSonhosPublicosSupabase,
+  carregarComentariosSupabase,
+  salvarComentarioSupabase,
+  carregarInterpretacoesSupabase,
+  salvarInterpretacaoSupabase,
+} from '../sonhosSupabase'
+
 function formatarQuando(iso: string): string {
   return new Date(iso).toLocaleDateString('pt-BR', {
     day: '2-digit',
@@ -23,110 +35,163 @@ export function DetalheSonho() {
   const navegar = useNavigate()
   const perfil = carregarPerfil()
 
-  const [comentarios, setComentarios] = useState<Comentario[]>(COMENTARIOS)
-  const [interpretacoes, setInterpretacoes] = useState<Interpretacao[]>(INTERPRETACOES)
+  const [comentarios, setComentarios] = useState<Comentario[]>([])
+  const [interpretacoes, setInterpretacoes] = useState<Interpretacao[]>([])
   const [novoComentario, setNovoComentario] = useState('')
   const [novaInterpretacao, setNovaInterpretacao] = useState('')
-  const [escola, setEscola] = useState('livre')
   const [aba, setAba] = useState<'comentarios' | 'interpretacoes'>('comentarios')
+  const [salvando, setSalvando] = useState(false)
 
-const sonhoLocal: Sonho | undefined = useMemo(() => {
-  const demonstrativo = SONHOS.find((s) => s.id === id)
-  if (demonstrativo) return demonstrativo
-  return carregarSonhosProprios().find((s) => s.id === id)
-}, [id])
+  const sonhoLocal: Sonho | undefined = useMemo(() => {
+    const demonstrativo = SONHOS.find((s) => s.id === id)
+    if (demonstrativo) return demonstrativo
+    return carregarSonhosProprios().find((s) => s.id === id)
+  }, [id])
 
-const [sonhoRemoto, setSonhoRemoto] = useState<Sonho | undefined>()
-const [carregandoSonho, setCarregandoSonho] = useState(true)
+  const [sonhoRemoto, setSonhoRemoto] = useState<Sonho | undefined>()
+  const [carregandoSonho, setCarregandoSonho] = useState(true)
 
-useEffect(() => {
-  let ativo = true
+  useEffect(() => {
+    let ativo = true
 
-  setCarregandoSonho(true)
+    setCarregandoSonho(true)
+    setSonhoRemoto(undefined)
 
-  carregarSonhosPublicosSupabase()
-    .then((sonhos) => {
-      if (ativo) setSonhoRemoto(sonhos.find((s) => s.id === id))
-    })
-    .catch((erro) => console.error('Erro ao buscar sonho:', erro))
-    .finally(() => {
-      if (ativo) setCarregandoSonho(false)
-    })
+    carregarSonhosPublicosSupabase()
+      .then((sonhos) => {
+        if (ativo) setSonhoRemoto(sonhos.find((s) => s.id === id))
+      })
+      .catch((erro) => console.error('Erro ao buscar sonho:', erro))
+      .finally(() => {
+        if (ativo) setCarregandoSonho(false)
+      })
 
-  return () => {
-    ativo = false
+    return () => {
+      ativo = false
+    }
+  }, [id])
+
+  const sonho = sonhoLocal ?? sonhoRemoto
+  const ehSonhoRemoto = Boolean(
+    sonhoRemoto && sonho && sonhoRemoto.id === sonho.id,
+  )
+
+  useEffect(() => {
+    if (!ehSonhoRemoto || !sonhoRemoto) return
+
+    let ativo = true
+
+    setComentarios([])
+    setInterpretacoes([])
+
+    Promise.all([
+      carregarComentariosSupabase(sonhoRemoto.id),
+      carregarInterpretacoesSupabase(sonhoRemoto.id),
+    ])
+      .then(([listaComentarios, listaInterpretacoes]) => {
+        if (!ativo) return
+        setComentarios(listaComentarios)
+        setInterpretacoes(listaInterpretacoes)
+      })
+      .catch((erro) => {
+        console.error('Erro ao carregar discussões:', erro)
+        if (ativo) {
+          alert('Não foi possível carregar os comentários e interpretações.')
+        }
+      })
+
+    return () => {
+      ativo = false
+    }
+  }, [ehSonhoRemoto, sonhoRemoto?.id])
+
+  if (!sonho && carregandoSonho) {
+    return (
+      <div className="vazio">
+        <p>Buscando sonho no Arquivo...</p>
+      </div>
+    )
   }
-}, [id])
 
-const sonho = sonhoLocal ?? sonhoRemoto
-
- if (!sonho && carregandoSonho) {
-  return (
-    <div className="vazio">
-      <p>Buscando sonho no Arquivo...</p>
-    </div>
-  )
-}
-
-if (!sonho) {
-  return (
-    <div className="vazio">
-      <p>Este sonho não se encontra no Arquivo.</p>
-      <button
-        type="button"
-        className="btn-fantasma"
-        style={{ marginTop: 16 }}
-        onClick={() => navegar('/')}
-      >
-        Voltar ao Arquivo
-      </button>
-    </div>
-  )
-}
+  if (!sonho) {
+    return (
+      <div className="vazio">
+        <p>Este sonho não se encontra no Arquivo.</p>
+        <button
+          type="button"
+          className="btn-fantasma"
+          style={{ marginTop: 16 }}
+          onClick={() => navegar('/')}
+        >
+          Voltar ao Arquivo
+        </button>
+      </div>
+    )
+  }
 
   const sonhoId = sonho.id
 
-    const nomesSimbolos = sonho.simbolos.map(
-    (sid) => SIMBOLOS.find((s) => s.id === sid)?.nome ?? sid
+  const nomesSimbolos = sonho.simbolos.map(
+    (sid) => SIMBOLOS.find((s) => s.id === sid)?.nome ?? sid,
   )
-  const comentariosDoSonho = comentarios
+
+  const comentariosFonte = ehSonhoRemoto ? comentarios : COMENTARIOS
+  const interpretacoesFonte = ehSonhoRemoto
+    ? interpretacoes
+    : INTERPRETACOES
+
+  const comentariosDoSonho = comentariosFonte
     .filter((c) => c.sonhoId === sonhoId)
     .sort((a, b) => a.quando.localeCompare(b.quando))
-  const interpretacoesDoSonho = interpretacoes
+
+  const interpretacoesDoSonho = interpretacoesFonte
     .filter((i) => i.sonhoId === sonhoId)
     .sort((a, b) => a.quando.localeCompare(b.quando))
 
-  function publicarComentario() {
+  async function publicarComentario() {
     const texto = novoComentario.trim()
-    if (!texto || !perfil) return
-    setComentarios((atual) => [
-      ...atual,
-      {
-        id: `c-${Date.now().toString(36)}`,
-        sonhoId: sonhoId,
-        autor: perfil.pseudonimo,
-        quando: new Date().toISOString(),
+    if (!texto || !perfil || !ehSonhoRemoto || salvando) return
+
+    setSalvando(true)
+
+    try {
+      const comentario = await salvarComentarioSupabase(
+        sonhoId,
+        perfil.pseudonimo,
         texto,
-      },
-    ])
-    setNovoComentario('')
+      )
+
+      setComentarios((atual) => [...atual, comentario])
+      setNovoComentario('')
+    } catch (erro) {
+      console.error('Erro ao publicar comentário:', erro)
+      alert('Não foi possível publicar o comentário. Tente novamente.')
+    } finally {
+      setSalvando(false)
+    }
   }
 
-  function publicarInterpretacao() {
+  async function publicarInterpretacao() {
     const texto = novaInterpretacao.trim()
-    if (!texto || !perfil) return
-    setInterpretacoes((atual) => [
-      ...atual,
-      {
-        id: `i-${Date.now().toString(36)}`,
-        sonhoId: sonhoId,
-        autor: perfil.pseudonimo,
-        quando: new Date().toISOString(),
-        escola,
+    if (!texto || !perfil || !ehSonhoRemoto || salvando) return
+
+    setSalvando(true)
+
+    try {
+      const interpretacao = await salvarInterpretacaoSupabase(
+        sonhoId,
+        perfil.pseudonimo,
         texto,
-      },
-    ])
-    setNovaInterpretacao('')
+      )
+
+      setInterpretacoes((atual) => [...atual, interpretacao])
+      setNovaInterpretacao('')
+    } catch (erro) {
+      console.error('Erro ao publicar interpretação:', erro)
+      alert('Não foi possível publicar a interpretação. Tente novamente.')
+    } finally {
+      setSalvando(false)
+    }
   }
 
   const semPseudonimo = !perfil
@@ -137,7 +202,9 @@ if (!sonho) {
         <button type="button" className="voltar" onClick={() => navegar('/')}>
           ← Voltar ao Arquivo
         </button>
+
         <h1>{sonho.titulo}</h1>
+
         <div className="detalhe-meta">
           <span className="lacre">
             {sonho.visibilidade === 'publico' ? 'Público' : 'Privado'}
@@ -164,12 +231,14 @@ if (!sonho) {
               <em>{sonho.emocoes.join(' · ')}</em>
             </div>
           )}
+
           {nomesSimbolos.length > 0 && (
             <div className="pilar">
               <small>Símbolos</small>
               <em>{nomesSimbolos.join(' · ')}</em>
             </div>
           )}
+
           {sonho.personagens.length > 0 && (
             <div className="pilar">
               <small>Personagens</small>
@@ -180,6 +249,7 @@ if (!sonho) {
               </em>
             </div>
           )}
+
           {sonho.cenarios.length > 0 && (
             <div className="pilar">
               <small>Cenários</small>
@@ -200,6 +270,7 @@ if (!sonho) {
           >
             Comentários ({comentariosDoSonho.length})
           </button>
+
           <button
             type="button"
             className={`filtro${aba === 'interpretacoes' ? ' ativo' : ''}`}
@@ -214,10 +285,11 @@ if (!sonho) {
             <div className="fio">
               {comentariosDoSonho.length === 0 && (
                 <p className="lista-vazia">
-                  Ainda sem comentários. O primeiro contato com um sonho costuma
-                  dizer menos sobre ele e mais sobre quem o lê.
+                  Ainda sem comentários. O primeiro contato com um sonho
+                  costuma dizer menos sobre ele e mais sobre quem o lê.
                 </p>
               )}
+
               {comentariosDoSonho.map((c) => (
                 <div key={c.id} className="mensagem">
                   <div className="mensagem-cab">
@@ -228,6 +300,7 @@ if (!sonho) {
                 </div>
               ))}
             </div>
+
             <div className="nova-mensagem">
               <textarea
                 value={novoComentario}
@@ -235,18 +308,29 @@ if (!sonho) {
                 placeholder="Comente o sonho — sem explicá-lo. Reações, ressonâncias, memórias que ele desperta…"
                 maxLength={2000}
               />
+
               <div className="linha">
                 <span className="lista-vazia">
-                  {perfil ? `Como ${perfil.pseudonimo}` : 'Escolha um pseudônimo no topo para comentar'}
+                  {!perfil
+                    ? 'Escolha um pseudônimo no topo para comentar'
+                    : !ehSonhoRemoto
+                      ? 'Comentários permanentes disponíveis em sonhos públicos cadastrados'
+                      : `Como ${perfil.pseudonimo}`}
                 </span>
+
                 <button
                   type="button"
                   className="btn-principal"
                   style={{ marginLeft: 'auto' }}
                   onClick={publicarComentario}
-                  disabled={!novoComentario.trim() || semPseudonimo}
+                  disabled={
+                    !novoComentario.trim() ||
+                    semPseudonimo ||
+                    !ehSonhoRemoto ||
+                    salvando
+                  }
                 >
-                  Publicar
+                  {salvando ? 'Salvando...' : 'Publicar'}
                 </button>
               </div>
             </div>
@@ -256,57 +340,56 @@ if (!sonho) {
             <div className="fio">
               {interpretacoesDoSonho.length === 0 && (
                 <p className="lista-vazia">
-                  Nenhuma interpretação ainda. Lembre-se: a interpretação
-                  pertence a quem a assina, e nunca substitui o relato.
+                  Nenhuma interpretação ainda. Cada leitura pertence a quem a
+                  assina e nunca substitui o relato original.
                 </p>
               )}
+
               {interpretacoesDoSonho.map((i) => (
                 <div key={i.id} className="mensagem interpretacao-mensagem">
                   <div className="mensagem-cab">
-                    <span className="quem">
-                      {i.autor}{' '}
-                      <span className="escola" style={{ marginLeft: 8 }}>
-                        {i.escola}
-                      </span>
+                    <span className="quem">{i.autor}</span>
+                    <span className="escola" style={{ marginLeft: 8 }}>
+                      Interpretação livre
                     </span>
                     <span className="quando">{formatarQuando(i.quando)}</span>
                   </div>
+
                   <p>{i.texto}</p>
                 </div>
               ))}
             </div>
+
             <div className="nova-mensagem">
               <textarea
                 value={novaInterpretacao}
                 onChange={(e) => setNovaInterpretacao(e.target.value)}
-                placeholder="Proponha uma leitura do sonho — uma hipótese, uma tradição, um fio de sentido…"
+                placeholder="Compartilhe sua interpretação livre — associações, imagens, sensações ou hipóteses que o sonho desperta…"
                 maxLength={3000}
               />
+
               <div className="linha">
-                <select
-                  value={escola}
-                  onChange={(e) => setEscola(e.target.value)}
-                  aria-label="Escola de interpretação"
-                >
-                  {['junguiana', 'freudiana', 'fenomenológica', 'gestalt', 'livre'].map(
-                    (e) => (
-                      <option key={e} value={e}>
-                        {e}
-                      </option>
-                    ),
-                  )}
-                </select>
                 <span className="lista-vazia">
-                  {perfil ? `Como ${perfil.pseudonimo}` : 'Escolha um pseudônimo no topo para interpretar'}
+                  {!perfil
+                    ? 'Escolha um pseudônimo no topo para interpretar'
+                    : !ehSonhoRemoto
+                      ? 'Interpretações permanentes disponíveis em sonhos públicos cadastrados'
+                      : `Como ${perfil.pseudonimo}`}
                 </span>
+
                 <button
                   type="button"
                   className="btn-principal"
                   style={{ marginLeft: 'auto' }}
                   onClick={publicarInterpretacao}
-                  disabled={!novaInterpretacao.trim() || semPseudonimo}
+                  disabled={
+                    !novaInterpretacao.trim() ||
+                    semPseudonimo ||
+                    !ehSonhoRemoto ||
+                    salvando
+                  }
                 >
-                  Publicar
+                  {salvando ? 'Salvando...' : 'Publicar'}
                 </button>
               </div>
             </div>
