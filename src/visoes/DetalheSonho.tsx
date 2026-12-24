@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Ornamento } from '../componentes/Ornamento'
 import {
@@ -9,7 +9,7 @@ import {
 } from '../dados'
 import { carregarPerfil, carregarSonhosProprios, formatarData } from '../dadosLocal'
 import type { Comentario, Interpretacao, Sonho } from '../tipos'
-
+import { carregarSonhosPublicosSupabase } from '../sonhosSupabase'
 function formatarQuando(iso: string): string {
   return new Date(iso).toLocaleDateString('pt-BR', {
     day: '2-digit',
@@ -30,27 +30,59 @@ export function DetalheSonho() {
   const [escola, setEscola] = useState('livre')
   const [aba, setAba] = useState<'comentarios' | 'interpretacoes'>('comentarios')
 
-  const sonho: Sonho | undefined = useMemo(() => {
-    const demonstrativo = SONHOS.find((s) => s.id === id)
-    if (demonstrativo) return demonstrativo
-    return carregarSonhosProprios().find((s) => s.id === id)
-  }, [id])
+const sonhoLocal: Sonho | undefined = useMemo(() => {
+  const demonstrativo = SONHOS.find((s) => s.id === id)
+  if (demonstrativo) return demonstrativo
+  return carregarSonhosProprios().find((s) => s.id === id)
+}, [id])
 
-  if (!sonho) {
-    return (
-      <div className="vazio">
-        <p>Este sonho não se encontra no Arquivo.</p>
-        <button
-          type="button"
-          className="btn-fantasma"
-          style={{ marginTop: 16 }}
-          onClick={() => navegar('/')}
-        >
-          Voltar ao Arquivo
-        </button>
-      </div>
-    )
+const [sonhoRemoto, setSonhoRemoto] = useState<Sonho | undefined>()
+const [carregandoSonho, setCarregandoSonho] = useState(true)
+
+useEffect(() => {
+  let ativo = true
+
+  setCarregandoSonho(true)
+
+  carregarSonhosPublicosSupabase()
+    .then((sonhos) => {
+      if (ativo) setSonhoRemoto(sonhos.find((s) => s.id === id))
+    })
+    .catch((erro) => console.error('Erro ao buscar sonho:', erro))
+    .finally(() => {
+      if (ativo) setCarregandoSonho(false)
+    })
+
+  return () => {
+    ativo = false
   }
+}, [id])
+
+const sonho = sonhoLocal ?? sonhoRemoto
+
+ if (!sonho && carregandoSonho) {
+  return (
+    <div className="vazio">
+      <p>Buscando sonho no Arquivo...</p>
+    </div>
+  )
+}
+
+if (!sonho) {
+  return (
+    <div className="vazio">
+      <p>Este sonho não se encontra no Arquivo.</p>
+      <button
+        type="button"
+        className="btn-fantasma"
+        style={{ marginTop: 16 }}
+        onClick={() => navegar('/')}
+      >
+        Voltar ao Arquivo
+      </button>
+    </div>
+  )
+}
 
   const sonhoId = sonho.id
 
