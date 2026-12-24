@@ -86,10 +86,9 @@ if (!sonho) {
 
   const sonhoId = sonho.id
 
-  const nomesSimbolos = sonho.simbolos
-    .map((sid) => SIMBOLOS.find((s) => s.id === sid))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s))
-
+    const nomesSimbolos = sonho.simbolos.map(
+    (sid) => SIMBOLOS.find((s) => s.id === sid)?.nome ?? sid
+  )
   const comentariosDoSonho = comentarios
     .filter((c) => c.sonhoId === sonhoId)
     .sort((a, b) => a.quando.localeCompare(b.quando))
@@ -168,7 +167,7 @@ if (!sonho) {
           {nomesSimbolos.length > 0 && (
             <div className="pilar">
               <small>Símbolos</small>
-              <em>{nomesSimbolos.map((s) => s.nome).join(' · ')}</em>
+              <em>{nomesSimbolos.join(' · ')}</em>
             </div>
           )}
           {sonho.personagens.length > 0 && (
