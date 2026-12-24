@@ -22,7 +22,7 @@ export async function salvarSonhoSupabase(sonho: Omit<Sonho, 'id'>) {
 
   if (error) throw error
 
-  return data.id as string
+return String(data.id)
 }
 
 export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
@@ -35,7 +35,7 @@ export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
   if (error) throw error
 
   return (data ?? []).map((row: any) => ({
-    id: row.id,
+  id: String(row.id),
     titulo: row.titulo,
     relato: row.relato,
     data: row.data,
