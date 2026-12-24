@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Ornamento } from '../componentes/Ornamento'
 import { CartaoSonho } from '../componentes/CartaoSonho'
 import { SIMBOLOS, SONHOS } from '../dados'
 import { carregarSonhosProprios } from '../dadosLocal'
 import type { Sonho } from '../tipos'
+import { carregarSonhosPublicosSupabase } from '../sonhosSupabase'
 
 type FiltroData = 'todos' | '30d' | 'ano'
 type FiltroOrdem = 'recentes' | 'antigos' | 'autor'
@@ -16,9 +17,17 @@ export function Arquivo() {
   const [dataFiltro, setDataFiltro] = useState<FiltroData>('todos')
   const [ordem, setOrdem] = useState<FiltroOrdem>('recentes')
 
-  const sonhos = useMemo<Sonho[]>(() => {
-    return [...SONHOS, ...carregarSonhosProprios()]
-  }, [])
+  const [sonhosRemotos, setSonhosRemotos] = useState<Sonho[]>([])
+
+useEffect(() => {
+  carregarSonhosPublicosSupabase()
+    .then(setSonhosRemotos)
+    .catch((erro) => console.error('Erro ao carregar sonhos:', erro))
+}, [])
+
+const sonhos = useMemo<Sonho[]>(() => {
+  return [...SONHOS, ...carregarSonhosProprios(), ...sonhosRemotos]
+}, [sonhosRemotos])
 
   const contagemPorSimbolo = useMemo(() => {
     const mapa = new Map<string, number>()
