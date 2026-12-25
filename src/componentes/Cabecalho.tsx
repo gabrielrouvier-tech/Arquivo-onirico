@@ -118,9 +118,9 @@ export function Cabecalho() {
 
         <div style={{
           display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-          flexWrap: 'wrap',
+          flexDirection: 'column',
+          alignItems: 'flex-end',
+          gap: '3px',
         }}>
           <button
             type="button"
@@ -131,9 +131,7 @@ export function Cabecalho() {
             {carregando
               ? 'Carregando...'
               : conectado
-                ? pseudonimo
-                  ? `Conectado como ${pseudonimo}`
-                  : 'Configurar pseudônimo'
+                ? pseudonimo || 'Configurar pseudônimo'
                 : 'Entrar / Criar conta'}
           </button>
 
@@ -143,8 +141,9 @@ export function Cabecalho() {
               className="nav-item"
               onClick={sairDaConta}
               disabled={saindo}
+              style={{ fontSize: '0.8em' }}
             >
-              {saindo ? 'Saindo...' : 'Sair'}
+              {saindo ? 'Saindo...' : 'Sair da conta'}
             </button>
           )}
         </div>
