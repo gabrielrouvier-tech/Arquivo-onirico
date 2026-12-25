@@ -128,7 +128,7 @@ export function Conta() {
 
       if (error) throw error
 
-      setMensagem('Pseudônimo salvo. Sua conta está pronta.')
+      navegar('/')
     } catch (e) {
       setErro(
         e instanceof Error
@@ -245,7 +245,7 @@ export function Conta() {
                   className="btn-principal"
                   disabled={carregando || !pseudonimo.trim()}
                 >
-                  Salvar pseudônimo
+                  {carregando ? 'Salvando...' : 'Salvar pseudônimo'}
                 </button>
               </div>
             </>
