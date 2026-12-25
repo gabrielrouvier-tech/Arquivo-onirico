@@ -8,6 +8,7 @@ export function Cabecalho() {
   const [pseudonimo, setPseudonimo] = useState('')
   const [carregando, setCarregando] = useState(true)
   const [conectado, setConectado] = useState(false)
+  const [saindo, setSaindo] = useState(false)
 
   useEffect(() => {
     let ativo = true
@@ -51,13 +52,30 @@ export function Cabecalho() {
     }
   }, [])
 
+  async function sairDaConta() {
+    setSaindo(true)
+
+    const { error } = await supabase.auth.signOut()
+
+    setSaindo(false)
+
+    if (error) {
+      alert('Não foi possível sair da conta. Tente novamente.')
+      return
+    }
+
+    navegar('/conta')
+  }
+
   return (
     <header className="cabecalho">
       <div className="cabecalho-int">
-        <button className="marca" onClick={() => navegar('/')} type="button">
-          <span className="marca-sigla" aria-hidden="true">
-            AO
-          </span>
+        <button
+          className="marca"
+          onClick={() => navegar('/')}
+          type="button"
+        >
+          <span className="marca-sigla" aria-hidden="true">AO</span>
           <span className="marca-nome">
             Arquivo
             <strong>Onírico</strong>
@@ -65,9 +83,14 @@ export function Cabecalho() {
         </button>
 
         <nav className="nav">
-          <button type="button" onClick={() => navegar('/')} className="nav-item">
+          <button
+            type="button"
+            onClick={() => navegar('/')}
+            className="nav-item"
+          >
             Arquivo
           </button>
+
           <button
             type="button"
             onClick={() => navegar('/registrar')}
@@ -75,6 +98,7 @@ export function Cabecalho() {
           >
             Registrar
           </button>
+
           <button
             type="button"
             onClick={() => navegar('/meus-sonhos')}
@@ -82,6 +106,7 @@ export function Cabecalho() {
           >
             Meus sonhos
           </button>
+
           <button
             type="button"
             onClick={() => navegar('/atlas')}
@@ -91,20 +116,38 @@ export function Cabecalho() {
           </button>
         </nav>
 
-        <button
-          type="button"
-          className="pseudonimo"
-          onClick={() => navegar('/conta')}
-          title="Acessar minha conta"
-        >
-          {carregando
-            ? 'Carregando...'
-            : conectado
-              ? pseudonimo
-                ? `Conectado como ${pseudonimo}`
-                : 'Configurar pseudônimo'
-              : 'Entrar / Criar conta'}
-        </button>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          flexWrap: 'wrap',
+        }}>
+          <button
+            type="button"
+            className="pseudonimo"
+            onClick={() => navegar('/conta')}
+            title="Acessar minha conta"
+          >
+            {carregando
+              ? 'Carregando...'
+              : conectado
+                ? pseudonimo
+                  ? `Conectado como ${pseudonimo}`
+                  : 'Configurar pseudônimo'
+                : 'Entrar / Criar conta'}
+          </button>
+
+          {conectado && (
+            <button
+              type="button"
+              className="nav-item"
+              onClick={sairDaConta}
+              disabled={saindo}
+            >
+              {saindo ? 'Saindo...' : 'Sair'}
+            </button>
+          )}
+        </div>
       </div>
     </header>
   )
