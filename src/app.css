@@ -1057,3 +1057,76 @@
     transform: translateY(0);
   }
 }
+
+/* Organização das fichas do Atlas */
+
+.atlas-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin-top: 2rem;
+}
+
+.atlas-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.atlas-secao > .antetitulo {
+  margin-bottom: -0.5rem;
+}
+
+.atlas-secao h2 {
+  margin: 0;
+}
+
+.atlas-secao h3 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.atlas-detalhe {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.7rem 0;
+  border-bottom: 1px solid rgba(198, 184, 157, 0.2);
+}
+
+.atlas-detalhe p {
+  margin: 0;
+  line-height: 1.85;
+}
+
+.atlas-detalhe .antetitulo {
+  margin-top: 0.8rem;
+}
+
+.atlas-fonte {
+  display: block;
+  margin-top: 0.5rem;
+  color: #a99b83;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.atlas-polaridades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.atlas-polaridades span {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(198, 184, 157, 0.35);
+  border-radius: 30px;
+  color: #c6b89d;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+
+
