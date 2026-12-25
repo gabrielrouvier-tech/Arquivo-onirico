@@ -7,16 +7,37 @@ import { SIMBOLOS, SONHOS } from '../dados'
 import { carregarSonhosProprios } from '../dadosLocal'
 import type { Sonho } from '../tipos'
 import { carregarSonhosPublicosSupabase } from '../sonhosSupabase'
+import { supabase } from '../supabase'
+
+const ADMIN_USER_ID = '28bbe9d3-9e4f-47d6-8494-e3ba19c69ff0'
 
 export function Arquivo() {
   const navegar = useNavigate()
   const [busca, setBusca] = useState('')
   const [sonhosRemotos, setSonhosRemotos] = useState<Sonho[]>([])
+  const [usuarioId, setUsuarioId] = useState<string | null>(null)
+  const [excluindoId, setExcluindoId] = useState<string | null>(null)
+
+  const isAdmin = usuarioId === ADMIN_USER_ID
 
   useEffect(() => {
     carregarSonhosPublicosSupabase()
       .then(setSonhosRemotos)
       .catch((erro) => console.error('Erro ao carregar sonhos:', erro))
+
+    supabase.auth.getSession().then(({ data }) => {
+      setUsuarioId(data.session?.user.id ?? null)
+    })
+
+    const { data } = supabase.auth.onAuthStateChange(
+      (_evento, sessao) => {
+        setUsuarioId(sessao?.user.id ?? null)
+      },
+    )
+
+    return () => {
+      data.subscription.unsubscribe()
+    }
   }, [])
 
   const sonhos = useMemo<Sonho[]>(() => {
@@ -52,6 +73,33 @@ export function Arquivo() {
 
   function abrir(id: string) {
     navegar(`/sonho/${id}`)
+  }
+
+  async function excluirSonho(sonho: Sonho) {
+    const confirmar = window.confirm(
+      `Deseja realmente excluir o sonho "${sonho.titulo}" do Arquivo? Esta ação não poderá ser desfeita.`,
+    )
+
+    if (!confirmar) return
+
+    setExcluindoId(sonho.id)
+
+    const { error } = await supabase
+      .from('sonhos')
+      .delete()
+      .eq('id', Number(sonho.id))
+
+    setExcluindoId(null)
+
+    if (error) {
+      console.error('Erro ao excluir sonho:', error)
+      alert('Não foi possível excluir o sonho. Tente novamente.')
+      return
+    }
+
+    setSonhosRemotos((atuais) =>
+      atuais.filter((item) => item.id !== sonho.id),
+    )
   }
 
   return (
@@ -90,9 +138,33 @@ export function Arquivo() {
 
         {visiveis.length > 0 ? (
           <div className="grade-sonhos">
-            {visiveis.map((s) => (
-              <CartaoSonho key={s.id} sonho={s} onAbrir={abrir} />
-            ))}
+            {visiveis.map((s) => {
+              const sonhoRemoto = sonhosRemotos.some(
+                (remoto) =>
+                  remoto.id === s.id &&
+                  remoto.titulo === s.titulo &&
+                  remoto.data === s.data,
+              )
+
+              return (
+                <div key={s.id}>
+                  <CartaoSonho sonho={s} onAbrir={abrir} />
+
+                  {isAdmin && sonhoRemoto && (
+                    <button
+                      type="button"
+                      onClick={() => excluirSonho(s)}
+                      disabled={excluindoId === s.id}
+                      style={{ marginTop: '8px' }}
+                    >
+                      {excluindoId === s.id
+                        ? 'Excluindo...'
+                        : 'Excluir sonho do Arquivo'}
+                    </button>
+                  )}
+                </div>
+              )
+            })}
           </div>
         ) : (
           <p className="vazio">
