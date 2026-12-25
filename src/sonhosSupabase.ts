@@ -9,7 +9,10 @@ function validarSonhoId(sonhoId: string) {
   return sonhoId
 }
 
-export async function salvarSonhoSupabase(sonho: Omit<Sonho, 'id'>) {
+export async function salvarSonhoSupabase(
+  sonho: Omit<Sonho, 'id'>,
+  userId: string,
+) {
   const { data, error } = await supabase
     .from('sonhos')
     .insert({
@@ -19,6 +22,7 @@ export async function salvarSonhoSupabase(sonho: Omit<Sonho, 'id'>) {
       registradoEm: sonho.registradoEm,
       autor: sonho.autor,
       visibilidade: 'publico',
+      user_id: userId,
       emocoes: sonho.emocoes,
       personagens: sonho.personagens,
       cenarios: sonho.cenarios,
