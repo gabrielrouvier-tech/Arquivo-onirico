@@ -159,14 +159,14 @@ async function registrar() {
     alert(JSON.stringify(erro))
   }
 }
-  if (registroFeito) {
+    if (registroFeito) {
     return (
       <div className="confirmacao">
         <Ornamento>✶</Ornamento>
         <h2>Sonho confiado ao Arquivo</h2>
         <p className="subtitulo" style={{ margin: 0 }}>
-          O relato foi guardado exatamente como foi escrito. Você pode vê-lo no
-          seu detalhe agora — se for privado, só você o encontrará.
+          O relato foi guardado exatamente como foi escrito e agora faz parte do
+          Arquivo Onírico. Você também pode encontrá-lo em Meus Sonhos.
         </p>
         <div className="form-acoes" style={{ justifyContent: 'center' }}>
           <button
@@ -187,7 +187,6 @@ async function registrar() {
       </div>
     )
   }
-
   return (
     <>
       <section className="visao-cab">
