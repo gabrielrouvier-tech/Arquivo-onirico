@@ -12,7 +12,39 @@ export const SIMBOLOS: Simbolo[] = [
     dominio: 'aquatico',
     significados: ['inconsciente', 'origem', 'passagem'],
     nota: 'O mar aparece quando o sonhador se aproxima de material antigo e ainda não-formulado. Sua calmaria ou fúria indica a atitude do sonhador diante do que emerge.',
+
+    matrizes: [
+      {
+        titulo: 'Mesopotâmia — As águas primordiais',
+        contexto: 'No poema babilônico Enūma Eliš, Tiamat representa as águas salgadas e Apsu as águas doces. Antes da organização do mundo, suas águas se misturam e delas surgem as primeiras gerações divinas.',
+        leitura: 'O mar pode ser investigado como imagem de uma origem anterior às formas conhecidas: um estado de potencialidade, onde ainda não há separação nítida entre as coisas.',
+        fonte: 'Enūma Eliš, Tábua I; ORACC — Ancient Mesopotamian Gods and Goddesses, verbete Tiamat.'
+      },
+      {
+        titulo: 'Grécia antiga — Oceanus',
+        contexto: 'Na cosmologia grega arcaica, Oceanus era concebido como um grande rio que circundava a terra. Na tradição homérica, dele provinham os rios e outras águas do mundo.',
+        leitura: 'Essa imagem permite explorar o mar como limite e continuidade ao mesmo tempo: aquilo que circunda o mundo conhecido e também alimenta suas correntes.',
+        fonte: 'Homero, Ilíada; Hesíodo, Teogonia; Oxford Classical Dictionary, verbete Oceanus.'
+      }
+    ],
+
+    perspectivas: [
+      {
+        abordagem: 'Perspectiva psicológica',
+        texto: 'A profundidade marítima pode ser tomada como imagem de conteúdos que não estão imediatamente disponíveis à consciência. A superfície, a profundidade, a transparência e a agitação modificam a experiência dessa imagem. Essa é uma possibilidade de investigação, não uma tradução fixa do símbolo.'
+      }
+    ],
+
+    polaridades: [
+      'Origem ↔ Desaparecimento',
+      'Acolhimento ↔ Ameaça',
+      'Superfície ↔ Profundidade',
+      'Calmaria ↔ Agitação',
+      'Travessia ↔ Imobilidade',
+      'Continuidade ↔ Ruptura'
+    ]
   },
+
   {
     id: 'lua',
     nome: 'Lua',
