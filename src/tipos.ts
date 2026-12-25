@@ -5,13 +5,36 @@ export interface Emocao {
   tom: 'luz' | 'sombra' | 'neutro'
 }
 
+
+export interface MatrizSimbolica {
+  titulo: string
+  contexto: string
+  leitura: string
+  fonte: string
+}
+
+export interface PerspectivaSimbolica {
+  abordagem: string
+  texto: string
+}
+
 export interface Simbolo {
   id: string
   nome: string
-  dominio: 'celeste' | 'aquatico' | 'terrestre' | 'arquitetonico' | 'corporal' | 'abstrato'
+  dominio:
+    | 'celeste'
+    | 'aquatico'
+    | 'terrestre'
+    | 'arquitetonico'
+    | 'corporal'
+    | 'abstrato'
   significados: string[]
   nota: string
+  matrizes?: MatrizSimbolica[]
+  perspectivas?: PerspectivaSimbolica[]
+  polaridades?: string[]
 }
+
 
 export interface Personagem {
   nome: string
