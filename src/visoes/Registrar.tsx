@@ -13,7 +13,42 @@ import { supabase } from '../supabase'
 
 export function Registrar() {
   const navegar = useNavigate()
-  const perfil = carregarPerfil()
+  const [usuarioId, setUsuarioId] = useState<string | null>(null)
+  const [pseudonimo, setPseudonimo] = useState('')
+  const [perfilCarregado, setPerfilCarregado] = useState(false)
+
+  useEffect(() => {
+    let ativo = true
+
+    async function carregarPerfil() {
+      const { data } = await supabase.auth.getSession()
+      const id = data.session?.user.id ?? null
+
+      if (!ativo) return
+
+      setUsuarioId(id)
+
+      if (id) {
+        const { data: perfil } = await supabase
+          .from('perfis')
+          .select('pseudonimo')
+          .eq('id', id)
+          .maybeSingle()
+
+        if (ativo && perfil) {
+          setPseudonimo(perfil.pseudonimo)
+        }
+      }
+
+      if (ativo) setPerfilCarregado(true)
+    }
+
+    carregarPerfil()
+
+    return () => {
+      ativo = false
+    }
+  }, [])
 
   const [titulo, setTitulo] = useState('')
   const [relato, setRelato] = useState('')
