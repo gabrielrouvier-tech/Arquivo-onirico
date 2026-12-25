@@ -11,15 +11,19 @@ export function MeusSonhos() {
   const [sonhos, setSonhos] = useState<Sonho[]>([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  const [erroExclusao, setErroExclusao] = useState('')
   const [conectado, setConectado] = useState(false)
+  const [usuarioId, setUsuarioId] = useState<string | null>(null)
+  const [excluindoId, setExcluindoId] = useState<string | null>(null)
 
   useEffect(() => {
     let ativo = true
 
-    async function carregar(usuarioId: string | null) {
-      if (!usuarioId) {
+    async function carregar(id: string | null) {
+      if (!id) {
         if (ativo) {
           setConectado(false)
+          setUsuarioId(null)
           setSonhos([])
           setCarregando(false)
         }
@@ -27,13 +31,14 @@ export function MeusSonhos() {
       }
 
       setConectado(true)
+      setUsuarioId(id)
       setCarregando(true)
       setErro('')
 
       const { data, error } = await supabase
         .from('sonhos')
         .select('*')
-        .eq('user_id', usuarioId)
+        .eq('user_id', id)
         .order('data', { ascending: false })
 
       if (!ativo) return
@@ -77,6 +82,35 @@ export function MeusSonhos() {
     }
   }, [])
 
+  async function excluirSonho(id: string) {
+    if (!usuarioId) return
+
+    const confirmar = window.confirm(
+      'Tem certeza de que deseja excluir este sonho? Esta ação não poderá ser desfeita.'
+    )
+
+    if (!confirmar) return
+
+    setExcluindoId(id)
+    setErroExclusao('')
+
+    const { error } = await supabase
+      .from('sonhos')
+      .delete()
+      .eq('id', Number(id))
+      .eq('user_id', usuarioId)
+
+    if (error) {
+      setErroExclusao('Não foi possível excluir este sonho. Tente novamente.')
+    } else {
+      setSonhos((atuais) =>
+        atuais.filter((sonho) => sonho.id !== id)
+      )
+    }
+
+    setExcluindoId(null)
+  }
+
   return (
     <>
       <section className="visao-cab">
@@ -107,15 +141,44 @@ export function MeusSonhos() {
           </button>
         </div>
       ) : sonhos.length > 0 ? (
-        <div className="grade-sonhos">
-          {sonhos.map((sonho) => (
-            <CartaoSonho
-              key={sonho.id}
-              sonho={sonho}
-              onAbrir={(id) => navegar(`/sonho/${id}`)}
-            />
-          ))}
-        </div>
+        <>
+          {erroExclusao && (
+            <div className="vazio">
+              <p>{erroExclusao}</p>
+            </div>
+          )}
+
+          <div className="grade-sonhos">
+            {sonhos.map((sonho) => (
+              <div key={sonho.id}>
+                <CartaoSonho
+                  sonho={sonho}
+                  onAbrir={(id) => navegar(`/sonho/${id}`)}
+                />
+
+                <button
+                  type="button"
+                  onClick={() => excluirSonho(sonho.id)}
+                  disabled={excluindoId === sonho.id}
+                  style={{
+                    marginTop: '8px',
+                    padding: '8px 12px',
+                    border: '1px solid #a66b62',
+                    borderRadius: '4px',
+                    background: 'transparent',
+                    color: '#a66b62',
+                    cursor: 'pointer',
+                    opacity: excluindoId === sonho.id ? 0.5 : 1,
+                  }}
+                >
+                  {excluindoId === sonho.id
+                    ? 'Excluindo...'
+                    : 'Excluir sonho'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <div className="vazio">
           <p>
