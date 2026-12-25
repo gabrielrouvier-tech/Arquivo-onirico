@@ -1128,5 +1128,88 @@
   line-height: 1.5;
 }
 
+/* Presença no Arquivo */
+
+.atlas-contagem {
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 400;
+  color: #c6b89d;
+  margin: 0.5rem 0 !important;
+}
+
+.atlas-associacoes,
+.atlas-relatos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.atlas-associacoes button,
+.atlas-relatos button {
+  width: 100%;
+  text-align: left;
+  background: rgba(198, 184, 157, 0.045);
+  border: 1px solid rgba(198, 184, 157, 0.2);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.atlas-associacoes button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.atlas-associacoes button > span:first-child {
+  font-size: 1rem;
+}
+
+.atlas-associacoes button:hover,
+.atlas-relatos button:hover {
+  background: rgba(198, 184, 157, 0.1);
+  border-color: rgba(198, 184, 157, 0.5);
+}
+
+.atlas-relatos button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.atlas-relatos strong {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.atlas-relatos button > span {
+  font-size: 0.85rem;
+  color: #a99b83;
+  line-height: 1.5;
+}
+
+.atlas-relatos button > span:last-child {
+  margin-top: 0.25rem;
+  color: #c6b89d;
+}
+
+@media (max-width: 480px) {
+  .atlas-associacoes button {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .atlas-contagem {
+    font-size: 3rem;
+  }
+}
+
 
 
