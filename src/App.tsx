@@ -1,3 +1,4 @@
+
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Cabecalho } from './componentes/Cabecalho'
@@ -5,13 +6,16 @@ import { Arquivo } from './visoes/Arquivo'
 import { Registrar } from './visoes/Registrar'
 import { Atlas } from './visoes/Atlas'
 import { DetalheSonho } from './visoes/DetalheSonho'
+import { MeusSonhos } from './visoes/MeusSonhos'
 import './app.css'
 
 function RolarTopo() {
   const { pathname } = useLocation()
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+
   return null
 }
 
@@ -36,6 +40,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Arquivo />} />
           <Route path="/registrar" element={<Registrar />} />
+          <Route path="/meus-sonhos" element={<MeusSonhos />} />
           <Route path="/atlas" element={<Atlas />} />
           <Route path="/sonho/:id" element={<DetalheSonho />} />
           <Route path="*" element={<Arquivo />} />
