@@ -83,35 +83,16 @@ export function Cabecalho() {
         </button>
 
         <nav className="nav">
-          <button
-            type="button"
-            onClick={() => navegar('/')}
-            className="nav-item"
-          >
+          <button type="button" onClick={() => navegar('/')} className="nav-item">
             Arquivo
           </button>
-
-          <button
-            type="button"
-            onClick={() => navegar('/registrar')}
-            className="nav-item"
-          >
+          <button type="button" onClick={() => navegar('/registrar')} className="nav-item">
             Registrar
           </button>
-
-          <button
-            type="button"
-            onClick={() => navegar('/meus-sonhos')}
-            className="nav-item"
-          >
+          <button type="button" onClick={() => navegar('/meus-sonhos')} className="nav-item">
             Meus sonhos
           </button>
-
-          <button
-            type="button"
-            onClick={() => navegar('/atlas')}
-            className="nav-item"
-          >
+          <button type="button" onClick={() => navegar('/atlas')} className="nav-item">
             Atlas
           </button>
         </nav>
@@ -121,6 +102,7 @@ export function Cabecalho() {
           flexDirection: 'column',
           alignItems: 'flex-end',
           gap: '3px',
+          marginLeft: 'auto',
         }}>
           <button
             type="button"
