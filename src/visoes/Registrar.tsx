@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Ornamento } from '../componentes/Ornamento'
@@ -13,9 +14,26 @@ import { supabase } from '../supabase'
 
 export function Registrar() {
   const navegar = useNavigate()
+
   const [usuarioId, setUsuarioId] = useState<string | null>(null)
   const [pseudonimo, setPseudonimo] = useState('')
   const [perfilCarregado, setPerfilCarregado] = useState(false)
+
+  const [titulo, setTitulo] = useState('')
+  const [relato, setRelato] = useState('')
+  const [data, setData] = useState(dataHoje())
+  const [lucido, setLucido] = useState(false)
+  const [emocoes, setEmocoes] = useState<string[]>([])
+  const [novaEmocao, setNovaEmocao] = useState('')
+  const [personagens, setPersonagens] = useState<Personagem[]>([])
+  const [personagemNome, setPersonagemNome] = useState('')
+  const [personagemPapel, setPersonagemPapel] = useState('')
+  const [cenarios, setCenarios] = useState<string[]>([])
+  const [novoCenario, setNovoCenario] = useState('')
+  const [simbolos, setSimbolos] = useState<string[]>([])
+  const [novoSimbolo, setNovoSimbolo] = useState('')
+  const [registroFeito, setRegistroFeito] = useState<string | null>(null)
+  const [salvando, setSalvando] = useState(false)
 
   useEffect(() => {
     let ativo = true
@@ -29,13 +47,13 @@ export function Registrar() {
       setUsuarioId(id)
 
       if (id) {
-        const { data: perfil } = await supabase
+        const { data: perfil, error } = await supabase
           .from('perfis')
           .select('pseudonimo')
           .eq('id', id)
           .maybeSingle()
 
-        if (ativo && perfil) {
+        if (ativo && !error && perfil) {
           setPseudonimo(perfil.pseudonimo)
         }
       }
@@ -50,27 +68,13 @@ export function Registrar() {
     }
   }, [])
 
-  const [titulo, setTitulo] = useState('')
-  const [relato, setRelato] = useState('')
-  const [data, setData] = useState(dataHoje())
-  const [visibilidade, setVisibilidade] = useState<Visibilidade>('publico')
-  const [lucido, setLucido] = useState(false)
-  const [emocoes, setEmocoes] = useState<string[]>([])
-  const [novaEmocao, setNovaEmocao] = useState('')
-  const [personagens, setPersonagens] = useState<Personagem[]>([])
-  const [personagemNome, setPersonagemNome] = useState('')
-  const [personagemPapel, setPersonagemPapel] = useState('')
-  const [cenarios, setCenarios] = useState<string[]>([])
-  const [novoCenario, setNovoCenario] = useState('')
-  const [simbolos, setSimbolos] = useState<string[]>([])
-  const [novoSimbolo, setNovoSimbolo] = useState('')
-  const [registroFeito, setRegistroFeito] = useState<string | null>(null)
-const podeRegistrar =
-  titulo.trim().length > 0 &&
-  relato.trim().length > 0 &&
-  Boolean(usuarioId) &&
-  Boolean(pseudonimo) &&
-  perfilCarregado
+  const podeRegistrar =
+    titulo.trim().length > 0 &&
+    relato.trim().length > 0 &&
+    Boolean(usuarioId) &&
+    Boolean(pseudonimo) &&
+    perfilCarregado &&
+    !salvando
 
   const simbolosSelecionados = useMemo(
     () =>
@@ -104,7 +108,12 @@ const podeRegistrar =
   function addPersonagem() {
     const nome = personagemNome.trim()
     if (!nome) return
-    setPersonagens([...personagens, { nome, papel: personagemPapel.trim() }])
+
+    setPersonagens([
+      ...personagens,
+      { nome, papel: personagemPapel.trim() },
+    ])
+
     setPersonagemNome('')
     setPersonagemPapel('')
   }
@@ -115,58 +124,64 @@ const podeRegistrar =
     setCenarios([...cenarios, nome])
     setNovoCenario('')
   }
+
   function addSimbolo() {
-  const nome = novoSimbolo.trim()
-  if (!nome) return
+    const nome = novoSimbolo.trim()
+    if (!nome) return
 
-  const existe = simbolos.some((valor) => {
-    const existente =
-      SIMBOLOS.find((s) => s.id === valor)?.nome ?? valor
+    const existe = simbolos.some((valor) => {
+      const existente =
+        SIMBOLOS.find((s) => s.id === valor)?.nome ?? valor
 
-    return existente.toLowerCase() === nome.toLowerCase()
-  })
+      return existente.toLowerCase() === nome.toLowerCase()
+    })
 
-  if (existe) return
+    if (existe) return
 
-  setSimbolos([...simbolos, nome])
-  setNovoSimbolo('')
-}
-
-async function registrar() {
-  if (!podeRegistrar || !usuarioId || !pseudonimo) return
-
-  const agora = new Date().toISOString()
-
-  const sonho = {
-    titulo: titulo.trim(),
-    relato,
-    data,
-    registradoEm: agora,
-    autor: pseudonimo,
-    visibilidade: 'publico' as const,
-    emocoes,
-    personagens,
-    cenarios,
-    simbolos,
-    lucido,
+    setSimbolos([...simbolos, nome])
+    setNovoSimbolo('')
   }
 
-  try {
-    const id = await salvarSonhoSupabase(sonho, usuarioId)
-    setRegistroFeito(id)
-  } catch (erro) {
-    console.error('Erro ao registrar sonho:', erro)
-    alert(JSON.stringify(erro))
+  async function registrar() {
+    if (!podeRegistrar || !usuarioId || !pseudonimo) return
+
+    setSalvando(true)
+
+    const agora = new Date().toISOString()
+
+    const sonho = {
+      titulo: titulo.trim(),
+      relato,
+      data,
+      registradoEm: agora,
+      autor: pseudonimo,
+      visibilidade: 'publico' as const,
+      emocoes,
+      personagens,
+      cenarios,
+      simbolos,
+      lucido,
+    }
+
+    try {
+      const id = await salvarSonhoSupabase(sonho, usuarioId)
+      setRegistroFeito(id)
+    } catch (erro) {
+      console.error('Erro ao registrar sonho:', erro)
+      alert(JSON.stringify(erro))
+    } finally {
+      setSalvando(false)
+    }
   }
-}
-    if (registroFeito) {
+
+  if (registroFeito) {
     return (
       <div className="confirmacao">
         <Ornamento>✶</Ornamento>
         <h2>Sonho confiado ao Arquivo</h2>
         <p className="subtitulo" style={{ margin: 0 }}>
-          O relato foi guardado exatamente como foi escrito e agora faz parte do
-          Arquivo Onírico. Você também pode encontrá-lo em Meus Sonhos.
+          O relato foi guardado exatamente como foi escrito e agora faz parte
+          do Arquivo Onírico. Você também pode encontrá-lo em Meus Sonhos.
         </p>
         <div className="form-acoes" style={{ justifyContent: 'center' }}>
           <button
@@ -187,6 +202,7 @@ async function registrar() {
       </div>
     )
   }
+
   return (
     <>
       <section className="visao-cab">
@@ -198,11 +214,24 @@ async function registrar() {
         </p>
       </section>
 
-      {!perfil && (
+      {!perfilCarregado ? (
         <p className="aviso-privado" style={{ textAlign: 'center' }}>
-          Escolha um pseudônimo no topo da página para poder registrar sonhos.
+          Carregando sua conta...
         </p>
-      )}
+      ) : !usuarioId || !pseudonimo ? (
+        <div className="aviso-privado" style={{ textAlign: 'center' }}>
+          <p>
+            Entre na sua conta e configure seu pseudônimo para registrar sonhos.
+          </p>
+          <button
+            type="button"
+            className="btn-principal"
+            onClick={() => navegar('/conta')}
+          >
+            Acessar minha conta
+          </button>
+        </div>
+      ) : null}
 
       <form
         className="form-sonho"
@@ -235,42 +264,15 @@ async function registrar() {
           </span>
         </div>
 
-        <div className="linha-duo">
-          <div className="campo">
-            <label htmlFor="data">Data do sonho</label>
-            <input
-              id="data"
-              type="date"
-              value={data}
-              max={dataHoje()}
-              onChange={(e) => setData(e.target.value)}
-            />
-          </div>
-          <div className="campo">
-            <label>Visibilidade</label>
-            <div className="chave-visibilidade">
-              <button
-                type="button"
-                className={`filtro${visibilidade === 'publico' ? ' ativo' : ''}`}
-                onClick={() => setVisibilidade('publico')}
-              >
-                Público
-              </button>
-              <button
-                type="button"
-                className={`filtro${visibilidade === 'privado' ? ' ativo' : ''}`}
-                onClick={() => setVisibilidade('privado')}
-              >
-                Privado
-              </button>
-            </div>
-            {visibilidade === 'privado' && (
-              <span className="ajuda">
-                Sonhos privados ficam no seu registro local e não aparecem no
-                Arquivo público.
-              </span>
-            )}
-          </div>
+        <div className="campo">
+          <label htmlFor="data">Data do sonho</label>
+          <input
+            id="data"
+            type="date"
+            value={data}
+            max={dataHoje()}
+            onChange={(e) => setData(e.target.value)}
+          />
         </div>
 
         <div className="campo">
@@ -340,6 +342,7 @@ async function registrar() {
               Nenhum personagem adicionado — opcional.
             </span>
           )}
+
           <div className="linha-duo">
             <input
               value={personagemNome}
@@ -354,6 +357,7 @@ async function registrar() {
               maxLength={60}
             />
           </div>
+
           <button
             type="button"
             className="btn-add"
@@ -364,7 +368,7 @@ async function registrar() {
             Adicionar personagem
           </button>
         </div>
- 
+
         <div className="campo">
           <label>Cenários</label>
           <div className="etiquetas">
@@ -437,6 +441,7 @@ async function registrar() {
               type="button"
               className="btn-add"
               onClick={addSimbolo}
+              disabled={!novoSimbolo.trim()}
             >
               Adicionar
             </button>
@@ -483,12 +488,11 @@ async function registrar() {
             Cancelar
           </button>
           <button
-            type="button"
+            type="submit"
             className="btn-principal"
-            onClick={registrar}
             disabled={!podeRegistrar}
           >
-            Registrar sonho
+            {salvando ? 'Salvando...' : 'Registrar sonho'}
           </button>
         </div>
       </form>
