@@ -134,9 +134,7 @@ export function Atlas() {
   return (
     <>
       <section className="visao-cab">
-        <span className="antetitulo">
-          Enciclopédia de símbolos
-        </span>
+        <span className="antetitulo">Enciclopédia de símbolos</span>
         <h1>Atlas</h1>
         <p className="subtitulo">
           Um repertório de imagens, símbolos e correspondências
@@ -146,12 +144,9 @@ export function Atlas() {
 
       <div className="atlas-observatorio">
         <section className="atlas-painel">
-          <span className="antetitulo">
-            Recorrência nos sonhos
-          </span>
           <h2>Símbolos recorrentes</h2>
           <p className="atlas-introducao">
-            Imagens que reaparecem nos relatos reunidos no Arquivo.
+            Imagens que reaparecem nos relatos do Arquivo.
           </p>
 
           {recorrentes.length > 0 ? (
@@ -185,13 +180,9 @@ export function Atlas() {
         </section>
 
         <section className="atlas-painel">
-          <span className="antetitulo">
-            Correspondências simbólicas
-          </span>
-          <h2>Símbolos associados</h2>
+          <h2>Correspondências simbólicas</h2>
           <p className="atlas-introducao">
-            Símbolos que compartilham um mesmo relato e estabelecem
-            relações entre si.
+            Símbolos que compartilham um mesmo relato.
           </p>
 
           {associacoes.length > 0 ? (
@@ -235,13 +226,9 @@ export function Atlas() {
       </div>
 
       <section className="atlas-catalogo">
-        <span className="antetitulo">
-          Classificação dos símbolos
-        </span>
         <h2>Domínios simbólicos</h2>
         <p className="atlas-introducao">
-          Um catálogo organizado por domínios, reunindo referências,
-          perspectivas e observações de cada símbolo.
+          Classificação das imagens por domínio.
         </p>
 
         <div className="dominios">
