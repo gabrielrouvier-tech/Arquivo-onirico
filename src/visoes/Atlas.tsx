@@ -1,9 +1,10 @@
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Ornamento } from '../componentes/Ornamento'
 import { SIMBOLOS, SONHOS } from '../dados'
-import { carregarSonhosProprios } from '../dadosLocal'
+import { carregarSonhosPublicosSupabase } from '../sonhosSupabase'
+import type { Sonho } from '../tipos'
 
 const ROTULO_DOMINIO: Record<string, string> = {
   celeste: 'Domínio celeste',
@@ -17,21 +18,92 @@ const ROTULO_DOMINIO: Record<string, string> = {
 export function Atlas() {
   const navegar = useNavigate()
 
-  const sonhos = useMemo(
-    () => [...SONHOS, ...carregarSonhosProprios()],
-    [],
+  const [sonhos, setSonhos] = useState<Sonho[]>(
+    () => SONHOS.filter((sonho) => sonho.visibilidade === 'publico'),
   )
+  const [carregando, setCarregando] = useState(true)
+
+  useEffect(() => {
+    let ativo = true
+
+    async function carregar() {
+      try {
+        const remotos = await carregarSonhosPublicosSupabase()
+
+        if (ativo) {
+          setSonhos([
+            ...SONHOS.filter((sonho) => sonho.visibilidade === 'publico'),
+            ...remotos.filter((sonho) => sonho.visibilidade === 'publico'),
+          ])
+        }
+      } catch {
+        // Mantém os sonhos públicos de demonstração disponíveis.
+      } finally {
+        if (ativo) setCarregando(false)
+      }
+    }
+
+    carregar()
+
+    return () => {
+      ativo = false
+    }
+  }, [])
 
   const usosPorSimbolo = useMemo(() => {
     const mapa = new Map<string, number>()
 
     for (const sonho of sonhos) {
-      for (const id of sonho.simbolos) {
+      for (const id of new Set(sonho.simbolos)) {
         mapa.set(id, (mapa.get(id) ?? 0) + 1)
       }
     }
 
     return mapa
+  }, [sonhos])
+
+  const recorrentes = useMemo(
+    () =>
+      [...SIMBOLOS]
+        .map((simbolo) => ({
+          simbolo,
+          usos: usosPorSimbolo.get(simbolo.id) ?? 0,
+        }))
+        .filter((item) => item.usos > 0)
+        .sort((a, b) => b.usos - a.usos || a.simbolo.nome.localeCompare(b.simbolo.nome))
+        .slice(0, 3),
+    [usosPorSimbolo],
+  )
+
+  const associacoes = useMemo(() => {
+    const mapa = new Map<string, number>()
+
+    for (const sonho of sonhos) {
+      const ids = [...new Set(sonho.simbolos)].filter((id) =>
+        SIMBOLOS.some((simbolo) => simbolo.id === id),
+      )
+
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+          const chave = [ids[i], ids[j]].sort().join('|')
+          mapa.set(chave, (mapa.get(chave) ?? 0) + 1)
+        }
+      }
+    }
+
+    return [...mapa.entries()]
+      .map(([chave, quantidade]) => {
+        const [idA, idB] = chave.split('|')
+
+        return {
+          simboloA: SIMBOLOS.find((s) => s.id === idA),
+          simboloB: SIMBOLOS.find((s) => s.id === idB),
+          quantidade,
+        }
+      })
+      .filter((item) => item.simboloA && item.simboloB)
+      .sort((a, b) => b.quantidade - a.quantidade)
+      .slice(0, 4)
   }, [sonhos])
 
   const dominios = useMemo(() => {
@@ -59,59 +131,144 @@ export function Atlas() {
     <>
       <section className="visao-cab">
         <span className="antetitulo">
-          Catálogo de símbolos recorrentes
+          Observatório de imagens e recorrências
         </span>
         <h1>Atlas</h1>
         <p className="subtitulo">
-          Os símbolos que mais retornam pelos relatos do Arquivo, agrupados
-          por domínio. Cada carta reúne sentidos observados, não definições
-          fechadas.
+          Um catálogo vivo de imagens simbólicas. Entre referências,
+          recorrências e relações que emergem dos sonhos compartilhados.
         </p>
       </section>
 
-      <div className="dominios">
-        {dominios.map(([dominio, simbolos]) => (
-          <section key={dominio} className="dominio-bloco">
-            <h2>{ROTULO_DOMINIO[dominio] ?? dominio}</h2>
+      <div className="atlas-observatorio">
+        <section className="atlas-painel">
+          <span className="antetitulo">01 — Símbolos em recorrência</span>
+          <h2>Imagens que retornam</h2>
+          <p className="atlas-introducao">
+            Os símbolos presentes em diferentes relatos do Arquivo.
+          </p>
 
-            <div className="atlas-grade">
-              {simbolos.map((simbolo) => {
-                const usos = usosPorSimbolo.get(simbolo.id) ?? 0
-
-                return (
-                  <button
-                    key={simbolo.id}
-                    type="button"
-                    className="atlas-carta"
-                    onClick={() => navegar(`/atlas/${simbolo.id}`)}
-                  >
-                    <h3>{simbolo.nome}</h3>
-
-                    <span className="atlas-usos">
-                      {usos}{' '}
-                      {usos === 1
-                        ? 'sonho registrado'
-                        : 'sonhos registrados'}
-                    </span>
-
-                    <div className="atlas-significados">
-                      {simbolo.significados.map((item) => (
-                        <em key={item}>{item}</em>
-                      ))}
-                    </div>
-
-                    <p className="atlas-nota">{simbolo.nota}</p>
-
-                    <span className="atlas-acessar">
-                      Explorar símbolo →
-                    </span>
-                  </button>
-                )
-              })}
+          {recorrentes.length > 0 ? (
+            <div className="atlas-destaques">
+              {recorrentes.map(({ simbolo, usos }, indice) => (
+                <button
+                  type="button"
+                  className="atlas-destaque"
+                  key={simbolo.id}
+                  onClick={() => navegar(`/atlas/${simbolo.id}`)}
+                >
+                  <span className="atlas-posicao">
+                    {String(indice + 1).padStart(2, '0')}
+                  </span>
+                  <span className="atlas-destaque-nome">{simbolo.nome}</span>
+                  <span className="atlas-destaque-usos">
+                    {carregando ? '...' : usos}{' '}
+                    {usos === 1 ? 'sonho' : 'sonhos'}
+                  </span>
+                  <span className="atlas-destaque-seta">↗</span>
+                </button>
+              ))}
             </div>
-          </section>
-        ))}
+          ) : (
+            <p className="atlas-vazio">
+              As recorrências aparecerão conforme novos sonhos forem reunidos.
+            </p>
+          )}
+        </section>
+
+        <section className="atlas-painel">
+          <span className="antetitulo">02 — Associações frequentes</span>
+          <h2>Imagens em companhia</h2>
+          <p className="atlas-introducao">
+            Símbolos que aparecem juntos em um mesmo relato.
+          </p>
+
+          {associacoes.length > 0 ? (
+            <div className="atlas-pares">
+              {associacoes.map(({ simboloA, simboloB, quantidade }) => (
+                <div className="atlas-par" key={`${simboloA!.id}-${simboloB!.id}`}>
+                  <div className="atlas-par-simbolos">
+                    <button
+                      type="button"
+                      onClick={() => navegar(`/atlas/${simboloA!.id}`)}
+                    >
+                      {simboloA!.nome}
+                    </button>
+                    <span>+</span>
+                    <button
+                      type="button"
+                      onClick={() => navegar(`/atlas/${simboloB!.id}`)}
+                    >
+                      {simboloB!.nome}
+                    </button>
+                  </div>
+                  <span className="atlas-fonte">
+                    {quantidade} {quantidade === 1 ? 'sonho em comum' : 'sonhos em comum'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="atlas-vazio">
+              As associações serão formadas a partir dos símbolos presentes
+              nos relatos.
+            </p>
+          )}
+        </section>
       </div>
+
+      <section className="atlas-catalogo">
+        <span className="antetitulo">03 — Enciclopédia simbólica</span>
+        <h2>Explorar por domínio</h2>
+        <p className="atlas-introducao">
+          Cada símbolo reúne referências, perspectivas e observações
+          construídas a partir do conhecimento e dos relatos do Arquivo.
+        </p>
+
+        <div className="dominios">
+          {dominios.map(([dominio, simbolos]) => (
+            <section key={dominio} className="dominio-bloco">
+              <h2>{ROTULO_DOMINIO[dominio] ?? dominio}</h2>
+
+              <div className="atlas-grade">
+                {simbolos.map((simbolo) => {
+                  const usos = usosPorSimbolo.get(simbolo.id) ?? 0
+
+                  return (
+                    <button
+                      key={simbolo.id}
+                      type="button"
+                      className="atlas-carta"
+                      onClick={() => navegar(`/atlas/${simbolo.id}`)}
+                    >
+                      <h3>{simbolo.nome}</h3>
+
+                      <span className="atlas-usos">
+                        {carregando ? '...' : usos}{' '}
+                        {usos === 1
+                          ? 'sonho registrado'
+                          : 'sonhos registrados'}
+                      </span>
+
+                      <div className="atlas-significados">
+                        {simbolo.significados.map((item) => (
+                          <em key={item}>{item}</em>
+                        ))}
+                      </div>
+
+                      <p className="atlas-nota">{simbolo.nota}</p>
+
+                      <span className="atlas-acessar">
+                        Explorar símbolo →
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+      </section>
 
       <Ornamento />
     </>
