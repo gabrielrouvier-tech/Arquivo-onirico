@@ -1,24 +1,55 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { carregarPerfil, salvarPerfil } from '../dadosLocal'
+import { supabase } from '../supabase'
 
 export function Cabecalho() {
   const navegar = useNavigate()
-  const perfil = carregarPerfil()
-  const [aberto, setAberto] = useState(false)
-  const [nome, setNome] = useState(perfil?.pseudonimo ?? '')
+  const [pseudonimo, setPseudonimo] = useState('')
+  const [carregando, setCarregando] = useState(true)
+  const [conectado, setConectado] = useState(false)
 
-  function guardar() {
-    const limpo = nome.trim()
-    if (!limpo) return
-    salvarPerfil({
-      pseudonimo: limpo,
-      criadoEm: perfil?.criadoEm ?? new Date().toISOString(),
+  useEffect(() => {
+    let ativo = true
+
+    async function carregarPerfil(usuarioId: string | null) {
+      if (!usuarioId) {
+        if (ativo) {
+          setPseudonimo('')
+          setConectado(false)
+          setCarregando(false)
+        }
+        return
+      }
+
+      const { data: perfil } = await supabase
+        .from('perfis')
+        .select('pseudonimo')
+        .eq('id', usuarioId)
+        .maybeSingle()
+
+      if (!ativo) return
+
+      setPseudonimo(perfil?.pseudonimo ?? '')
+      setConectado(true)
+      setCarregando(false)
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      carregarPerfil(data.session?.user.id ?? null)
     })
-    setAberto(false)
-    navegar('/registrar')
-  }
+
+    const { data } = supabase.auth.onAuthStateChange(
+      (_evento, sessao) => {
+        carregarPerfil(sessao?.user.id ?? null)
+      },
+    )
+
+    return () => {
+      ativo = false
+      data.subscription.unsubscribe()
+    }
+  }, [])
 
   return (
     <header className="cabecalho">
@@ -63,56 +94,18 @@ export function Cabecalho() {
         <button
           type="button"
           className="pseudonimo"
-          onClick={() => setAberto(true)}
-          title="Definir pseudônimo"
+          onClick={() => navegar('/conta')}
+          title="Acessar minha conta"
         >
-          {perfil ? perfil.pseudonimo : 'Escolher pseudônimo'}
+          {carregando
+            ? 'Carregando...'
+            : conectado
+              ? pseudonimo
+                ? `Conectado como ${pseudonimo}`
+                : 'Configurar pseudônimo'
+              : 'Entrar / Criar conta'}
         </button>
       </div>
-
-      {aberto && (
-        <div
-          className="veu"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setAberto(false)
-          }}
-        >
-          <div className="modal" role="dialog" aria-modal="true">
-            <h2>Pseudônimo</h2>
-            <p className="modal-nota">
-              No Arquivo Onírico você é conhecido apenas pelo seu pseudônimo.
-              Nenhum e-mail é exibido publicamente.
-            </p>
-            <input
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-              placeholder="Ex.: Agathe V."
-              maxLength={40}
-              autoFocus
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') guardar()
-              }}
-            />
-            <div className="modal-acoes">
-              <button
-                type="button"
-                className="btn-fantasma"
-                onClick={() => setAberto(false)}
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                className="btn-principal"
-                onClick={guardar}
-                disabled={!nome.trim()}
-              >
-                Guardar
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   )
 }
