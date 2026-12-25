@@ -8,6 +8,7 @@ import { Atlas } from './visoes/Atlas'
 import { DetalheSonho } from './visoes/DetalheSonho'
 import { DetalheSimbolo } from './visoes/DetalheSimbolo'
 import { MeusSonhos } from './visoes/MeusSonhos'
+import { Conta } from './visoes/Conta'
 import './app.css'
 
 function RolarTopo() {
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/" element={<Arquivo />} />
           <Route path="/registrar" element={<Registrar />} />
           <Route path="/meus-sonhos" element={<MeusSonhos />} />
+          <Route path="/conta" element={<Conta />} />
           <Route path="/atlas" element={<Atlas />} />
           <Route path="/atlas/:id" element={<DetalheSimbolo />} />
           <Route path="/sonho/:id" element={<DetalheSonho />} />
