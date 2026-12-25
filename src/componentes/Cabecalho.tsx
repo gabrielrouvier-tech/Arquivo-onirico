@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { carregarPerfil, salvarPerfil } from '../dadosLocal'
@@ -43,7 +44,18 @@ export function Cabecalho() {
           >
             Registrar
           </button>
-          <button type="button" onClick={() => navegar('/atlas')} className="nav-item">
+          <button
+            type="button"
+            onClick={() => navegar('/meus-sonhos')}
+            className="nav-item"
+          >
+            Meus sonhos
+          </button>
+          <button
+            type="button"
+            onClick={() => navegar('/atlas')}
+            className="nav-item"
+          >
             Atlas
           </button>
         </nav>
@@ -82,7 +94,11 @@ export function Cabecalho() {
               }}
             />
             <div className="modal-acoes">
-              <button type="button" className="btn-fantasma" onClick={() => setAberto(false)}>
+              <button
+                type="button"
+                className="btn-fantasma"
+                onClick={() => setAberto(false)}
+              >
                 Cancelar
               </button>
               <button
