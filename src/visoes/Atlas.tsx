@@ -70,7 +70,11 @@ export function Atlas() {
           usos: usosPorSimbolo.get(simbolo.id) ?? 0,
         }))
         .filter((item) => item.usos > 0)
-        .sort((a, b) => b.usos - a.usos || a.simbolo.nome.localeCompare(b.simbolo.nome))
+        .sort(
+          (a, b) =>
+            b.usos - a.usos ||
+            a.simbolo.nome.localeCompare(b.simbolo.nome),
+        )
         .slice(0, 3),
     [usosPorSimbolo],
   )
@@ -131,21 +135,23 @@ export function Atlas() {
     <>
       <section className="visao-cab">
         <span className="antetitulo">
-          Observatório de imagens e recorrências
+          Enciclopédia de símbolos
         </span>
         <h1>Atlas</h1>
         <p className="subtitulo">
-          Um catálogo vivo de imagens simbólicas. Entre referências,
-          recorrências e relações que emergem dos sonhos compartilhados.
+          Um repertório de imagens, símbolos e correspondências
+          presentes na experiência onírica.
         </p>
       </section>
 
       <div className="atlas-observatorio">
         <section className="atlas-painel">
-          <span className="antetitulo">01 — Símbolos em recorrência</span>
-          <h2>Imagens que retornam</h2>
+          <span className="antetitulo">
+            Recorrência nos sonhos
+          </span>
+          <h2>Símbolos recorrentes</h2>
           <p className="atlas-introducao">
-            Os símbolos presentes em diferentes relatos do Arquivo.
+            Imagens que reaparecem nos relatos reunidos no Arquivo.
           </p>
 
           {recorrentes.length > 0 ? (
@@ -160,7 +166,9 @@ export function Atlas() {
                   <span className="atlas-posicao">
                     {String(indice + 1).padStart(2, '0')}
                   </span>
-                  <span className="atlas-destaque-nome">{simbolo.nome}</span>
+                  <span className="atlas-destaque-nome">
+                    {simbolo.nome}
+                  </span>
                   <span className="atlas-destaque-usos">
                     {carregando ? '...' : usos}{' '}
                     {usos === 1 ? 'sonho' : 'sonhos'}
@@ -177,16 +185,22 @@ export function Atlas() {
         </section>
 
         <section className="atlas-painel">
-          <span className="antetitulo">02 — Associações frequentes</span>
-          <h2>Imagens em companhia</h2>
+          <span className="antetitulo">
+            Correspondências simbólicas
+          </span>
+          <h2>Símbolos associados</h2>
           <p className="atlas-introducao">
-            Símbolos que aparecem juntos em um mesmo relato.
+            Símbolos que compartilham um mesmo relato e estabelecem
+            relações entre si.
           </p>
 
           {associacoes.length > 0 ? (
             <div className="atlas-pares">
               {associacoes.map(({ simboloA, simboloB, quantidade }) => (
-                <div className="atlas-par" key={`${simboloA!.id}-${simboloB!.id}`}>
+                <div
+                  className="atlas-par"
+                  key={`${simboloA!.id}-${simboloB!.id}`}
+                >
                   <div className="atlas-par-simbolos">
                     <button
                       type="button"
@@ -203,26 +217,31 @@ export function Atlas() {
                     </button>
                   </div>
                   <span className="atlas-fonte">
-                    {quantidade} {quantidade === 1 ? 'sonho em comum' : 'sonhos em comum'}
+                    {quantidade}{' '}
+                    {quantidade === 1
+                      ? 'sonho em comum'
+                      : 'sonhos em comum'}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
             <p className="atlas-vazio">
-              As associações serão formadas a partir dos símbolos presentes
-              nos relatos.
+              As correspondências serão formadas a partir dos símbolos
+              presentes nos relatos.
             </p>
           )}
         </section>
       </div>
 
       <section className="atlas-catalogo">
-        <span className="antetitulo">03 — Enciclopédia simbólica</span>
-        <h2>Explorar por domínio</h2>
+        <span className="antetitulo">
+          Classificação dos símbolos
+        </span>
+        <h2>Domínios simbólicos</h2>
         <p className="atlas-introducao">
-          Cada símbolo reúne referências, perspectivas e observações
-          construídas a partir do conhecimento e dos relatos do Arquivo.
+          Um catálogo organizado por domínios, reunindo referências,
+          perspectivas e observações de cada símbolo.
         </p>
 
         <div className="dominios">
