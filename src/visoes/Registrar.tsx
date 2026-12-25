@@ -65,9 +65,12 @@ export function Registrar() {
   const [simbolos, setSimbolos] = useState<string[]>([])
   const [novoSimbolo, setNovoSimbolo] = useState('')
   const [registroFeito, setRegistroFeito] = useState<string | null>(null)
-
-  const podeRegistrar =
-    titulo.trim().length > 0 && relato.trim().length > 0 && Boolean(perfil)
+const podeRegistrar =
+  titulo.trim().length > 0 &&
+  relato.trim().length > 0 &&
+  Boolean(usuarioId) &&
+  Boolean(pseudonimo) &&
+  perfilCarregado
 
   const simbolosSelecionados = useMemo(
     () =>
@@ -130,7 +133,7 @@ export function Registrar() {
 }
 
 async function registrar() {
-  if (!podeRegistrar || !perfil) return
+  if (!podeRegistrar || !usuarioId || !pseudonimo) return
 
   const agora = new Date().toISOString()
 
@@ -139,8 +142,8 @@ async function registrar() {
     relato,
     data,
     registradoEm: agora,
-    autor: perfil.pseudonimo,
-    visibilidade,
+    autor: pseudonimo,
+    visibilidade: 'publico' as const,
     emocoes,
     personagens,
     cenarios,
@@ -149,25 +152,13 @@ async function registrar() {
   }
 
   try {
-    if (visibilidade === 'publico') {
-      const id = await salvarSonhoSupabase(sonho)
-      setRegistroFeito(id)
-    } else {
-      const id = `p-${Date.now().toString(36)}`
-
-      salvarSonhoProprio(
-        { ...sonho, id },
-        carregarSonhosProprios(),
-      )
-
-      setRegistroFeito(id)
-    }
+    const id = await salvarSonhoSupabase(sonho, usuarioId)
+    setRegistroFeito(id)
   } catch (erro) {
     console.error('Erro ao registrar sonho:', erro)
     alert(JSON.stringify(erro))
   }
 }
-
   if (registroFeito) {
     return (
       <div className="confirmacao">
