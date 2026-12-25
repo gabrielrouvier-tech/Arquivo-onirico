@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Ornamento } from '../componentes/Ornamento'
 import {
@@ -6,14 +6,10 @@ import {
   EMOCAO_SUGESTOES,
   SIMBOLOS,
 } from '../dados'
-import {
-  carregarPerfil,
-  carregarSonhosProprios,
-  dataHoje,
-  salvarSonhoProprio,
-} from '../dadosLocal'
-import type { Personagem, Visibilidade } from '../tipos'
+import { dataHoje } from '../dadosLocal'
+import type { Personagem } from '../tipos'
 import { salvarSonhoSupabase } from '../sonhosSupabase'
+import { supabase } from '../supabase'
 
 export function Registrar() {
   const navegar = useNavigate()
