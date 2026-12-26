@@ -28,6 +28,8 @@ export async function salvarSonhoSupabase(
       cenarios: sonho.cenarios,
       simbolos: sonho.simbolos,
       lucido: sonho.lucido,
+      periodo: sonho.periodo,
+      paralisia_sono: sonho.paralisiaSono,
     })
     .select('id')
     .single()
@@ -59,6 +61,8 @@ export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
     cenarios: row.cenarios ?? [],
     simbolos: row.simbolos ?? [],
     lucido: row.lucido ?? false,
+    periodo: row.periodo ?? 'indefinido',
+    paralisiaSono: row.paralisia_sono ?? 'nao_sei',
   }))
 }
 
@@ -101,7 +105,7 @@ export async function salvarComentarioSupabase(
 
   return {
     id: String(data.id),
-    sonhoId: String(data.sonho_id),
+    sonhoId: String(data.id),
     autor: data.autor,
     quando: data.criado_em,
     texto: data.conteudo,
