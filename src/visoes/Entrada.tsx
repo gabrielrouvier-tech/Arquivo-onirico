@@ -11,8 +11,9 @@ export function Entrada() {
           min-height: 100svh;
           position: relative;
           overflow: hidden;
-          background: #111a2b;
-          color: #d8c9a8;
+          background:
+            radial-gradient(ellipse at 50% 62%, #1b2940 0%, #111a2b 62%);
+          color: #dfcfaa;
           font-family: Georgia, serif;
           display: flex;
           flex-direction: column;
@@ -20,30 +21,29 @@ export function Entrada() {
         }
 
         .entrada-marca {
-          margin-top: 55px;
+          margin-top: 82px;
           text-align: center;
           letter-spacing: 7px;
-          font-size: 20px;
+          font-size: clamp(19px, 5vw, 25px);
           line-height: 1.5;
-          text-transform: uppercase;
+          color: #e0d1ae;
           animation: entrada-aparecer 1.5s ease both;
         }
 
         .entrada-marca span {
           display: block;
-          font-size: 10px;
-          letter-spacing: 4px;
-          margin-top: 8px;
+          font-size: 9px;
+          letter-spacing: 2.5px;
+          margin-top: 13px;
           opacity: .75;
         }
 
         .entrada-cena {
           width: 100%;
-          max-width: 520px;
-          height: min(690px, 78svh);
-          min-height: 570px;
+          max-width: 560px;
+          height: 570px;
           position: relative;
-          margin-top: 12px;
+          margin-top: 5px;
         }
 
         .entrada-desenho {
@@ -55,25 +55,33 @@ export function Entrada() {
 
         .entrada-linha {
           fill: none;
-          stroke: #cbb991;
+          stroke: #bba77e;
           stroke-width: 1;
-          opacity: .65;
+          opacity: .48;
           stroke-linecap: round;
         }
 
         .entrada-corpo {
           fill: none;
           stroke: #dfcba5;
-          stroke-width: 1.5;
+          stroke-width: 1.65;
           stroke-linecap: round;
           stroke-linejoin: round;
-          opacity: .9;
+          opacity: .94;
+        }
+
+        .entrada-detalhe {
+          fill: none;
+          stroke: #c9b58d;
+          stroke-width: 1;
+          stroke-linecap: round;
+          opacity: .8;
         }
 
         .entrada-menu {
           position: absolute;
           z-index: 2;
-          transform: translate(-50%, 18px);
+          transform: translate(-50%, 14px);
           opacity: 0;
           border: 0;
           background: transparent;
@@ -81,35 +89,44 @@ export function Entrada() {
           font-family: Georgia, serif;
           text-transform: uppercase;
           letter-spacing: 2px;
-          font-size: 13px;
+          font-size: 12px;
           padding: 12px 5px;
           cursor: pointer;
           text-align: center;
+          white-space: nowrap;
           animation: entrada-subir .9s ease forwards;
         }
 
         .entrada-menu span {
           display: block;
-          font-size: 25px;
-          margin-bottom: 7px;
+          font-size: 27px;
+          margin-bottom: 8px;
           line-height: 1;
-          color: #d7c39b;
+          color: #ddc99e;
         }
 
         .entrada-menu:active {
           color: #fff0cf;
-          transform: translate(-50%, -3px);
+          transform: translate(-50%, -2px);
         }
 
-        .entrada-arquivo { left: 19%; top: 32%; animation-delay: .4s; }
-        .entrada-atlas { left: 81%; top: 32%; animation-delay: .8s; }
-        .entrada-meus { left: 19%; top: 49%; animation-delay: 1.2s; }
-        .entrada-registrar { left: 81%; top: 49%; animation-delay: 1.6s; }
+        .entrada-arquivo { left: 18%; top: 27%; animation-delay: .5s; }
+        .entrada-atlas { left: 82%; top: 27%; animation-delay: .8s; }
+        .entrada-meus { left: 18%; top: 46%; animation-delay: 1.1s; }
+        .entrada-registrar { left: 82%; top: 46%; animation-delay: 1.4s; }
 
         .entrada-estrela {
           fill: #d8c49e;
           opacity: .8;
           animation: entrada-pulsar 3s ease-in-out infinite;
+        }
+
+        .entrada-orbita {
+          fill: none;
+          stroke: #bba77e;
+          stroke-width: .8;
+          opacity: .32;
+          stroke-dasharray: 2 7;
         }
 
         @keyframes entrada-subir {
@@ -127,14 +144,14 @@ export function Entrada() {
         }
 
         @media (min-width: 600px) {
-          .entrada-marca { margin-top: 45px; }
-          .entrada-cena { height: 700px; }
-          .entrada-menu { font-size: 15px; }
+          .entrada-marca { margin-top: 65px; }
+          .entrada-cena { height: 620px; }
+          .entrada-menu { font-size: 14px; }
         }
 
-        @media (max-height: 700px) {
-          .entrada-marca { margin-top: 25px; }
-          .entrada-cena { min-height: 520px; height: 75svh; }
+        @media (max-height: 750px) {
+          .entrada-marca { margin-top: 45px; }
+          .entrada-cena { height: 530px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -150,89 +167,109 @@ export function Entrada() {
 
       <div className="entrada-marca">
         ARQUIVO ONÍRICO
-        <span>SONHOS · SÍMBOLOS · CONEXÕES</span>
+        <span>BIBLIOTECA DE SONHOS COMPARTILHADOS</span>
       </div>
 
       <section className="entrada-cena" aria-label="Navegação do Arquivo Onírico">
         <svg
           className="entrada-desenho"
-          viewBox="0 0 390 700"
-          preserveAspectRatio="none"
+          viewBox="0 0 390 570"
+          preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
         >
-          {/* Linhas de projeção */}
-          <path className="entrada-linha" d="M155 490 C110 410 55 365 74 275" />
-          <path className="entrada-linha" d="M185 485 C165 400 160 345 150 270" />
-          <path className="entrada-linha" d="M220 490 C240 405 250 345 245 270" />
-          <path className="entrada-linha" d="M250 495 C300 410 335 355 316 275" />
-
-          {/* Órbitas */}
-          <path className="entrada-linha" d="M20 350 C80 285 300 285 370 350" opacity=".4" />
-          <path className="entrada-linha" d="M25 420 C100 485 290 485 365 420" opacity=".35" />
-
-          {/* Corpo deitado de lado */}
-          <g className="entrada-corpo">
-            {/* Cabeça e perfil */}
-            <path d="M64 515 C48 507 43 488 51 473 C57 459 76 453 91 461 C105 468 109 483 103 497 C99 507 91 513 82 517" />
-            <path d="M50 482 C42 478 38 473 35 467" />
-            <path d="M52 474 C49 458 61 448 78 449 C95 448 108 460 111 475" />
-
-            {/* Pescoço, costas e tronco */}
-            <path d="M82 517 C96 530 112 531 126 526 C147 519 158 503 180 501 C206 497 220 512 241 520 C260 528 279 527 298 532" />
-            <path d="M104 500 C119 512 133 514 148 508 C164 501 172 489 192 489 C211 489 224 500 242 508" />
-
-            {/* Braço apoiado */}
-            <path d="M111 526 C130 543 150 550 175 547 C192 545 207 535 222 535" />
-            <path d="M119 530 C136 540 155 542 171 538" />
-
-            {/* Quadril e pernas */}
-            <path d="M220 520 C241 536 251 550 270 553 C290 557 309 548 330 550 C348 552 357 560 365 566" />
-            <path d="M223 536 C242 553 250 570 271 575 C295 581 321 570 344 576 C354 578 361 582 368 586" />
-            <path d="M298 532 C312 540 325 542 338 542" />
-            <path d="M365 566 C374 570 378 576 372 582 C365 589 351 590 338 590" />
-
-            {/* Cabelo */}
-            <path d="M48 472 C38 457 46 440 62 436 C77 428 96 437 105 450" />
-            <path d="M53 458 C63 443 82 440 96 450" />
-            <path d="M58 451 C70 438 87 440 99 448" />
+          {/* Caminhos de projeção */}
+          <g className="entrada-linha">
+            <path d="M145 385 C105 325 78 275 70 205" />
+            <path d="M185 390 C160 320 155 270 155 205" />
+            <path d="M225 390 C250 320 255 270 250 205" />
+            <path d="M260 390 C300 325 325 275 320 205" />
           </g>
 
-          {/* Pequenas estrelas */}
-          <path className="entrada-estrela" d="M195 180 L198 190 L208 193 L198 196 L195 206 L192 196 L182 193 L192 190 Z" />
-          <path className="entrada-estrela" d="M74 390 L76 397 L83 399 L76 401 L74 408 L72 401 L65 399 L72 397 Z" />
-          <path className="entrada-estrela" d="M316 390 L318 397 L325 399 L318 401 L316 408 L314 401 L307 399 L314 397 Z" />
+          {/* Órbita delicada */}
+          <path
+            className="entrada-orbita"
+            d="M24 300 C85 230 305 230 366 300 C320 370 75 370 24 300 Z"
+          />
+
+          {/* Corpo humano deitado de lado */}
+          <g className="entrada-corpo">
+            {/* Travesseiro */}
+            <path d="M45 405 C38 390 48 374 65 371 C82 367 102 374 113 388" />
+            <path d="M46 407 C61 416 89 418 111 407" />
+
+            {/* Cabeça e rosto em perfil */}
+            <path d="M83 379 C69 371 65 353 70 338 C75 319 94 308 112 315 C131 322 138 341 131 358 C127 369 118 378 106 382" />
+            <path d="M70 345 C62 337 61 328 66 318 C73 300 94 293 112 300 C128 306 138 319 139 333" />
+            <path d="M74 318 C84 301 104 296 121 309" />
+            <path d="M78 312 C94 298 114 303 128 317" />
+            <path d="M72 326 C67 339 70 353 79 363" />
+            <path d="M130 346 C136 349 139 353 135 357" />
+            <path d="M129 357 C126 361 122 362 118 361" />
+            <path d="M119 367 C114 371 108 373 103 372" />
+
+            {/* Pescoço e costas */}
+            <path d="M105 381 C119 385 132 390 144 402 C157 416 174 424 194 424" />
+            <path d="M131 373 C143 378 154 387 165 395 C183 408 205 409 225 399" />
+
+            {/* Tronco e cintura */}
+            <path d="M139 389 C153 370 174 359 197 359 C218 358 233 370 250 380" />
+            <path d="M144 403 C166 423 194 434 220 424 C238 417 250 399 266 393" />
+
+            {/* Braço próximo ao corpo */}
+            <path d="M143 390 C129 400 119 412 111 425 C106 434 112 443 123 440 C140 436 154 419 169 411" />
+            <path d="M150 400 C137 411 129 423 123 433" />
+
+            {/* Braço repousando sobre o tronco */}
+            <path d="M178 375 C190 386 204 393 218 395 C231 397 242 391 250 383" />
+            <path d="M183 383 C198 393 211 400 224 400" />
+
+            {/* Quadril e pernas recolhidas */}
+            <path d="M220 424 C237 432 252 428 263 416 C275 403 280 385 294 378 C309 370 328 378 332 391 C335 403 324 412 311 417" />
+            <path d="M220 424 C237 443 255 451 274 446 C291 442 303 426 316 422 C329 418 342 425 345 437" />
+            <path d="M263 416 C278 429 293 438 309 438 C325 438 339 429 345 437" />
+            <path d="M294 378 C308 367 326 365 338 374" />
+            <path d="M311 417 C326 413 340 417 350 428" />
+            <path d="M345 437 C353 446 346 455 332 457" />
+
+            {/* Contorno suave do lençol */}
+            <path d="M90 449 C145 472 215 470 267 456 C310 445 342 453 365 466" />
+            <path d="M113 461 C168 485 238 486 291 470" />
+          </g>
+
+          {/* Linhas de detalhe do cabelo, roupa e corpo */}
+          <g className="entrada-detalhe">
+            <path d="M77 334 C83 319 99 311 114 318" />
+            <path d="M88 375 C96 381 106 383 115 379" />
+            <path d="M157 397 C175 411 191 415 207 412" />
+            <path d="M246 407 C259 397 267 387 274 376" />
+            <path d="M275 448 C292 453 312 448 326 441" />
+          </g>
+
+          {/* Pequenos pontos de luz */}
+          <g>
+            <path className="entrada-estrela" d="M195 82 L199 94 L211 98 L199 102 L195 114 L191 102 L179 98 L191 94 Z" />
+            <path className="entrada-estrela" d="M55 255 L58 263 L66 266 L58 269 L55 277 L52 269 L44 266 L52 263 Z" />
+            <path className="entrada-estrela" d="M335 255 L338 263 L346 266 L338 269 L335 277 L332 269 L324 266 L332 263 Z" />
+            <circle cx="105" cy="220" r="1.5" fill="#d8c49e" />
+            <circle cx="285" cy="220" r="1.5" fill="#d8c49e" />
+            <circle cx="195" cy="245" r="1.5" fill="#d8c49e" />
+          </g>
         </svg>
 
-        <button
-          className="entrada-menu entrada-arquivo"
-          onClick={() => navegar('/arquivo')}
-        >
-          <span>▤</span>
-          Arquivo
+        <button className="entrada-menu entrada-arquivo" onClick={() => navegar('/arquivo')}>
+          <span>▤</span>Arquivo
         </button>
 
-        <button
-          className="entrada-menu entrada-atlas"
-          onClick={() => navegar('/atlas')}
-        >
-          <span>✧</span>
-          Atlas
+        <button className="entrada-menu entrada-atlas" onClick={() => navegar('/atlas')}>
+          <span>✧</span>Atlas
         </button>
 
-        <button
-          className="entrada-menu entrada-meus"
-          onClick={() => navegar('/meus-sonhos')}
-        >
-          <span>☾</span>
-          Meus sonhos
+        <button className="entrada-menu entrada-meus" onClick={() => navegar('/meus-sonhos')}>
+          <span>☾</span>Meus sonhos
         </button>
 
-        <button
-          className="entrada-menu entrada-registrar"
-          onClick={() => navegar('/registrar')}
-        >
-          <span>✦</span>
-          Registrar
+        <button className="entrada-menu entrada-registrar" onClick={() => navegar('/registrar')}>
+          <span>✦</span>Registrar
         </button>
       </section>
     </main>
