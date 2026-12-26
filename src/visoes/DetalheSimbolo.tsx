@@ -108,7 +108,7 @@ export function DetalheSimbolo() {
 
       <section className="visao-cab">
         <span className="antetitulo">
-          {ROTULO_DOMINIO[simbolo.dominio]}
+          {ROTULO_DOMINIO[simbolo.dominio] ?? simbolo.dominio}
         </span>
         <h1>{simbolo.nome}</h1>
         <p className="subtitulo">
@@ -117,11 +117,14 @@ export function DetalheSimbolo() {
       </section>
 
       <div className="atlas-conteudo">
+
+        {/* 01 — Nota do catálogo */}
         <article className="atlas-detalhe">
           <span className="antetitulo">01 — Nota do catálogo</span>
           <p>{simbolo.nota}</p>
         </article>
 
+        {/* 02 — Matrizes simbólicas */}
         {simbolo.matrizes && simbolo.matrizes.length > 0 && (
           <section className="atlas-secao">
             <span className="antetitulo">02 — Matrizes simbólicas</span>
@@ -134,7 +137,9 @@ export function DetalheSimbolo() {
                 </span>
                 <h3>{matriz.titulo}</h3>
                 <p>{matriz.contexto}</p>
-                <span className="antetitulo">Possibilidade de leitura</span>
+                <span className="antetitulo">
+                  Possibilidade de leitura
+                </span>
                 <p>{matriz.leitura}</p>
                 <span className="atlas-fonte">
                   Fonte: {matriz.fonte}
@@ -144,6 +149,7 @@ export function DetalheSimbolo() {
           </section>
         )}
 
+        {/* 03 — Perspectivas */}
         {simbolo.perspectivas && simbolo.perspectivas.length > 0 && (
           <section className="atlas-secao">
             <span className="antetitulo">03 — Perspectivas</span>
@@ -161,9 +167,29 @@ export function DetalheSimbolo() {
           </section>
         )}
 
+        {/* 04 — Anatomia da imagem */}
+        {simbolo.anatomia && simbolo.anatomia.length > 0 && (
+          <section className="atlas-secao">
+            <span className="antetitulo">04 — Anatomia da imagem</span>
+            <h2>Elementos e manifestações</h2>
+            <p className="atlas-introducao">
+              As partes que compõem a imagem e modificam sua presença
+              na experiência onírica.
+            </p>
+
+            {simbolo.anatomia.map((item) => (
+              <article className="atlas-detalhe" key={item.elemento}>
+                <h3>{item.elemento}</h3>
+                <p>{item.descricao}</p>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {/* 05 — Polaridades */}
         {simbolo.polaridades && simbolo.polaridades.length > 0 && (
           <section className="atlas-secao">
-            <span className="antetitulo">04 — Polaridades</span>
+            <span className="antetitulo">05 — Polaridades</span>
             <h2>Tensões presentes na imagem</h2>
 
             <div className="atlas-polaridades">
@@ -174,8 +200,119 @@ export function DetalheSimbolo() {
           </section>
         )}
 
+        {/* 06 — Investigações */}
+        {simbolo.investigacoes &&
+          simbolo.investigacoes.length > 0 && (
+            <section className="atlas-secao">
+              <span className="antetitulo">06 — Investigações</span>
+              <h2>Perguntas para explorar a imagem</h2>
+              <p className="atlas-introducao">
+                Não são respostas prontas. São caminhos de observação
+                para quem deseja investigar a própria experiência.
+              </p>
+
+              {simbolo.investigacoes.map((item, index) => (
+                <article
+                  className="atlas-detalhe"
+                  key={item.pergunta}
+                >
+                  <span className="atlas-usos">
+                    QUESTÃO {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3>{item.pergunta}</h3>
+                  {item.orientacao && <p>{item.orientacao}</p>}
+                </article>
+              ))}
+            </section>
+          )}
+
+        {/* 07 — Relações simbólicas */}
+        {simbolo.relacoes && simbolo.relacoes.length > 0 && (
+          <section className="atlas-secao">
+            <span className="antetitulo">07 — Relações simbólicas</span>
+            <h2>Imagens em diálogo</h2>
+            <p className="atlas-introducao">
+              Relações editoriais entre símbolos. Cada conexão
+              apresenta uma possibilidade de aproximação, não uma
+              equivalência de significados.
+            </p>
+
+            {simbolo.relacoes.map((relacao) => {
+              const relacionado = SIMBOLOS.find(
+                (s) => s.id === relacao.simboloId,
+              )
+
+              return (
+                <article
+                  className="atlas-detalhe"
+                  key={relacao.simboloId}
+                >
+                  <span className="atlas-usos">
+                    {relacao.natureza}
+                  </span>
+
+                  <h3>
+                    {relacionado
+                      ? relacionado.nome
+                      : relacao.simboloId}
+                  </h3>
+
+                  <p>{relacao.descricao}</p>
+
+                  {relacionado && (
+                    <button
+                      type="button"
+                      className="btn-voltar"
+                      onClick={() =>
+                        navegar(`/atlas/${relacionado.id}`)
+                      }
+                    >
+                      Explorar {relacionado.nome} →
+                    </button>
+                  )}
+                </article>
+              )
+            })}
+          </section>
+        )}
+
+        {/* 08 — Referências */}
+        {simbolo.referencias &&
+          simbolo.referencias.length > 0 && (
+            <section className="atlas-secao">
+              <span className="antetitulo">08 — Referências</span>
+              <h2>Bibliografia e fontes</h2>
+
+              {simbolo.referencias.map((referencia, index) => (
+                <article
+                  className="atlas-detalhe"
+                  key={`${referencia.autor}-${referencia.obra}-${index}`}
+                >
+                  <h3>{referencia.obra}</h3>
+                  <p>{referencia.autor}</p>
+
+                  {referencia.contexto && (
+                    <p>{referencia.contexto}</p>
+                  )}
+
+                  {referencia.link && (
+                    <a
+                      href={referencia.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="atlas-fonte"
+                    >
+                      Consultar referência ↗
+                    </a>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
+
+        {/* 09 — Presença no Arquivo */}
         <section className="atlas-secao">
-          <span className="antetitulo">05 — Presença no Arquivo</span>
+          <span className="antetitulo">09 — Presença no Arquivo</span>
           <h2>O símbolo nos sonhos coletivos</h2>
 
           <div className="atlas-detalhe">
@@ -188,10 +325,11 @@ export function DetalheSimbolo() {
                 ? 'sonho público registrado com este símbolo.'
                 : 'sonhos públicos registrados com este símbolo.'}
             </p>
+
             {erro && (
               <span className="atlas-fonte">
-                Não foi possível atualizar os dados do Arquivo. Exibindo os
-                registros de referência disponíveis.
+                Não foi possível atualizar os dados do Arquivo.
+                Exibindo os registros de referência disponíveis.
               </span>
             )}
           </div>
@@ -211,7 +349,9 @@ export function DetalheSimbolo() {
                     <span>{associado!.nome}</span>
                     <span className="atlas-fonte">
                       {quantidade}{' '}
-                      {quantidade === 1 ? 'sonho em comum' : 'sonhos em comum'}
+                      {quantidade === 1
+                        ? 'sonho em comum'
+                        : 'sonhos em comum'}
                     </span>
                   </button>
                 ))}
