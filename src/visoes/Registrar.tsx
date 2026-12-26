@@ -12,6 +12,13 @@ import type { Personagem } from '../tipos'
 import { salvarSonhoSupabase } from '../sonhosSupabase'
 import { supabase } from '../supabase'
 
+const ELEMENTOS_SUGESTOES = Array.from(
+  new Set([
+    ...CENARIO_SUGESTOES,
+    ...SIMBOLOS.map((s) => s.nome),
+  ]),
+)
+
 export function Registrar() {
   const navegar = useNavigate()
 
@@ -30,10 +37,8 @@ export function Registrar() {
   const [personagens, setPersonagens] = useState<Personagem[]>([])
   const [personagemNome, setPersonagemNome] = useState('')
   const [personagemPapel, setPersonagemPapel] = useState('')
-  const [cenarios, setCenarios] = useState<string[]>([])
-  const [novoCenario, setNovoCenario] = useState('')
-  const [simbolos, setSimbolos] = useState<string[]>([])
-  const [novoSimbolo, setNovoSimbolo] = useState('')
+  const [elementos, setElementos] = useState<string[]>([])
+  const [novoElemento, setNovoElemento] = useState('')
   const [registroFeito, setRegistroFeito] = useState<string | null>(null)
   const [salvando, setSalvando] = useState(false)
 
@@ -80,10 +85,10 @@ export function Registrar() {
 
   const simbolosSelecionados = useMemo(
     () =>
-      simbolos
-        .map((id) => SIMBOLOS.find((s) => s.id === id))
+      elementos
+        .map((nome) => SIMBOLOS.find((s) => s.nome === nome))
         .filter((s): s is NonNullable<typeof s> => Boolean(s)),
-    [simbolos],
+    [elementos],
   )
 
   function alternarEmocao(nome: string) {
@@ -94,9 +99,11 @@ export function Registrar() {
     )
   }
 
-  function alternarSimbolo(id: string) {
-    setSimbolos((atual) =>
-      atual.includes(id) ? atual.filter((s) => s !== id) : [...atual, id],
+  function alternarElemento(nome: string) {
+    setElementos((atual) =>
+      atual.includes(nome)
+        ? atual.filter((e) => e !== nome)
+        : [...atual, nome],
     )
   }
 
@@ -120,28 +127,18 @@ export function Registrar() {
     setPersonagemPapel('')
   }
 
-  function addCenario() {
-    const nome = novoCenario.trim()
-    if (!nome || cenarios.includes(nome)) return
-    setCenarios([...cenarios, nome])
-    setNovoCenario('')
-  }
-
-  function addSimbolo() {
-    const nome = novoSimbolo.trim()
+  function addElemento() {
+    const nome = novoElemento.trim()
     if (!nome) return
 
-    const existe = simbolos.some((valor) => {
-      const existente =
-        SIMBOLOS.find((s) => s.id === valor)?.nome ?? valor
-
-      return existente.toLowerCase() === nome.toLowerCase()
-    })
+    const existe = elementos.some(
+      (elemento) => elemento.toLowerCase() === nome.toLowerCase(),
+    )
 
     if (existe) return
 
-    setSimbolos([...simbolos, nome])
-    setNovoSimbolo('')
+    setElementos([...elementos, nome])
+    setNovoElemento('')
   }
 
   async function registrar() {
@@ -160,8 +157,8 @@ export function Registrar() {
       visibilidade: 'publico' as const,
       emocoes,
       personagens,
-      cenarios,
-      simbolos,
+      cenarios: [],
+      simbolos: elementos,
       lucido,
       periodo,
       paralisiaSono,
@@ -375,9 +372,7 @@ export function Registrar() {
                     type="button"
                     aria-label={`Remover ${p.nome}`}
                     onClick={() =>
-                      setPersonagens(
-                        personagens.filter((_, j) => j !== i),
-                      )
+                      setPersonagens(personagens.filter((_, j) => j !== i))
                     }
                   >
                     ✕
@@ -418,20 +413,19 @@ export function Registrar() {
         </div>
 
         <div className="campo">
-          <label>Cenários</label>
+          <label>Simbolos</label>
+          <span className="ajuda">
+            Lugares, objetos, seres, paisagens ou imagens que apareceram.
+            Você não precisa classificá-los.
+          </span>
+
           <div className="etiquetas">
-            {CENARIO_SUGESTOES.map((nome) => (
+            {ELEMENTOS_SUGESTOES.map((nome) => (
               <button
                 key={nome}
                 type="button"
-                className={`etiqueta${cenarios.includes(nome) ? ' ativa' : ''}`}
-                onClick={() =>
-                  setCenarios((atual) =>
-                    atual.includes(nome)
-                      ? atual.filter((c) => c !== nome)
-                      : [...atual, nome],
-                  )
-                }
+                className={`etiqueta${elementos.includes(nome) ? ' ativa' : ''}`}
+                onClick={() => alternarElemento(nome)}
               >
                 {nome}
               </button>
@@ -440,56 +434,22 @@ export function Registrar() {
 
           <div className="sugestao-linha">
             <input
-              value={novoCenario}
-              onChange={(e) => setNovoCenario(e.target.value)}
-              placeholder="Outro cenário…"
+              value={novoElemento}
+              onChange={(e) => setNovoElemento(e.target.value)}
+              placeholder="Adicionar outro elemento..."
               maxLength={60}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
                   e.preventDefault()
-                  addCenario()
+                  addElemento()
                 }
               }}
             />
             <button
               type="button"
               className="btn-add"
-              onClick={addCenario}
-              disabled={!novoCenario.trim()}
-            >
-              Adicionar
-            </button>
-          </div>
-        </div>
-
-        <div className="campo">
-          <label>Símbolos presentes</label>
-
-          <div className="etiquetas">
-            {SIMBOLOS.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                className={`etiqueta${simbolos.includes(s.id) ? ' ativa' : ''}`}
-                onClick={() => alternarSimbolo(s.id)}
-                title={s.nota}
-              >
-                {s.nome}
-              </button>
-            ))}
-          </div>
-
-          <div className="sugestao-linha">
-            <input
-              value={novoSimbolo}
-              onChange={(e) => setNovoSimbolo(e.target.value)}
-              placeholder="Escreva outro símbolo..."
-            />
-            <button
-              type="button"
-              className="btn-add"
-              onClick={addSimbolo}
-              disabled={!novoSimbolo.trim()}
+              onClick={addElemento}
+              disabled={!novoElemento.trim()}
             >
               Adicionar
             </button>
@@ -506,8 +466,8 @@ export function Registrar() {
             </div>
           )}
 
-          {simbolos
-            .filter((id) => !SIMBOLOS.some((s) => s.id === id))
+          {elementos
+            .filter((nome) => !SIMBOLOS.some((s) => s.nome === nome))
             .map((nome) => (
               <div key={nome} className="pilar">
                 <em>{nome}</em>
