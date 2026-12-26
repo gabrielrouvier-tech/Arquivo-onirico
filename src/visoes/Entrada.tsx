@@ -9,41 +9,39 @@ export function Entrada() {
       <style>{`
         .entrada {
           min-height: 100svh;
-          position: relative;
           overflow: hidden;
-          background:
-            radial-gradient(ellipse at 50% 62%, #1b2940 0%, #111a2b 62%);
-          color: #dfcfaa;
-          font-family: Georgia, serif;
+          position: relative;
           display: flex;
           flex-direction: column;
           align-items: center;
+          color: #dfcfad;
+          background: radial-gradient(ellipse at 50% 65%, #1c2a40 0%, #111a2b 68%);
+          font-family: Georgia, serif;
         }
 
         .entrada-marca {
-          margin-top: 82px;
+          margin-top: 105px;
           text-align: center;
-          letter-spacing: 7px;
           font-size: clamp(19px, 5vw, 25px);
+          letter-spacing: 7px;
           line-height: 1.5;
           color: #e0d1ae;
-          animation: entrada-aparecer 1.5s ease both;
         }
 
         .entrada-marca span {
           display: block;
+          margin-top: 12px;
           font-size: 9px;
-          letter-spacing: 2.5px;
-          margin-top: 13px;
+          letter-spacing: 2px;
           opacity: .75;
         }
 
         .entrada-cena {
+          position: relative;
           width: 100%;
           max-width: 560px;
-          height: 570px;
-          position: relative;
-          margin-top: 5px;
+          height: 590px;
+          margin-top: 12px;
         }
 
         .entrada-desenho {
@@ -53,35 +51,10 @@ export function Entrada() {
           height: 100%;
         }
 
-        .entrada-linha {
-          fill: none;
-          stroke: #bba77e;
-          stroke-width: 1;
-          opacity: .48;
-          stroke-linecap: round;
-        }
-
-        .entrada-corpo {
-          fill: none;
-          stroke: #dfcba5;
-          stroke-width: 1.65;
-          stroke-linecap: round;
-          stroke-linejoin: round;
-          opacity: .94;
-        }
-
-        .entrada-detalhe {
-          fill: none;
-          stroke: #c9b58d;
-          stroke-width: 1;
-          stroke-linecap: round;
-          opacity: .8;
-        }
-
         .entrada-menu {
           position: absolute;
           z-index: 2;
-          transform: translate(-50%, 14px);
+          transform: translate(-50%, 12px);
           opacity: 0;
           border: 0;
           background: transparent;
@@ -99,68 +72,41 @@ export function Entrada() {
 
         .entrada-menu span {
           display: block;
-          font-size: 27px;
+          font-size: 23px;
           margin-bottom: 8px;
           line-height: 1;
-          color: #ddc99e;
+          color: #d9c49b;
         }
 
         .entrada-menu:active {
           color: #fff0cf;
-          transform: translate(-50%, -2px);
         }
 
-        .entrada-arquivo { left: 18%; top: 27%; animation-delay: .5s; }
-        .entrada-atlas { left: 82%; top: 27%; animation-delay: .8s; }
-        .entrada-meus { left: 18%; top: 46%; animation-delay: 1.1s; }
-        .entrada-registrar { left: 82%; top: 46%; animation-delay: 1.4s; }
-
-        .entrada-estrela {
-          fill: #d8c49e;
-          opacity: .8;
-          animation: entrada-pulsar 3s ease-in-out infinite;
-        }
-
-        .entrada-orbita {
-          fill: none;
-          stroke: #bba77e;
-          stroke-width: .8;
-          opacity: .32;
-          stroke-dasharray: 2 7;
-        }
+        .entrada-arquivo { left: 19%; top: 25%; animation-delay: .3s; }
+        .entrada-atlas { left: 81%; top: 25%; animation-delay: .6s; }
+        .entrada-meus { left: 19%; top: 43%; animation-delay: .9s; }
+        .entrada-registrar { left: 81%; top: 43%; animation-delay: 1.2s; }
 
         @keyframes entrada-subir {
           to { opacity: 1; transform: translate(-50%, 0); }
         }
 
-        @keyframes entrada-aparecer {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-
-        @keyframes entrada-pulsar {
-          0%, 100% { opacity: .35; }
-          50% { opacity: 1; }
-        }
-
         @media (min-width: 600px) {
-          .entrada-marca { margin-top: 65px; }
-          .entrada-cena { height: 620px; }
+          .entrada-marca { margin-top: 75px; }
+          .entrada-cena { height: 650px; }
           .entrada-menu { font-size: 14px; }
         }
 
         @media (max-height: 750px) {
-          .entrada-marca { margin-top: 45px; }
-          .entrada-cena { height: 530px; }
+          .entrada-marca { margin-top: 55px; }
+          .entrada-cena { height: 540px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .entrada *,
-          .entrada *::before,
-          .entrada *::after {
-            animation: none !important;
-            opacity: 1 !important;
-            transform: none !important;
+          .entrada-menu {
+            animation: none;
+            opacity: 1;
+            transform: translate(-50%, 0);
           }
         }
       `}</style>
@@ -173,86 +119,215 @@ export function Entrada() {
       <section className="entrada-cena" aria-label="Navegação do Arquivo Onírico">
         <svg
           className="entrada-desenho"
-          viewBox="0 0 390 570"
+          viewBox="0 0 390 590"
           preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
         >
-          {/* Caminhos de projeção */}
-          <g className="entrada-linha">
-            <path d="M145 385 C105 325 78 275 70 205" />
-            <path d="M185 390 C160 320 155 270 155 205" />
-            <path d="M225 390 C250 320 255 270 250 205" />
-            <path d="M260 390 C300 325 325 275 320 205" />
-          </g>
+          <defs>
+            <linearGradient id="pele" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#e4d3b2" />
+              <stop offset="55%" stopColor="#c6ad87" />
+              <stop offset="100%" stopColor="#927b62" />
+            </linearGradient>
 
-          {/* Órbita delicada */}
+            <linearGradient id="tecido" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stopColor="#536079" />
+              <stop offset="100%" stopColor="#25354c" />
+            </linearGradient>
+
+            <linearGradient id="cabelo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#b9a47f" />
+              <stop offset="100%" stopColor="#665b50" />
+            </linearGradient>
+          </defs>
+
+          {/* Superfície de repouso */}
           <path
-            className="entrada-orbita"
-            d="M24 300 C85 230 305 230 366 300 C320 370 75 370 24 300 Z"
+            d="M28 486 C90 466 151 477 203 480 C267 485 320 469 365 486"
+            fill="none"
+            stroke="#8f806b"
+            strokeWidth="1.2"
+            opacity=".45"
           />
 
-          {/* Corpo humano deitado de lado */}
-          <g className="entrada-corpo">
-            {/* Travesseiro */}
-            <path d="M45 405 C38 390 48 374 65 371 C82 367 102 374 113 388" />
-            <path d="M46 407 C61 416 89 418 111 407" />
+          {/* Travesseiro */}
+          <path
+            d="M34 408 C40 384 73 375 111 385 C139 392 151 416 139 435 C126 456 84 458 51 443 C34 436 28 423 34 408Z"
+            fill="#29364a"
+            stroke="#c5b18d"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M45 410 C67 395 104 395 128 412"
+            fill="none"
+            stroke="#9c8b70"
+            strokeWidth="1"
+            opacity=".65"
+          />
 
-            {/* Cabeça e rosto em perfil */}
-            <path d="M83 379 C69 371 65 353 70 338 C75 319 94 308 112 315 C131 322 138 341 131 358 C127 369 118 378 106 382" />
-            <path d="M70 345 C62 337 61 328 66 318 C73 300 94 293 112 300 C128 306 138 319 139 333" />
-            <path d="M74 318 C84 301 104 296 121 309" />
-            <path d="M78 312 C94 298 114 303 128 317" />
-            <path d="M72 326 C67 339 70 353 79 363" />
-            <path d="M130 346 C136 349 139 353 135 357" />
-            <path d="M129 357 C126 361 122 362 118 361" />
-            <path d="M119 367 C114 371 108 373 103 372" />
+          {/* Cabelo atrás da cabeça */}
+          <path
+            d="M49 396 C31 374 39 339 65 322 C91 302 126 310 141 335
+              C153 355 142 386 124 403 C112 416 94 423 75 417Z"
+            fill="url(#cabelo)"
+            stroke="#d3bd97"
+            strokeWidth="1.5"
+          />
 
-            {/* Pescoço e costas */}
-            <path d="M105 381 C119 385 132 390 144 402 C157 416 174 424 194 424" />
-            <path d="M131 373 C143 378 154 387 165 395 C183 408 205 409 225 399" />
+          {/* Cabeça */}
+          <path
+            d="M65 359 C66 336 85 321 108 325 C132 329 143 351 135 373
+              C131 387 119 397 105 400 C91 403 77 393 70 379Z"
+            fill="url(#pele)"
+            stroke="#e2cfaa"
+            strokeWidth="1.5"
+          />
 
-            {/* Tronco e cintura */}
-            <path d="M139 389 C153 370 174 359 197 359 C218 358 233 370 250 380" />
-            <path d="M144 403 C166 423 194 434 220 424 C238 417 250 399 266 393" />
+          {/* Perfil do rosto */}
+          <path
+            d="M132 354 C139 358 143 364 139 369
+              C136 372 131 371 128 375
+              C126 383 119 389 110 390"
+            fill="none"
+            stroke="#756650"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M123 347 C127 345 131 347 133 350"
+            fill="none"
+            stroke="#6f604f"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M119 382 C123 383 126 381 129 379"
+            fill="none"
+            stroke="#8c705d"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
 
-            {/* Braço próximo ao corpo */}
-            <path d="M143 390 C129 400 119 412 111 425 C106 434 112 443 123 440 C140 436 154 419 169 411" />
-            <path d="M150 400 C137 411 129 423 123 433" />
-
-            {/* Braço repousando sobre o tronco */}
-            <path d="M178 375 C190 386 204 393 218 395 C231 397 242 391 250 383" />
-            <path d="M183 383 C198 393 211 400 224 400" />
-
-            {/* Quadril e pernas recolhidas */}
-            <path d="M220 424 C237 432 252 428 263 416 C275 403 280 385 294 378 C309 370 328 378 332 391 C335 403 324 412 311 417" />
-            <path d="M220 424 C237 443 255 451 274 446 C291 442 303 426 316 422 C329 418 342 425 345 437" />
-            <path d="M263 416 C278 429 293 438 309 438 C325 438 339 429 345 437" />
-            <path d="M294 378 C308 367 326 365 338 374" />
-            <path d="M311 417 C326 413 340 417 350 428" />
-            <path d="M345 437 C353 446 346 455 332 457" />
-
-            {/* Contorno suave do lençol */}
-            <path d="M90 449 C145 472 215 470 267 456 C310 445 342 453 365 466" />
-            <path d="M113 461 C168 485 238 486 291 470" />
+          {/* Mechas de cabelo */}
+          <g fill="none" stroke="#554e47" strokeWidth="2" strokeLinecap="round" opacity=".85">
+            <path d="M51 377 C43 351 58 326 81 319" />
+            <path d="M59 388 C48 367 58 341 78 329" />
+            <path d="M70 397 C57 379 67 350 91 333" />
+            <path d="M80 401 C70 383 80 356 104 337" />
+            <path d="M92 402 C86 382 100 358 120 347" />
           </g>
 
-          {/* Linhas de detalhe do cabelo, roupa e corpo */}
-          <g className="entrada-detalhe">
-            <path d="M77 334 C83 319 99 311 114 318" />
-            <path d="M88 375 C96 381 106 383 115 379" />
-            <path d="M157 397 C175 411 191 415 207 412" />
-            <path d="M246 407 C259 397 267 387 274 376" />
-            <path d="M275 448 C292 453 312 448 326 441" />
+          {/* Pescoço */}
+          <path
+            d="M113 393 C122 403 133 410 147 412 L166 397
+              C156 385 146 377 135 374"
+            fill="url(#pele)"
+            stroke="#d6c29e"
+            strokeWidth="1.2"
+          />
+
+          {/* Corpo e roupa: tronco, quadril e pernas */}
+          <path
+            d="M139 397
+              C157 390 177 389 194 398
+              C216 409 232 421 254 419
+              C277 416 289 401 306 399
+              C326 397 345 410 344 426
+              C343 443 326 449 308 448
+              C288 447 274 438 257 440
+              C238 443 222 461 198 463
+              C174 466 154 455 135 448
+              C119 442 106 435 95 430
+              C113 419 128 407 139 397Z"
+            fill="url(#tecido)"
+            stroke="#d5c19b"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+
+          {/* Ombro e braço de cima */}
+          <path
+            d="M151 403 C165 394 180 398 190 410
+              C200 422 211 431 224 432
+              C238 433 248 423 258 417
+              C266 412 275 416 275 424
+              C275 434 260 444 246 449
+              C224 457 205 448 189 438
+              C173 428 160 420 151 403Z"
+            fill="url(#pele)"
+            stroke="#e0cba5"
+            strokeWidth="1.4"
+          />
+
+          {/* Mão repousada */}
+          <path
+            d="M258 417 C267 407 276 404 282 409
+              C287 414 281 421 276 426
+              C271 432 264 437 256 437"
+            fill="url(#pele)"
+            stroke="#e0cba5"
+            strokeWidth="1.2"
+          />
+
+          {/* Braço de baixo, apoiado */}
+          <path
+            d="M146 414 C133 425 119 435 108 445
+              C100 452 102 462 112 465
+              C125 469 140 458 151 448
+              C163 437 174 429 187 426"
+            fill="url(#pele)"
+            stroke="#dfcba6"
+            strokeWidth="1.5"
+          />
+
+          {/* Mão próxima ao rosto */}
+          <path
+            d="M108 445 C101 438 94 435 89 440
+              C84 445 91 452 98 456
+              C103 460 108 462 114 461"
+            fill="url(#pele)"
+            stroke="#dfcba6"
+            strokeWidth="1.2"
+          />
+
+          {/* Dobras do tecido */}
+          <g fill="none" stroke="#b8a17c" strokeWidth="1" opacity=".65">
+            <path d="M151 414 C169 425 184 439 202 442" />
+            <path d="M172 401 C187 411 200 420 215 423" />
+            <path d="M204 452 C223 447 236 435 249 432" />
+            <path d="M272 435 C290 427 306 424 321 430" />
+            <path d="M124 435 C138 442 150 449 161 453" />
           </g>
 
-          {/* Pequenos pontos de luz */}
-          <g>
-            <path className="entrada-estrela" d="M195 82 L199 94 L211 98 L199 102 L195 114 L191 102 L179 98 L191 94 Z" />
-            <path className="entrada-estrela" d="M55 255 L58 263 L66 266 L58 269 L55 277 L52 269 L44 266 L52 263 Z" />
-            <path className="entrada-estrela" d="M335 255 L338 263 L346 266 L338 269 L335 277 L332 269 L324 266 L332 263 Z" />
-            <circle cx="105" cy="220" r="1.5" fill="#d8c49e" />
-            <circle cx="285" cy="220" r="1.5" fill="#d8c49e" />
-            <circle cx="195" cy="245" r="1.5" fill="#d8c49e" />
+          {/* Perna dobrada em primeiro plano */}
+          <path
+            d="M195 458
+              C217 465 233 477 248 488
+              C265 501 286 502 305 495
+              C322 489 339 489 350 500
+              C360 511 353 523 338 526
+              C313 532 286 521 265 522
+              C239 523 218 510 199 493
+              C185 481 173 469 165 464Z"
+            fill="url(#tecido)"
+            stroke="#d4c09a"
+            strokeWidth="1.6"
+          />
+
+          {/* Pé */}
+          <path
+            d="M338 526 C349 528 360 523 364 516
+              C367 509 361 501 350 500"
+            fill="url(#pele)"
+            stroke="#d8c39f"
+            strokeWidth="1.3"
+          />
+
+          {/* Contorno sutil da roupa e das pernas */}
+          <g fill="none" stroke="#bba782" strokeWidth="1" opacity=".7">
+            <path d="M214 469 C230 479 246 495 263 501" />
+            <path d="M267 516 C289 511 310 516 330 520" />
+            <path d="M147 447 C163 454 178 459 193 461" />
           </g>
         </svg>
 
@@ -269,7 +344,7 @@ export function Entrada() {
         </button>
 
         <button className="entrada-menu entrada-registrar" onClick={() => navegar('/registrar')}>
-          <span>✦</span>Registrar
+          <span>♧</span>Registrar
         </button>
       </section>
     </main>
