@@ -1,7 +1,14 @@
 
 import { useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom'
+
 import { Cabecalho } from './componentes/Cabecalho'
+import { Entrada } from './visoes/Entrada'
 import { Arquivo } from './visoes/Arquivo'
 import { Registrar } from './visoes/Registrar'
 import { Atlas } from './visoes/Atlas'
@@ -9,6 +16,7 @@ import { DetalheSonho } from './visoes/DetalheSonho'
 import { DetalheSimbolo } from './visoes/DetalheSimbolo'
 import { MeusSonhos } from './visoes/MeusSonhos'
 import { Conta } from './visoes/Conta'
+
 import './app.css'
 
 function RolarTopo() {
@@ -33,24 +41,38 @@ function Rodape() {
   )
 }
 
-export default function App() {
+function AppConteudo() {
+  const { pathname } = useLocation()
+  const telaEntrada = pathname === '/'
+
   return (
-    <BrowserRouter>
-      <RolarTopo />
-      <Cabecalho />
-      <main className="conteudo">
+    <>
+      {!telaEntrada && <Cabecalho />}
+
+      <main className={telaEntrada ? '' : 'conteudo'}>
         <Routes>
-          <Route path="/" element={<Arquivo />} />
+          <Route path="/" element={<Entrada />} />
+          <Route path="/arquivo" element={<Arquivo />} />
           <Route path="/registrar" element={<Registrar />} />
           <Route path="/meus-sonhos" element={<MeusSonhos />} />
           <Route path="/conta" element={<Conta />} />
           <Route path="/atlas" element={<Atlas />} />
           <Route path="/atlas/:id" element={<DetalheSimbolo />} />
           <Route path="/sonho/:id" element={<DetalheSonho />} />
-          <Route path="*" element={<Arquivo />} />
+          <Route path="*" element={<Entrada />} />
         </Routes>
       </main>
-      <Rodape />
+
+      {!telaEntrada && <Rodape />}
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <RolarTopo />
+      <AppConteudo />
     </BrowserRouter>
   )
 }
