@@ -22,6 +22,8 @@ export function Registrar() {
   const [titulo, setTitulo] = useState('')
   const [relato, setRelato] = useState('')
   const [data, setData] = useState(dataHoje())
+  const [periodo, setPeriodo] = useState<'dia' | 'noite' | 'indefinido'>('indefinido')
+  const [paralisiaSono, setParalisiaSono] = useState<'sim' | 'nao' | 'nao_sei'>('nao_sei')
   const [lucido, setLucido] = useState(false)
   const [emocoes, setEmocoes] = useState<string[]>([])
   const [novaEmocao, setNovaEmocao] = useState('')
@@ -161,6 +163,8 @@ export function Registrar() {
       cenarios,
       simbolos,
       lucido,
+      periodo,
+      paralisiaSono,
     }
 
     try {
@@ -273,6 +277,50 @@ export function Registrar() {
             max={dataHoje()}
             onChange={(e) => setData(e.target.value)}
           />
+        </div>
+
+        <div className="campo">
+          <label>Em que período acontece o sonho?</label>
+          <div className="etiquetas">
+            {[
+              { valor: 'dia', rotulo: 'Dia' },
+              { valor: 'noite', rotulo: 'Noite' },
+              { valor: 'indefinido', rotulo: 'Não é possível identificar' },
+            ].map((opcao) => (
+              <button
+                key={opcao.valor}
+                type="button"
+                className={`etiqueta${periodo === opcao.valor ? ' ativa' : ''}`}
+                onClick={() =>
+                  setPeriodo(opcao.valor as 'dia' | 'noite' | 'indefinido')
+                }
+              >
+                {opcao.rotulo}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="campo">
+          <label>Teve paralisia do sono ao acordar?</label>
+          <div className="etiquetas">
+            {[
+              { valor: 'sim', rotulo: 'Sim' },
+              { valor: 'nao', rotulo: 'Não' },
+              { valor: 'nao_sei', rotulo: 'Não sei identificar' },
+            ].map((opcao) => (
+              <button
+                key={opcao.valor}
+                type="button"
+                className={`etiqueta${paralisiaSono === opcao.valor ? ' ativa' : ''}`}
+                onClick={() =>
+                  setParalisiaSono(opcao.valor as 'sim' | 'nao' | 'nao_sei')
+                }
+              >
+                {opcao.rotulo}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="campo">
