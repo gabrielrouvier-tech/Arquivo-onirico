@@ -1473,4 +1473,412 @@
 }
 
 
+/* ==========================================
+   ARQUIVO ONÍRICO — REFINAMENTO VISUAL
+   Cabeçalho, página Arquivo e cartões
+========================================== */
+
+/* Estrutura */
+
+.conteudo {
+  max-width: 1160px;
+  padding-top: 54px;
+  padding-bottom: 90px;
+}
+
+@media (max-width: 640px) {
+  .conteudo {
+    padding: 32px 18px 64px;
+  }
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+  background: rgba(17, 26, 43, 0.96);
+  border-bottom: 1px solid rgba(198, 184, 157, 0.17);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.cabecalho-int {
+  max-width: 1160px;
+  min-height: 76px;
+  padding: 12px 24px;
+  gap: 28px;
+}
+
+.marca {
+  gap: 13px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.marca-sigla {
+  width: 42px;
+  height: 42px;
+  font-size: 14px;
+  border-color: rgba(198, 184, 157, 0.55);
+  color: #dfcfad;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.marca:hover .marca-sigla {
+  background: rgba(198, 184, 157, 0.09);
+  border-color: #dfcfad;
+}
+
+.marca-nome {
+  font-size: 15px;
+  letter-spacing: 0.19em;
+  line-height: 1.3;
+}
+
+.nav {
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-item {
+  position: relative;
+  padding: 10px 13px;
+  border-radius: 7px;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s, background 0.25s;
+}
+
+.nav-item:hover {
+  background: rgba(198, 184, 157, 0.075);
+}
+
+.pseudonimo {
+  border-color: rgba(198, 184, 157, 0.27);
+  padding: 9px 13px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (min-width: 761px) {
+  .nav-item:focus-visible,
+  .marca:focus-visible,
+  .pseudonimo:focus-visible {
+    outline: 1px solid #c6b89d;
+    outline-offset: 3px;
+  }
+}
+
+/* Abertura do Arquivo */
+
+.visao-cab {
+  margin-bottom: 0;
+  padding: 18px 0 12px;
+  text-align: center;
+}
+
+.visao-cab .antetitulo {
+  font-size: 10px;
+  letter-spacing: 0.38em;
+  color: #b19b79;
+  margin-bottom: 20px;
+}
+
+.visao-cab h1 {
+  font-size: clamp(48px, 7vw, 68px);
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  font-weight: 400;
+}
+
+.visao-cab .subtitulo {
+  margin-top: 19px;
+  max-width: 510px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #b9b1a3;
+}
+
+/* Busca */
+
+.arquivo-busca {
+  max-width: 760px;
+  width: 100%;
+  margin: 38px auto 68px;
+  padding: 20px 22px;
+  gap: 13px;
+  background: rgba(198, 184, 157, 0.035);
+  border: 1px solid rgba(198, 184, 157, 0.22);
+  border-radius: 12px;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.arquivo-busca:focus-within {
+  border-color: rgba(198, 184, 157, 0.52);
+  background: rgba(198, 184, 157, 0.055);
+}
+
+.arquivo-busca-rotulo {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: #b19b79;
+}
+
+.arquivo-busca-campo {
+  min-height: 54px;
+  padding: 0 16px;
+  gap: 13px;
+  border-radius: 7px;
+  background: rgba(9, 15, 27, 0.42);
+  border-color: rgba(198, 184, 157, 0.18);
+}
+
+.arquivo-busca-campo > span {
+  font-size: 23px;
+  color: #c6b89d;
+}
+
+.arquivo-busca-campo input {
+  font-size: 14px;
+}
+
+.arquivo-busca-campo:focus-within {
+  border-color: rgba(198, 184, 157, 0.5);
+}
+
+/* Listagem */
+
+.arquivo-listagem {
+  gap: 25px;
+}
+
+.arquivo-listagem-cabecalho {
+  padding-bottom: 17px;
+  border-bottom-color: rgba(198, 184, 157, 0.27);
+}
+
+.arquivo-listagem-cabecalho h2 {
+  font-size: 23px;
+  letter-spacing: 0.015em;
+}
+
+.arquivo-listagem-cabecalho span {
+  min-width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(198, 184, 157, 0.23);
+  border-radius: 50%;
+  color: #c6b89d;
+  font-size: 12px;
+}
+
+/* Grade */
+
+.grade-sonhos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Cartões */
+
+.cartao-sonho {
+  min-height: 270px;
+  padding: 25px 26px 21px;
+  gap: 15px;
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(198, 184, 157, 0.055),
+      rgba(198, 184, 157, 0.015)
+    ),
+    var(--painel);
+  border-color: rgba(198, 184, 157, 0.19);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cartao-sonho:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 184, 157, 0.48);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(198, 184, 157, 0.09),
+      rgba(198, 184, 157, 0.025)
+    ),
+    var(--painel);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+}
+
+.cartao-topo {
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(198, 184, 157, 0.14);
+}
+
+.cartao-data {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.cartao-lacre {
+  font-size: 11px;
+}
+
+.cartao-sonho h3 {
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.cartao-trecho {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #bdb5a7;
+}
+
+.cartao-pe {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top-color: rgba(198, 184, 157, 0.17);
+}
+
+.cartao-autor {
+  font-size: 13px;
+}
+
+.cartao-tags {
+  gap: 5px;
+}
+
+.cartao-tags em {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-color: rgba(198, 184, 157, 0.2);
+  color: #c6b89d;
+}
+
+/* Estado vazio */
+
+.vazio {
+  padding: 75px 20px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Ajustes para celular */
+
+@media (max-width: 760px) {
+  .cabecalho-int {
+    min-height: auto;
+    padding: 12px 17px 10px;
+    gap: 8px;
+  }
+
+  .marca-sigla {
+    width: 36px;
+    height: 36px;
+  }
+
+  .marca-nome {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+  }
+
+  .nav {
+    gap: 3px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(198, 184, 157, 0.12);
+  }
+
+  .nav-item {
+    padding: 10px 3px;
+    font-size: 9px;
+    letter-spacing: 0.07em;
+  }
+
+  .pseudonimo {
+    max-width: 145px;
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+
+  .visao-cab {
+    padding-top: 12px;
+  }
+
+  .visao-cab .antetitulo {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+  }
+
+  .visao-cab h1 {
+    font-size: 49px;
+  }
+
+  .visao-cab .subtitulo {
+    font-size: 13px;
+    line-height: 1.75;
+    padding: 0 8px;
+  }
+
+  .arquivo-busca {
+    margin: 29px auto 46px;
+    padding: 15px;
+  }
+
+  .arquivo-busca-campo {
+    min-height: 49px;
+  }
+
+  .arquivo-listagem {
+    gap: 19px;
+  }
+
+  .arquivo-listagem-cabecalho h2 {
+    font-size: 19px;
+  }
+
+  .grade-sonhos {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cartao-sonho {
+    min-height: 245px;
+    padding: 21px 19px 18px;
+    gap: 13px;
+  }
+
+  .cartao-sonho h3 {
+    font-size: 23px;
+  }
+
+  .cartao-trecho {
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-item {
+    font-size: 8px;
+    letter-spacing: 0.035em;
+  }
+
+  .marca-nome {
+    font-size: 12px;
+  }
+
+  .pseudonimo {
+    max-width: 125px;
+  }
+}
+
 
