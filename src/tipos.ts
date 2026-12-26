@@ -1,6 +1,10 @@
 
 export type Visibilidade = 'publico' | 'privado'
 
+export type PeriodoSonho = 'dia' | 'noite' | 'indefinido'
+
+export type ParalisiaSono = 'sim' | 'nao' | 'nao_sei'
+
 export interface Emocao {
   nome: string
   tom: 'luz' | 'sombra' | 'neutro'
@@ -80,6 +84,8 @@ export interface Sonho {
   cenarios: string[]
   simbolos: string[]
   lucido: boolean
+  periodo: PeriodoSonho
+  paralisiaSono: ParalisiaSono
 }
 
 export interface Comentario {
@@ -103,4 +109,3 @@ export interface Perfil {
   pseudonimo: string
   criadoEm: string
 }
-
