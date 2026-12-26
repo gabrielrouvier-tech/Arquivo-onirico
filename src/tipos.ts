@@ -1,10 +1,10 @@
+
 export type Visibilidade = 'publico' | 'privado'
 
 export interface Emocao {
   nome: string
   tom: 'luz' | 'sombra' | 'neutro'
 }
-
 
 export interface MatrizSimbolica {
   titulo: string
@@ -16,6 +16,29 @@ export interface MatrizSimbolica {
 export interface PerspectivaSimbolica {
   abordagem: string
   texto: string
+}
+
+export interface AnatomiaSimbolica {
+  elemento: string
+  descricao: string
+}
+
+export interface InvestigacaoSimbolica {
+  pergunta: string
+  orientacao?: string
+}
+
+export interface RelacaoSimbolica {
+  simboloId: string
+  natureza: string
+  descricao: string
+}
+
+export interface ReferenciaSimbolica {
+  autor: string
+  obra: string
+  contexto?: string
+  link?: string
 }
 
 export interface Simbolo {
@@ -33,8 +56,11 @@ export interface Simbolo {
   matrizes?: MatrizSimbolica[]
   perspectivas?: PerspectivaSimbolica[]
   polaridades?: string[]
+  anatomia?: AnatomiaSimbolica[]
+  investigacoes?: InvestigacaoSimbolica[]
+  relacoes?: RelacaoSimbolica[]
+  referencias?: ReferenciaSimbolica[]
 }
-
 
 export interface Personagem {
   nome: string
@@ -45,14 +71,14 @@ export interface Sonho {
   id: string
   titulo: string
   relato: string
-  data: string // AAAA-MM-DD
-  registradoEm: string // ISO
-  autor: string // pseudônimo
+  data: string
+  registradoEm: string
+  autor: string
   visibilidade: Visibilidade
   emocoes: string[]
   personagens: Personagem[]
   cenarios: string[]
-  simbolos: string[] // ids de Simbolo
+  simbolos: string[]
   lucido: boolean
 }
 
@@ -60,7 +86,7 @@ export interface Comentario {
   id: string
   sonhoId: string
   autor: string
-  quando: string // ISO
+  quando: string
   texto: string
 }
 
@@ -68,7 +94,7 @@ export interface Interpretacao {
   id: string
   sonhoId: string
   autor: string
-  quando: string // ISO
+  quando: string
   escola: string
   texto: string
 }
@@ -77,3 +103,4 @@ export interface Perfil {
   pseudonimo: string
   criadoEm: string
 }
+
