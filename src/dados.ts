@@ -317,17 +317,12 @@ export const EMOCAO_SUGESTOES = [
 ]
 
 export const CENARIO_SUGESTOES = [
-  'casa de infância',
   'biblioteca',
   'estação de trem',
-  'floresta',
-  'cidade submersa',
   'corredor',
   'terraço',
   'hospital',
   'escola',
-  'praia à noite',
   'torre',
-  'jardim de inverno',
 ]
 
