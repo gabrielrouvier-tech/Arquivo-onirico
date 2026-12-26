@@ -162,11 +162,11 @@ export const SIMBOLOS: Simbolo[] = [
     nota: 'Conecta planos do edifício onírico. Subir sugere aspiração; descer, retorno ao subterrâneo da memória.',
   },
   {
-    id: 'corvo',
-    nome: 'Corvo',
+    id: 'passaros',
+    nome: 'Pássaros',
     dominio: 'terrestre',
-    significados: ['mensageiro', 'presságio', 'sombra'],
-    nota: 'Ave que fala pouco e observa muito. Quase sempre traz recado de alguém ausente.',
+    significados: ['liberdade', 'movimento', 'comunicação'],
+    nota: 'Pássaros podem aparecer em voo, pousados, em bandos, presos ou cantando. A espécie, o comportamento e a relação com o sonhador importam tanto quanto a imagem do voo.',
   },
   {
     id: 'chave',
@@ -183,11 +183,11 @@ export const SIMBOLOS: Simbolo[] = [
     nota: 'Nem sempre devolve a imagem esperada. O desvio entre o rosto e o reflexo costuma ser o centro do sonho.',
   },
   {
-    id: 'nevada',
-    nome: 'Nevada',
+    id: 'floresta',
+    nome: 'Floresta',
     dominio: 'terrestre',
-    significados: ['silêncio', 'pausa', 'apagamento'],
-    nota: 'Cobrir, não destruir. A neve suspende as coisas em vez de terminá-las.',
+    significados: ['vida', 'mistério', 'orientação'],
+    nota: 'Um ambiente de muitas formas de vida, caminhos e zonas de visibilidade. A floresta pode ser acolhedora, ameaçadora, conhecida ou desconhecida. Sua vegetação e seus habitantes modificam a experiência do lugar.',
   },
   {
     id: 'porta',
@@ -195,13 +195,6 @@ export const SIMBOLOS: Simbolo[] = [
     dominio: 'arquitetonico',
     significados: ['limiar', 'escolha', 'hospitalidade'],
     nota: 'Todo limiar pergunta: do lado de dentro ou de fora? Portas trancadas em sonhos raramente pedem força; pedem outra chave.',
-  },
-  {
-    id: 'relogio',
-    nome: 'Relógio',
-    dominio: 'abstrato',
-    significados: ['prazo', 'repetição', 'ansiedade'],
-    nota: 'Nas vigílias, o tempo não corre: adensa. Ponteiros lentos indicam escrutínio, não pressa.',
   },
   {
     id: 'mao',
@@ -223,6 +216,76 @@ export const SIMBOLOS: Simbolo[] = [
     dominio: 'celeste',
     significados: ['orientação', 'distância', 'promessa'],
     nota: 'Mapa de navegação noturna. Estrelas que mudam de lugar durante o sonho indicam convicção em revisão.',
+  },
+  {
+    id: 'carro',
+    nome: 'Carro',
+    dominio: 'terrestre',
+    significados: ['deslocamento', 'autonomia', 'direção'],
+    nota: 'O carro pode ser conduzido, ocupado, perdido, desejado ou estar fora de controle. Quem dirige, quem acompanha e para onde se vai são elementos importantes da experiência.',
+  },
+  {
+    id: 'escola',
+    nome: 'Escola',
+    dominio: 'arquitetonico',
+    significados: ['aprendizado', 'avaliação', 'convivência'],
+    nota: 'Lugar de aprendizagem, regras, encontros e lembranças. A escola do sonho pode se relacionar com experiências reais, antigas ou atuais, e não apenas com o ato de aprender.',
+  },
+  {
+    id: 'onibus',
+    nome: 'Ônibus',
+    dominio: 'terrestre',
+    significados: ['trajeto', 'coletividade', 'espera'],
+    nota: 'Um transporte compartilhado, com percurso e destino que nem sempre dependem de quem sonha. Embarcar, perder, esperar ou descer podem transformar a experiência do deslocamento.',
+  },
+  {
+    id: 'celular',
+    nome: 'Celular',
+    dominio: 'abstrato',
+    significados: ['comunicação', 'conexão', 'exposição'],
+    nota: 'Dispositivo presente nas relações cotidianas. Pode aproximar pessoas, registrar acontecimentos, revelar informações ou interromper encontros. Sua presença no sonho depende do que acontece com ele.',
+  },
+  {
+    id: 'casa',
+    nome: 'Casa',
+    dominio: 'arquitetonico',
+    significados: ['intimidade', 'pertencimento', 'memória'],
+    nota: 'Espaço de moradia e convivência. Casas conhecidas, desconhecidas, antigas, em construção ou transformadas podem trazer diferentes relações com intimidade, família e pertencimento.',
+  },
+  {
+    id: 'estrada',
+    nome: 'Estrada',
+    dominio: 'terrestre',
+    significados: ['percurso', 'mudança', 'destino'],
+    nota: 'Caminho que conecta lugares e permite deslocamentos. Sua condição, direção, extensão e companhia podem modificar a experiência de seguir, parar ou retornar.',
+  },
+  {
+    id: 'encruzilhada',
+    nome: 'Encruzilhada',
+    dominio: 'terrestre',
+    significados: ['escolha', 'cruzamento', 'possibilidade'],
+    nota: 'Ponto onde caminhos se encontram ou se separam. Pode ser uma situação concreta do sonho ou um espaço de circulação, encontro e decisão. Seus sentidos também variam conforme as tradições culturais envolvidas.',
+  },
+  {
+    id: 'cachorro',
+    nome: 'Cachorro',
+    dominio: 'terrestre',
+    significados: ['companhia', 'proteção', 'vínculo'],
+    nota: 'Animal que pode aparecer como companheiro, guardião, ameaça ou lembrança. A relação com o cachorro, seu comportamento e sua familiaridade são fundamentais para investigar a imagem.',
+  },
+  {
+    id: 'favela',
+    nome: 'Favela',
+    dominio: 'arquitetonico',
+    significados: ['território', 'comunidade', 'pertencimento'],
+    nota: 'Espaço urbano marcado por histórias, redes de convivência, criação cultural, desigualdades e formas próprias de organização. A experiência de quem sonha e a favela específica imaginada não devem ser reduzidas a um único significado.',
+  },
+  {
+    id: 'praia',
+    nome: 'Praia',
+    dominio: 'aquatico',
+    significados: ['encontro', 'limite', 'exposição'],
+    nota: 'Lugar de contato entre terra e água, descanso, trabalho, circulação e convivência. Praia vazia, movimentada, conhecida ou desconhecida produz experiências muito diferentes.',
   },
 ]
 
@@ -267,3 +330,4 @@ export const CENARIO_SUGESTOES = [
   'torre',
   'jardim de inverno',
 ]
+
