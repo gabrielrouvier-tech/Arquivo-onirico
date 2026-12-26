@@ -1,10 +1,11 @@
 
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { supabase } from '../supabase'
 
 export function Cabecalho() {
   const navegar = useNavigate()
+  const { pathname } = useLocation()
   const [pseudonimo, setPseudonimo] = useState('')
   const [carregando, setCarregando] = useState(true)
   const [conectado, setConectado] = useState(false)
@@ -54,9 +55,7 @@ export function Cabecalho() {
 
   async function sairDaConta() {
     setSaindo(true)
-
     const { error } = await supabase.auth.signOut()
-
     setSaindo(false)
 
     if (error) {
@@ -66,6 +65,8 @@ export function Cabecalho() {
 
     navegar('/conta')
   }
+
+  if (pathname === '/') return null
 
   return (
     <header className="cabecalho">
@@ -83,7 +84,7 @@ export function Cabecalho() {
         </button>
 
         <nav className="nav">
-          <button type="button" onClick={() => navegar('/')} className="nav-item">
+          <button type="button" onClick={() => navegar('/arquivo')} className="nav-item">
             Arquivo
           </button>
           <button type="button" onClick={() => navegar('/registrar')} className="nav-item">
@@ -108,7 +109,6 @@ export function Cabecalho() {
             type="button"
             className="pseudonimo"
             onClick={() => navegar('/conta')}
-            title="Acessar minha conta"
           >
             {carregando
               ? 'Carregando...'
