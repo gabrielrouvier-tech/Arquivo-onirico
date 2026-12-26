@@ -105,7 +105,7 @@ export async function salvarComentarioSupabase(
 
   return {
     id: String(data.id),
-    sonhoId: String(data.id),
+    sonhoId: String(data.sonho_id),
     autor: data.autor,
     quando: data.criado_em,
     texto: data.conteudo,
@@ -160,3 +160,4 @@ export async function salvarInterpretacaoSupabase(
     texto: data.conteudo,
   }
 }
+
