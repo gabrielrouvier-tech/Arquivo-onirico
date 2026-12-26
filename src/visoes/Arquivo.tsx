@@ -150,17 +150,25 @@ export function Arquivo() {
                 <div key={s.id}>
                   <CartaoSonho sonho={s} onAbrir={abrir} />
 
-                  {isAdmin && sonhoRemoto && (
-                    <button
-                      type="button"
-                      onClick={() => excluirSonho(s)}
-                      disabled={excluindoId === s.id}
-                      style={{ marginTop: '8px' }}
-                    >
-                      {excluindoId === s.id
-                        ? 'Excluindo...'
-                        : 'Excluir sonho do Arquivo'}
-                    </button>
+          {isAdmin && sonhoRemoto && (
+  <button
+    type="button"
+    onClick={() => excluirSonho(s)}
+    disabled={excluindoId === s.id}
+    style={{
+      marginTop: '6px',
+      padding: '4px 0',
+      border: 'none',
+      background: 'transparent',
+      color: '#8a7668',
+      fontSize: '12px',
+      cursor: 'pointer',
+      opacity: 0.75,
+    }}
+  >
+    {excluindoId === s.id ? 'Excluindo...' : 'Excluir'}
+  </button>
+)}
                   )}
                 </div>
               )
