@@ -135,6 +135,21 @@ export function DetalheSonho() {
     (sid) => SIMBOLOS.find((s) => s.id === sid)?.nome ?? sid,
   )
 
+  const periodo = sonho.periodo ?? 'indefinido'
+  const paralisiaSono = sonho.paralisiaSono ?? 'nao_sei'
+
+  const rotuloPeriodo = {
+    dia: 'Dia',
+    noite: 'Noite',
+    indefinido: 'Não identificado',
+  }[periodo]
+
+  const rotuloParalisia = {
+    sim: 'Sim',
+    nao: 'Não',
+    nao_sei: 'Não identificado',
+  }[paralisiaSono]
+
   const comentariosFonte = ehSonhoRemoto ? comentarios : COMENTARIOS
   const interpretacoesFonte = ehSonhoRemoto
     ? interpretacoes
@@ -220,44 +235,49 @@ export function DetalheSonho() {
         <blockquote>{sonho.relato}</blockquote>
       </section>
 
-      {(sonho.emocoes.length > 0 ||
-        nomesSimbolos.length > 0 ||
-        sonho.personagens.length > 0 ||
-        sonho.cenarios.length > 0) && (
-        <section className="inventario">
-          {sonho.emocoes.length > 0 && (
-            <div className="pilar">
-              <small>Emoções</small>
-              <em>{sonho.emocoes.join(' · ')}</em>
-            </div>
-          )}
+      <section className="inventario">
+        <div className="pilar">
+          <small>Período do sonho</small>
+          <em>{rotuloPeriodo}</em>
+        </div>
 
-          {nomesSimbolos.length > 0 && (
-            <div className="pilar">
-              <small>Símbolos</small>
-              <em>{nomesSimbolos.join(' · ')}</em>
-            </div>
-          )}
+        <div className="pilar">
+          <small>Paralisia do sono ao acordar</small>
+          <em>{rotuloParalisia}</em>
+        </div>
 
-          {sonho.personagens.length > 0 && (
-            <div className="pilar">
-              <small>Personagens</small>
-              <em>
-                {sonho.personagens
-                  .map((p) => (p.papel ? `${p.nome} (${p.papel})` : p.nome))
-                  .join(' · ')}
-              </em>
-            </div>
-          )}
+        {sonho.emocoes.length > 0 && (
+          <div className="pilar">
+            <small>Emoções</small>
+            <em>{sonho.emocoes.join(' · ')}</em>
+          </div>
+        )}
 
-          {sonho.cenarios.length > 0 && (
-            <div className="pilar">
-              <small>Cenários</small>
-              <em>{sonho.cenarios.join(' · ')}</em>
-            </div>
-          )}
-        </section>
-      )}
+        {nomesSimbolos.length > 0 && (
+          <div className="pilar">
+            <small>Símbolos</small>
+            <em>{nomesSimbolos.join(' · ')}</em>
+          </div>
+        )}
+
+        {sonho.personagens.length > 0 && (
+          <div className="pilar">
+            <small>Personagens</small>
+            <em>
+              {sonho.personagens
+                .map((p) => (p.papel ? `${p.nome} (${p.papel})` : p.nome))
+                .join(' · ')}
+            </em>
+          </div>
+        )}
+
+        {sonho.cenarios.length > 0 && (
+          <div className="pilar">
+            <small>Cenários</small>
+            <em>{sonho.cenarios.join(' · ')}</em>
+          </div>
+        )}
+      </section>
 
       <Ornamento />
 
