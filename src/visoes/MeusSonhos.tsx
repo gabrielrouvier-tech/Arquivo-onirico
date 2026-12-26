@@ -60,6 +60,8 @@ export function MeusSonhos() {
           cenarios: row.cenarios ?? [],
           simbolos: row.simbolos ?? [],
           lucido: row.lucido ?? false,
+          periodo: row.periodo ?? 'indefinido',
+          paralisiaSono: row.paralisia_sono ?? 'nao_sei',
         })))
       }
 
