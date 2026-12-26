@@ -1,11 +1,10 @@
 
 import { useEffect, useState } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 
 export function Cabecalho() {
   const navegar = useNavigate()
-  const { pathname } = useLocation()
   const [pseudonimo, setPseudonimo] = useState('')
   const [carregando, setCarregando] = useState(true)
   const [conectado, setConectado] = useState(false)
@@ -65,8 +64,6 @@ export function Cabecalho() {
 
     navegar('/conta')
   }
-
-  if (pathname === '/') return null
 
   return (
     <header className="cabecalho">
