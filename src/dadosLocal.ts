@@ -1,3 +1,4 @@
+
 import type { Perfil, Sonho, Visibilidade } from './tipos'
 
 const PERFIL_CHAVE = 'arquivo-onirico.perfil'
@@ -23,8 +24,16 @@ export function carregarSonhosProprios(): Sonho[] {
   try {
     const bruto = localStorage.getItem(SONHOS_CHAVE)
     if (!bruto) return []
-    const dados = JSON.parse(bruto) as Sonho[]
-    return Array.isArray(dados) ? dados : []
+
+    const dados = JSON.parse(bruto) as Partial<Sonho>[]
+
+    if (!Array.isArray(dados)) return []
+
+    return dados.map((sonho) => ({
+      ...sonho,
+      periodo: sonho.periodo ?? 'indefinido',
+      paralisiaSono: sonho.paralisiaSono ?? 'nao_sei',
+    })) as Sonho[]
   } catch {
     return []
   }
