@@ -25,7 +25,7 @@ export function Entrada() {
 .entrada::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   top: 8%;
   width: 58%;
   height: 78%;
