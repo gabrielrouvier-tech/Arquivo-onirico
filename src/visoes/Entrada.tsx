@@ -9,6 +9,7 @@ export function Entrada() {
       <style>{`
         .entrada {
           min-height: 100svh;
+          box-sizing: border-box;
           overflow: hidden;
           position: relative;
           display: flex;
@@ -18,13 +19,14 @@ export function Entrada() {
           background: #111a2b;
           font-family: Georgia, serif;
           isolation: isolate;
+          padding: 0 22px;
         }
 
         .entrada::before,
         .entrada::after {
           content: "";
           position: absolute;
-          z-index: 0;
+          z-index: -1;
           top: 8%;
           width: 58%;
           height: 78%;
@@ -53,169 +55,125 @@ export function Entrada() {
         .entrada-marca {
           position: relative;
           z-index: 1;
-          margin-top: 105px;
+          margin-top: clamp(110px, 20vh, 180px);
           text-align: center;
-          font-size: clamp(19px, 5vw, 25px);
+          font-size: clamp(27px, 7vw, 38px);
           letter-spacing: 7px;
-          line-height: 1.5;
+          line-height: 1.4;
           color: #e0d1ae;
+          white-space: nowrap;
         }
 
         .entrada-marca span {
           display: block;
-          margin-top: 12px;
-          font-size: 9px;
-          letter-spacing: 2px;
+          margin-top: 16px;
+          font-size: 10px;
+          letter-spacing: 2.5px;
           opacity: .75;
-        }
-
-        .entrada-cena {
-          position: relative;
-          width: 100%;
-          max-width: 560px;
-          height: 590px;
-          margin-top: 12px;
-          z-index: 1;
-        }
-
-        .entrada-fios {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          overflow: visible;
-          pointer-events: none;
-        }
-
-        .entrada-fios path {
-          fill: none;
-          stroke: #c9b58e;
-          stroke-width: .65;
-          stroke-linecap: round;
-          opacity: .65;
-          stroke-dasharray: 100;
-          stroke-dashoffset: 100;
-          animation: fio-aparecer 1.8s ease forwards;
-        }
-
-        .entrada-fios path:nth-child(1) {
-          animation-delay: .3s;
-        }
-
-        .entrada-fios path:nth-child(2) {
-          animation-delay: .6s;
-        }
-
-        .entrada-fios path:nth-child(3) {
-          animation-delay: .9s;
-        }
-
-        .entrada-fios path:nth-child(4) {
-          animation-delay: 1.2s;
+          white-space: normal;
         }
 
         .entrada-menu {
-          position: absolute;
-          z-index: 2;
-          transform: translate(-50%, 12px);
-          opacity: 0;
-          border: 0;
-          background: transparent;
-          color: #e2d2b0;
-          font-family: Georgia, serif;
-          text-transform: uppercase;
-          letter-spacing: 2px;
-          font-size: 12px;
-          padding: 12px 5px;
-          cursor: pointer;
-          text-align: center;
-          white-space: nowrap;
-          animation: entrada-subir .9s ease forwards;
+          position: relative;
+          z-index: 1;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+          width: 100%;
+          max-width: 390px;
+          margin-top: clamp(75px, 13vh, 115px);
         }
 
-        .entrada-menu span {
-          display: block;
-          font-size: 23px;
-          margin-bottom: 8px;
+        .entrada-botao {
+          min-height: 112px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          border: 1px solid rgba(201, 181, 142, .42);
+          border-radius: 3px;
+          background: rgba(20, 31, 49, .38);
+          color: #e2d2b0;
+          font-family: Georgia, serif;
+          font-size: 12px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition:
+            background .3s ease,
+            border-color .3s ease,
+            transform .3s ease;
+          animation: botao-aparecer .8s ease both;
+        }
+
+        .entrada-botao:nth-child(1) {
+          animation-delay: .2s;
+        }
+
+        .entrada-botao:nth-child(2) {
+          animation-delay: .4s;
+        }
+
+        .entrada-botao:nth-child(3) {
+          animation-delay: .6s;
+        }
+
+        .entrada-botao:nth-child(4) {
+          animation-delay: .8s;
+        }
+
+        .entrada-botao span {
+          font-size: 25px;
           line-height: 1;
           color: #d9c49b;
         }
 
-        .entrada-menu:active {
-          color: #fff0cf;
+        .entrada-botao:active {
+          transform: scale(.97);
+          background: rgba(201, 181, 142, .12);
         }
 
-        .entrada-arquivo {
-          left: 19%;
-          top: 25%;
-          animation-delay: .3s;
-        }
-
-        .entrada-atlas {
-          left: 81%;
-          top: 25%;
-          animation-delay: .6s;
-        }
-
-        .entrada-meus {
-          left: 19%;
-          top: 43%;
-          animation-delay: .9s;
-        }
-
-        .entrada-registrar {
-          left: 81%;
-          top: 43%;
-          animation-delay: 1.2s;
-        }
-
-        @keyframes entrada-subir {
+        @keyframes botao-aparecer {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
           to {
             opacity: 1;
-            transform: translate(-50%, 0);
-          }
-        }
-
-        @keyframes fio-aparecer {
-          to {
-            stroke-dashoffset: 0;
+            transform: translateY(0);
           }
         }
 
         @media (min-width: 600px) {
-          .entrada-marca {
-            margin-top: 75px;
-          }
-
-          .entrada-cena {
-            height: 650px;
-          }
-
           .entrada-menu {
+            margin-top: 100px;
+            gap: 22px;
+          }
+
+          .entrada-botao {
+            min-height: 135px;
             font-size: 14px;
           }
         }
 
-        @media (max-height: 750px) {
+        @media (max-height: 700px) {
           .entrada-marca {
+            margin-top: 65px;
+          }
+
+          .entrada-menu {
             margin-top: 55px;
           }
 
-          .entrada-cena {
-            height: 540px;
+          .entrada-botao {
+            min-height: 90px;
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .entrada-menu {
+          .entrada-botao {
             animation: none;
-            opacity: 1;
-            transform: translate(-50%, 0);
-          }
-
-          .entrada-fios path {
-            animation: none;
-            stroke-dashoffset: 0;
           }
         }
       `}</style>
@@ -225,24 +183,9 @@ export function Entrada() {
         <span>BIBLIOTECA DE SONHOS COMPARTILHADOS</span>
       </div>
 
-      <section
-        className="entrada-cena"
-        aria-label="Navegação do Arquivo Onírico"
-      >
-        <svg
-          className="entrada-fios"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path d="M 29 30 C 33 28, 37 34, 43 32" />
-          <path d="M 71 30 C 67 28, 63 34, 57 32" />
-          <path d="M 29 48 C 34 46, 37 52, 43 50" />
-          <path d="M 71 48 C 66 46, 63 52, 57 50" />
-        </svg>
-
+      <nav className="entrada-menu">
         <button
-          className="entrada-menu entrada-arquivo"
+          className="entrada-botao"
           onClick={() => navegar('/arquivo')}
         >
           <span>✧</span>
@@ -250,7 +193,7 @@ export function Entrada() {
         </button>
 
         <button
-          className="entrada-menu entrada-atlas"
+          className="entrada-botao"
           onClick={() => navegar('/atlas')}
         >
           <span>▤</span>
@@ -258,7 +201,7 @@ export function Entrada() {
         </button>
 
         <button
-          className="entrada-menu entrada-meus"
+          className="entrada-botao"
           onClick={() => navegar('/meus-sonhos')}
         >
           <span>☾</span>
@@ -266,13 +209,13 @@ export function Entrada() {
         </button>
 
         <button
-          className="entrada-menu entrada-registrar"
+          className="entrada-botao"
           onClick={() => navegar('/registrar')}
         >
           <span>✎</span>
           Registrar
         </button>
-      </section>
+      </nav>
     </main>
   )
 }
