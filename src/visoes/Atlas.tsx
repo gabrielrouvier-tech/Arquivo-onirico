@@ -49,18 +49,31 @@ export function Atlas() {
       ativo = false
     }
   }, [])
+const usosPorSimbolo = useMemo(() => {
+  const mapa = new Map<string, number>()
 
-  const usosPorSimbolo = useMemo(() => {
-    const mapa = new Map<string, number>()
+  for (const sonho of sonhos) {
+    const idsReconhecidos = new Set(
+      sonho.simbolos
+        .map((valor) => {
+          const busca = valor.trim().toLocaleLowerCase('pt-BR')
 
-    for (const sonho of sonhos) {
-      for (const id of new Set(sonho.simbolos)) {
-        mapa.set(id, (mapa.get(id) ?? 0) + 1)
-      }
+          return SIMBOLOS.find(
+            (simbolo) =>
+              simbolo.id.toLocaleLowerCase('pt-BR') === busca ||
+              simbolo.nome.toLocaleLowerCase('pt-BR') === busca,
+          )?.id
+        })
+        .filter((id): id is string => Boolean(id)),
+    )
+
+    for (const id of idsReconhecidos) {
+      mapa.set(id, (mapa.get(id) ?? 0) + 1)
     }
+  }
 
-    return mapa
-  }, [sonhos])
+  return mapa
+}, [sonhos])
 
   const recorrentes = useMemo(
     () =>
