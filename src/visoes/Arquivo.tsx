@@ -138,50 +138,37 @@ export function Arquivo() {
 
         {visiveis.length > 0 ? (
           <div className="grade-sonhos">
-            {visiveis.map((s) => {
-              const sonhoRemoto = sonhosRemotos.some(
-                (remoto) =>
-                  remoto.id === s.id &&
-                  remoto.titulo === s.titulo &&
-                  remoto.data === s.data,
-              )
-
-              return (
-                <div key={s.id}>
-                  <CartaoSonho sonho={s} onAbrir={abrir} />
-
-          {isAdmin && sonhoRemoto && (
-  <button
-    type="button"
-    onClick={() => excluirSonho(s)}
-    disabled={excluindoId === s.id}
-    style={{
-      marginTop: '6px',
-      padding: '4px 0',
-      border: 'none',
-      background: 'transparent',
-      color: '#8a7668',
-      fontSize: '12px',
-      cursor: 'pointer',
-      opacity: 0.75,
-    }}
-  >
-    {excluindoId === s.id ? 'Excluindo...' : 'Excluir'}
-  </button>
-)}
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        ) : (
-          <p className="vazio">
-            Nenhum sonho corresponde à busca. O arquivo aguarda novos relatos.
-          </p>
-        )}
-      </section>
-
-      <Ornamento />
-    </>
+           {visiveis.map((s) => {
+  const sonhoRemoto = sonhosRemotos.some(
+    (remoto) =>
+      remoto.id === s.id &&
+      remoto.titulo === s.titulo &&
+      remoto.data === s.data,
   )
-}
+
+  return (
+    <div key={s.id}>
+      <CartaoSonho sonho={s} onAbrir={abrir} />
+
+      {isAdmin && sonhoRemoto && (
+        <button
+          type="button"
+          onClick={() => excluirSonho(s)}
+          disabled={excluindoId === s.id}
+          style={{
+            marginTop: '6px',
+            padding: '4px 0',
+            border: 'none',
+            background: 'transparent',
+            color: '#8a7668',
+            fontSize: '12px',
+            cursor: 'pointer',
+            opacity: 0.75,
+          }}
+        >
+          {excluindoId === s.id ? 'Excluindo...' : 'Excluir'}
+        </button>
+      )}
+    </div>
+  )
+})}
