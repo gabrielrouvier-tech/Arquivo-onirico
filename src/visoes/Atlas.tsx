@@ -93,35 +93,47 @@ const usosPorSimbolo = useMemo(() => {
   )
 
   const associacoes = useMemo(() => {
-    const mapa = new Map<string, number>()
+  const mapa = new Map<string, number>()
 
-    for (const sonho of sonhos) {
-      const ids = [...new Set(sonho.simbolos)].filter((id) =>
-        SIMBOLOS.some((simbolo) => simbolo.id === id),
-      )
+  for (const sonho of sonhos) {
+    const ids = [
+      ...new Set(
+        sonho.simbolos
+          .map((valor) => {
+            const busca = valor.trim().toLocaleLowerCase('pt-BR')
 
-      for (let i = 0; i < ids.length; i++) {
-        for (let j = i + 1; j < ids.length; j++) {
-          const chave = [ids[i], ids[j]].sort().join('|')
-          mapa.set(chave, (mapa.get(chave) ?? 0) + 1)
-        }
+            return SIMBOLOS.find(
+              (simbolo) =>
+                simbolo.id.toLocaleLowerCase('pt-BR') === busca ||
+                simbolo.nome.toLocaleLowerCase('pt-BR') === busca,
+            )?.id
+          })
+          .filter((id): id is string => Boolean(id)),
+      ),
+    ]
+
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const chave = [ids[i], ids[j]].sort().join('|')
+        mapa.set(chave, (mapa.get(chave) ?? 0) + 1)
       }
     }
+  }
 
-    return [...mapa.entries()]
-      .map(([chave, quantidade]) => {
-        const [idA, idB] = chave.split('|')
+  return [...mapa.entries()]
+    .map(([chave, quantidade]) => {
+      const [idA, idB] = chave.split('|')
 
-        return {
-          simboloA: SIMBOLOS.find((s) => s.id === idA),
-          simboloB: SIMBOLOS.find((s) => s.id === idB),
-          quantidade,
-        }
-      })
-      .filter((item) => item.simboloA && item.simboloB)
-      .sort((a, b) => b.quantidade - a.quantidade)
-      .slice(0, 4)
-  }, [sonhos])
+      return {
+        simboloA: SIMBOLOS.find((s) => s.id === idA),
+        simboloB: SIMBOLOS.find((s) => s.id === idB),
+        quantidade,
+      }
+    })
+    .filter((item) => item.simboloA && item.simboloB)
+    .sort((a, b) => b.quantidade - a.quantidade)
+    .slice(0, 4)
+}, [sonhos])
 
   const dominios = useMemo(() => {
     const grupos = new Map<string, typeof SIMBOLOS>()
