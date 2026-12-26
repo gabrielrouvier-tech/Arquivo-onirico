@@ -1,3 +1,4 @@
+
 import type {
   Comentario,
   Interpretacao,
@@ -42,6 +43,107 @@ export const SIMBOLOS: Simbolo[] = [
       'Calmaria ↔ Agitação',
       'Travessia ↔ Imobilidade',
       'Continuidade ↔ Ruptura'
+    ],
+
+    anatomia: [
+      {
+        elemento: 'Superfície',
+        descricao: 'É a região de contato entre a água e o mundo exterior. Pode aparecer como espelho, fronteira, lugar de navegação ou plano que oculta o que existe abaixo.'
+      },
+      {
+        elemento: 'Profundidade',
+        descricao: 'A dimensão vertical do mar. A experiência de mergulhar, afundar ou tentar alcançar o fundo introduz questões sobre distância, desconhecimento, pressão e descoberta.'
+      },
+      {
+        elemento: 'Ondas',
+        descricao: 'Movimentos que se formam e se desfazem continuamente. Sua intensidade, direção e repetição podem transformar o mar em uma imagem de movimento, instabilidade ou ritmo.'
+      },
+      {
+        elemento: 'Marés',
+        descricao: 'Movimentos periódicos de avanço e recuo das águas. Introduzem a dimensão dos ciclos, das variações e das forças que atuam mesmo sem serem diretamente percebidas.'
+      },
+      {
+        elemento: 'Correntes',
+        descricao: 'Movimentos que atravessam a água e nem sempre são visíveis na superfície. Podem ser investigadas como forças que conduzem, desviam ou dificultam o deslocamento.'
+      },
+      {
+        elemento: 'Horizonte',
+        descricao: 'Linha distante que separa visualmente céu e mar. Marca o limite do campo de visão e a presença de algo que pode ser percebido, mas ainda não alcançado.'
+      },
+      {
+        elemento: 'Costa',
+        descricao: 'Região de encontro entre terra e água. Praias, falésias, portos e rochedos apresentam diferentes formas de aproximação, separação e permanência.'
+      },
+      {
+        elemento: 'Tempestade',
+        descricao: 'Condição de intensa movimentação das águas e da atmosfera. Altera a possibilidade de navegar, observar e permanecer no mar.'
+      },
+      {
+        elemento: 'Fundo marinho',
+        descricao: 'Região pouco visível ou inacessível a partir da superfície. Pode conter areia, rochas, ruínas, organismos e objetos que modificam a imagem do mar.'
+      }
+    ],
+
+    investigacoes: [
+      {
+        pergunta: 'Em que posição você se encontra diante do mar?',
+        orientacao: 'Observe se está dentro da água, na margem, em uma embarcação, olhando de longe ou tentando chegar até ela.'
+      },
+      {
+        pergunta: 'Como a água se apresenta?',
+        orientacao: 'Considere temperatura, cor, transparência, profundidade, movimento e condições de visibilidade.'
+      },
+      {
+        pergunta: 'O mar permite aproximação ou oferece resistência?',
+        orientacao: 'Investigue se é possível entrar, nadar, atravessar, navegar ou permanecer próximo da água.'
+      },
+      {
+        pergunta: 'O que existe abaixo da superfície?',
+        orientacao: 'Observe se o fundo pode ser visto, se está oculto ou se alguma coisa emerge das profundezas.'
+      },
+      {
+        pergunta: 'O mar está em relação com quais outros elementos?',
+        orientacao: 'Barcos, ilhas, animais, construções, pessoas, lua, chuva e tempestades podem modificar a experiência da imagem.'
+      },
+      {
+        pergunta: 'O que acontece na relação entre você e o mar?',
+        orientacao: 'Observe se existe contemplação, medo, atração, pertencimento, confronto, deslocamento ou indiferença.'
+      },
+      {
+        pergunta: 'O mar muda durante o sonho?',
+        orientacao: 'A passagem de calmaria para tempestade, de águas rasas para profundas ou de mar aberto para uma enseada pode ser importante.'
+      }
+    ],
+
+    relacoes: [
+      {
+        simboloId: 'lua',
+        natureza: 'Relação celeste e cíclica',
+        descricao: 'A lua pode aparecer em relação com as marés, a noite, a luminosidade e a percepção das águas. A associação permite investigar como os ciclos celestes modificam a imagem marítima.'
+      },
+      {
+        simboloId: 'ponte',
+        natureza: 'Relação de travessia',
+        descricao: 'A ponte estabelece uma passagem construída entre dois pontos, enquanto o mar pode representar uma extensão a ser atravessada. Juntos, podem introduzir diferentes formas de transição.'
+      }
+    ],
+
+    referencias: [
+      {
+        autor: 'Homero',
+        obra: 'Ilíada',
+        contexto: 'Referência à cosmologia arcaica grega e à figura de Oceanus.'
+      },
+      {
+        autor: 'Hesíodo',
+        obra: 'Teogonia',
+        contexto: 'Genealogia das divindades e organização das forças primordiais.'
+      },
+      {
+        autor: 'Autores babilônicos',
+        obra: 'Enūma Eliš',
+        contexto: 'Narrativa cosmogônica que apresenta Apsu e Tiamat.'
+      }
     ]
   },
 
