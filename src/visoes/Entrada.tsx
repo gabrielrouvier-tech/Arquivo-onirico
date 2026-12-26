@@ -7,17 +7,56 @@ export function Entrada() {
   return (
     <main className="entrada">
       <style>{`
-        .entrada {
-          min-height: 100svh;
-          overflow: hidden;
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          color: #dfcfad;
-          background: radial-gradient(ellipse at 50% 65%, #1c2a40 0%, #111a2b 68%);
-          font-family: Georgia, serif;
-        }
+
+.entrada {
+  min-height: 100svh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #dfcfad;
+  background: #111a2b;
+  font-family: Georgia, serif;
+  isolation: isolate;
+}
+
+.entrada::before,
+.entrada::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  width: 58%;
+  height: 78%;
+  pointer-events: none;
+  filter: blur(35px);
+  opacity: .48;
+  border-radius: 50%;
+}
+
+.entrada::before {
+  left: -25%;
+  background:
+    radial-gradient(ellipse at 25% 25%, rgba(117, 139, 159, .42), transparent 48%),
+    radial-gradient(ellipse at 75% 48%, rgba(87, 111, 139, .35), transparent 50%),
+    radial-gradient(ellipse at 30% 75%, rgba(159, 150, 135, .22), transparent 45%);
+}
+
+.entrada::after {
+  right: -25%;
+  background:
+    radial-gradient(ellipse at 75% 25%, rgba(117, 139, 159, .42), transparent 48%),
+    radial-gradient(ellipse at 25% 52%, rgba(87, 111, 139, .35), transparent 50%),
+    radial-gradient(ellipse at 70% 78%, rgba(159, 150, 135, .22), transparent 45%);
+}
+
+.entrada-marca,
+.entrada-cena {
+  position: relative;
+  z-index: 1;
+}
+
 
         .entrada-marca {
           margin-top: 105px;
