@@ -8,7 +8,6 @@ import {
 } from 'react-router-dom'
 
 import { Cabecalho } from './componentes/Cabecalho'
-import { Entrada } from './visoes/Entrada'
 import { Arquivo } from './visoes/Arquivo'
 import { Registrar } from './visoes/Registrar'
 import { Atlas } from './visoes/Atlas'
@@ -42,16 +41,13 @@ function Rodape() {
 }
 
 function AppConteudo() {
-  const { pathname } = useLocation()
-  const telaEntrada = pathname === '/'
-
   return (
     <>
-      {!telaEntrada && <Cabecalho />}
+      <Cabecalho />
 
-      <main className={telaEntrada ? '' : 'conteudo'}>
+      <main className="conteudo">
         <Routes>
-          <Route path="/" element={<Entrada />} />
+          <Route path="/" element={<Arquivo />} />
           <Route path="/arquivo" element={<Arquivo />} />
           <Route path="/registrar" element={<Registrar />} />
           <Route path="/meus-sonhos" element={<MeusSonhos />} />
@@ -59,11 +55,11 @@ function AppConteudo() {
           <Route path="/atlas" element={<Atlas />} />
           <Route path="/atlas/:id" element={<DetalheSimbolo />} />
           <Route path="/sonho/:id" element={<DetalheSonho />} />
-          <Route path="*" element={<Entrada />} />
+          <Route path="*" element={<Arquivo />} />
         </Routes>
       </main>
 
-      {!telaEntrada && <Rodape />}
+      <Rodape />
     </>
   )
 }
