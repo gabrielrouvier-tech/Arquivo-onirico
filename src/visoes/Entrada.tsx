@@ -29,20 +29,49 @@ export function Entrada() {
           width: 75%;
           height: 100%;
           pointer-events: none;
-          opacity: .48;
-          background-repeat: no-repeat;
-          background-size: 100% 100%;
+          filter: blur(48px);
+          opacity: .85;
+          border-radius: 50%;
         }
 
         .entrada::before {
-          left: -20%;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 800'%3E%3Cg fill='none' stroke='%23b9b19c' stroke-width='1.2' opacity='.8'%3E%3Cpath d='M-80 180 C20 80 90 120 130 75 S240 30 280 100 S390 160 530 70'/%3E%3Cpath d='M-90 195 C10 95 100 140 140 95 S250 50 290 120 S400 180 540 90'/%3E%3Cpath d='M-100 210 C0 110 110 160 150 115 S260 70 300 140 S410 200 550 110'/%3E%3Cpath d='M-100 225 C0 125 120 180 160 135 S270 90 310 160 S420 220 550 130'/%3E%3Cpath d='M-80 500 C30 400 100 440 150 390 S260 350 300 420 S410 480 530 390'/%3E%3Cpath d='M-90 515 C20 415 110 455 160 405 S270 365 310 435 S420 495 540 405'/%3E%3Cpath d='M-100 530 C10 430 120 470 170 420 S280 380 320 450 S430 510 550 420'/%3E%3Cpath d='M-100 545 C10 445 130 485 180 435 S290 395 330 465 S440 525 550 435'/%3E%3Cpath d='M-90 690 C20 600 100 625 160 580 S270 550 320 610 S420 670 540 590'/%3E%3Cpath d='M-100 705 C10 615 110 640 170 595 S280 565 330 625 S430 685 550 605'/%3E%3C/g%3E%3C/svg%3E");
+          left: -38%;
+          background:
+            radial-gradient(
+              ellipse at 30% 25%,
+              rgba(133, 153, 174, .55),
+              transparent 55%
+            ),
+            radial-gradient(
+              ellipse at 75% 50%,
+              rgba(91, 119, 151, .48),
+              transparent 52%
+            ),
+            radial-gradient(
+              ellipse at 35% 80%,
+              rgba(160, 151, 137, .32),
+              transparent 48%
+            );
         }
 
         .entrada::after {
-          right: -20%;
-          transform: scaleX(-1);
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 800'%3E%3Cg fill='none' stroke='%23b9b19c' stroke-width='1.2' opacity='.8'%3E%3Cpath d='M-80 180 C20 80 90 120 130 75 S240 30 280 100 S390 160 530 70'/%3E%3Cpath d='M-90 195 C10 95 100 140 140 95 S250 50 290 120 S400 180 540 90'/%3E%3Cpath d='M-100 210 C0 110 110 160 150 115 S260 70 300 140 S410 200 550 110'/%3E%3Cpath d='M-100 225 C0 125 120 180 160 135 S270 90 310 160 S420 220 550 130'/%3E%3Cpath d='M-80 500 C30 400 100 440 150 390 S260 350 300 420 S410 480 530 390'/%3E%3Cpath d='M-90 515 C20 415 110 455 160 405 S270 365 310 435 S420 495 540 405'/%3E%3Cpath d='M-100 530 C10 430 120 470 170 420 S280 380 320 450 S430 510 550 420'/%3E%3Cpath d='M-100 545 C10 445 130 485 180 435 S290 395 330 465 S440 525 550 435'/%3E%3Cpath d='M-90 690 C20 600 100 625 160 580 S270 550 320 610 S420 670 540 590'/%3E%3Cpath d='M-100 705 C10 615 110 640 170 595 S280 565 330 625 S430 685 550 605'/%3E%3C/g%3E%3C/svg%3E");
+          right: -38%;
+          background:
+            radial-gradient(
+              ellipse at 70% 25%,
+              rgba(133, 153, 174, .55),
+              transparent 55%
+            ),
+            radial-gradient(
+              ellipse at 25% 50%,
+              rgba(91, 119, 151, .48),
+              transparent 52%
+            ),
+            radial-gradient(
+              ellipse at 65% 80%,
+              rgba(160, 151, 137, .32),
+              transparent 48%
+            );
         }
 
         .entrada-marca {
