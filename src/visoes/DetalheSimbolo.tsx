@@ -55,15 +55,41 @@ export function DetalheSimbolo() {
   }, [])
 
   const sonhosRelacionados = useMemo(
-    () => sonhos.filter((sonho) => sonho.simbolos.includes(id ?? '')),
-    [sonhos, id],
+    () =>
+      sonhos.filter((sonho) =>
+        sonho.simbolos.some((valor) => {
+          const busca = valor.trim().toLocaleLowerCase('pt-BR')
+
+          return (
+            busca === id?.toLocaleLowerCase('pt-BR') ||
+            busca === simbolo?.nome.toLocaleLowerCase('pt-BR')
+          )
+        }),
+      ),
+    [sonhos, id, simbolo],
   )
 
   const associacoes = useMemo(() => {
     const contagem = new Map<string, number>()
 
     for (const sonho of sonhosRelacionados) {
-      for (const outroId of new Set(sonho.simbolos)) {
+      const ids = [
+        ...new Set(
+          sonho.simbolos
+            .map((valor) => {
+              const busca = valor.trim().toLocaleLowerCase('pt-BR')
+
+              return SIMBOLOS.find(
+                (s) =>
+                  s.id.toLocaleLowerCase('pt-BR') === busca ||
+                  s.nome.toLocaleLowerCase('pt-BR') === busca,
+              )?.id
+            })
+            .filter((valor): valor is string => Boolean(valor)),
+        ),
+      ]
+
+      for (const outroId of ids) {
         if (outroId !== id) {
           contagem.set(outroId, (contagem.get(outroId) ?? 0) + 1)
         }
