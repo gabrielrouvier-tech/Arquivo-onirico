@@ -76,6 +76,8 @@ export function Arquivo() {
   }
 
   async function excluirSonho(sonho: Sonho) {
+    if (excluindoId === sonho.id) return
+
     const confirmar = window.confirm(
       `Deseja realmente excluir o sonho "${sonho.titulo}" do Arquivo? Esta ação não poderá ser desfeita.`,
     )
@@ -89,17 +91,18 @@ export function Arquivo() {
       .delete()
       .eq('id', Number(sonho.id))
 
-    setExcluindoId(null)
-
     if (error) {
       console.error('Erro ao excluir sonho:', error)
       alert('Não foi possível excluir o sonho. Tente novamente.')
+      setExcluindoId(null)
       return
     }
 
     setSonhosRemotos((atuais) =>
       atuais.filter((item) => item.id !== sonho.id),
     )
+
+    setExcluindoId(null)
   }
 
   return (
@@ -117,6 +120,7 @@ export function Arquivo() {
         <label className="arquivo-busca-rotulo" htmlFor="busca-arquivo">
           Buscar no Arquivo
         </label>
+
         <div className="arquivo-busca-campo">
           <span aria-hidden="true">⌕</span>
           <input
@@ -138,42 +142,58 @@ export function Arquivo() {
 
         {visiveis.length > 0 ? (
           <div className="grade-sonhos">
-           {visiveis.map((s) => {
-  const sonhoRemoto = sonhosRemotos.some(
-    (remoto) =>
-      remoto.id === s.id &&
-      remoto.titulo === s.titulo &&
-      remoto.data === s.data,
-  )
+            {visiveis.map((s) => {
+              const sonhoRemoto = sonhosRemotos.some(
+                (remoto) =>
+                  remoto.id === s.id &&
+                  remoto.titulo === s.titulo &&
+                  remoto.data === s.data,
+              )
 
-  return (
-    <div key={s.id}>
-      <CartaoSonho sonho={s} onAbrir={abrir} />
+              return (
+                <div key={s.id}>
+                  <CartaoSonho sonho={s} onAbrir={abrir} />
 
-{isAdmin && sonhoRemoto && (
-  <span
-    onClick={() => excluirSonho(s)}
-    style={{
-      display: 'inline-block',
-      marginTop: '8px',
-      padding: '0',
-      background: 'none',
-      border: 'none',
-      color: '#8a7668',
-      fontSize: '12px',
-      fontWeight: 400,
-      cursor: 'pointer',
-      textDecoration: 'underline',
-      textUnderlineOffset: '3px',
-    }}
-  >
-    {excluindoId === s.id ? 'Excluindo...' : 'Excluir sonho'}
-  </span>
-)}
-        >
-          {excluindoId === s.id ? 'Excluindo...' : 'Excluir'}
-        </button>
-      )}
-    </div>
+                  {isAdmin && sonhoRemoto && (
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => excluirSonho(s)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          excluirSonho(s)
+                        }
+                      }}
+                      style={{
+                        all: 'unset',
+                        display: 'block',
+                        width: 'fit-content',
+                        marginTop: '8px',
+                        color: '#8a7668',
+                        fontSize: '11px',
+                        lineHeight: '1.4',
+                        cursor: excluindoId === s.id ? 'default' : 'pointer',
+                        textDecoration: 'underline',
+                        textUnderlineOffset: '3px',
+                        opacity: excluindoId === s.id ? 0.5 : 0.75,
+                      }}
+                    >
+                      {excluindoId === s.id ? 'Excluindo...' : 'Excluir sonho'}
+                    </span>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        ) : (
+          <p className="vazio">
+            Nenhum sonho corresponde à busca. O arquivo aguarda novos relatos.
+          </p>
+        )}
+      </section>
+
+      <Ornamento />
+    </>
   )
-})}
+}
