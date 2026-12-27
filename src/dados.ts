@@ -225,13 +225,6 @@ export const SIMBOLOS: Simbolo[] = [
     nota: 'O carro pode ser conduzido, ocupado, perdido, desejado ou estar fora de controle. Quem dirige, quem acompanha e para onde se vai são elementos importantes da experiência.',
   },
   {
-    id: 'escola',
-    nome: 'Escola',
-    dominio: 'arquitetonico',
-    significados: ['aprendizado', 'avaliação', 'convivência'],
-    nota: 'Lugar de aprendizagem, regras, encontros e lembranças. A escola do sonho pode se relacionar com experiências reais, antigas ou atuais, e não apenas com o ato de aprender.',
-  },
-  {
     id: 'onibus',
     nome: 'Ônibus',
     dominio: 'terrestre',
@@ -244,13 +237,6 @@ export const SIMBOLOS: Simbolo[] = [
     dominio: 'abstrato',
     significados: ['comunicação', 'conexão', 'exposição'],
     nota: 'Dispositivo presente nas relações cotidianas. Pode aproximar pessoas, registrar acontecimentos, revelar informações ou interromper encontros. Sua presença no sonho depende do que acontece com ele.',
-  },
-  {
-    id: 'casa',
-    nome: 'Casa',
-    dominio: 'arquitetonico',
-    significados: ['intimidade', 'pertencimento', 'memória'],
-    nota: 'Espaço de moradia e convivência. Casas conhecidas, desconhecidas, antigas, em construção ou transformadas podem trazer diferentes relações com intimidade, família e pertencimento.',
   },
   {
     id: 'estrada',
@@ -272,20 +258,6 @@ export const SIMBOLOS: Simbolo[] = [
     dominio: 'terrestre',
     significados: ['companhia', 'proteção', 'vínculo'],
     nota: 'Animal que pode aparecer como companheiro, guardião, ameaça ou lembrança. A relação com o cachorro, seu comportamento e sua familiaridade são fundamentais para investigar a imagem.',
-  },
-  {
-    id: 'favela',
-    nome: 'Favela',
-    dominio: 'arquitetonico',
-    significados: ['território', 'comunidade', 'pertencimento'],
-    nota: 'Espaço urbano marcado por histórias, redes de convivência, criação cultural, desigualdades e formas próprias de organização. A experiência de quem sonha e a favela específica imaginada não devem ser reduzidas a um único significado.',
-  },
-  {
-    id: 'praia',
-    nome: 'Praia',
-    dominio: 'aquatico',
-    significados: ['encontro', 'limite', 'exposição'],
-    nota: 'Lugar de contato entre terra e água, descanso, trabalho, circulação e convivência. Praia vazia, movimentada, conhecida ou desconhecida produz experiências muito diferentes.',
   },
 ]
 
@@ -323,5 +295,7 @@ export const CENARIO_SUGESTOES = [
   'terraço',
   'hospital',
   'torre',
+  'casa',
+  'praia',
+  'escola',
 ]
-
