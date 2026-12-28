@@ -8,7 +8,7 @@ import {
   SIMBOLOS,
 } from '../dados'
 import { dataHoje } from '../dadosLocal'
-import type { Personagem } from '../tipos'
+import type { Personagem, QualidadeSonho } from '../tipos'
 import { salvarSonhoSupabase } from '../sonhosSupabase'
 import { supabase } from '../supabase'
 
@@ -24,7 +24,7 @@ export function Registrar() {
   const [data, setData] = useState(dataHoje())
   const [periodo, setPeriodo] = useState<'dia' | 'noite' | 'indefinido'>('indefinido')
   const [paralisiaSono, setParalisiaSono] = useState<'sim' | 'nao' | 'nao_sei'>('nao_sei')
-  const [lucido, setLucido] = useState(false)
+  const [qualidade, setQualidade] = useState<QualidadeSonho>('comum')
 
   const [emocoes, setEmocoes] = useState<string[]>([])
   const [novaEmocao, setNovaEmocao] = useState('')
@@ -182,7 +182,8 @@ export function Registrar() {
       personagens,
       cenarios,
       simbolos,
-      lucido,
+      qualidade,
+      lucido: qualidade === 'lucido',
       periodo,
       paralisiaSono,
     }
@@ -336,6 +337,30 @@ export function Registrar() {
                 onClick={() =>
                   setParalisiaSono(opcao.valor as 'sim' | 'nao' | 'nao_sei')
                 }
+              >
+                {opcao.rotulo}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="campo">
+          <label>Qualidade do sonho</label>
+          <span className="ajuda">
+            Como você identifica a experiência que teve?
+          </span>
+          <div className="etiquetas">
+            {[
+              { valor: 'comum', rotulo: 'Comum' },
+              { valor: 'lucido', rotulo: 'Lúcido' },
+              { valor: 'projecao_astral', rotulo: 'Projeção Astral' },
+            ].map((opcao) => (
+              <button
+                key={opcao.valor}
+                type="button"
+                className={`etiqueta${qualidade === opcao.valor ? ' ativa' : ''}`}
+                onClick={() => setQualidade(opcao.valor as QualidadeSonho)}
+                aria-pressed={qualidade === opcao.valor}
               >
                 {opcao.rotulo}
               </button>
@@ -540,18 +565,6 @@ export function Registrar() {
                 <em>{nome}</em>
               </div>
             ))}
-        </div>
-
-        <div className="campo">
-          <label>Qualidade do sonho</label>
-          <button
-            type="button"
-            className={`etiqueta${lucido ? ' ativa' : ''}`}
-            onClick={() => setLucido(!lucido)}
-            style={{ alignSelf: 'flex-start' }}
-          >
-            Sonho lúcido
-          </button>
         </div>
 
         <div className="form-acoes">
