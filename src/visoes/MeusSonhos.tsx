@@ -5,7 +5,7 @@ import { Ornamento } from '../componentes/Ornamento'
 import { CartaoSonho } from '../componentes/CartaoSonho'
 import { supabase } from '../supabase'
 import { SIMBOLOS } from '../dados'
-import type { Sonho } from '../tipos'
+import type { Sonho, QualidadeSonho } from '../tipos'
 
 type PersonagemRegistro = {
   nome?: string
@@ -16,6 +16,18 @@ function normalizar(valor: string) {
   return valor.trim().toLocaleLowerCase('pt-BR')
 }
 
+function obterQualidade(row: any): QualidadeSonho {
+  if (
+    row.qualidade === 'comum' ||
+    row.qualidade === 'lucido' ||
+    row.qualidade === 'projecao_astral'
+  ) {
+    return row.qualidade
+  }
+
+  return row.lucido === true ? 'lucido' : 'comum'
+}
+
 function contarPorSonho(
   sonhos: Sonho[],
   obterValores: (sonho: Sonho) => string[],
@@ -23,8 +35,10 @@ function contarPorSonho(
   const contagem = new Map<string, { nome: string; quantidade: number }>()
 
   for (const sonho of sonhos) {
+    const valores = obterValores(sonho)
+
     const valoresUnicos = new Set(
-      obterValores(sonho)
+      valores
         .map((valor) => valor.trim())
         .filter(Boolean)
         .map(normalizar),
@@ -36,7 +50,7 @@ function contarPorSonho(
       if (atual) {
         atual.quantidade += 1
       } else {
-        const nomeOriginal = obterValores(sonho).find(
+        const nomeOriginal = valores.find(
           (item) => normalizar(item) === valor,
         )
 
@@ -94,23 +108,28 @@ export function MeusSonhos() {
       if (error) {
         setErro('Não foi possível carregar seus sonhos.')
       } else {
-        setSonhos((data ?? []).map((row: any) => ({
-          id: String(row.id),
-          titulo: row.titulo,
-          relato: row.relato,
-          data: row.data,
-          registradoEm:
-            row.registradoEm ?? row.registradoem ?? row.created_at,
-          autor: row.autor,
-          visibilidade: row.visibilidade,
-          emocoes: row.emocoes ?? [],
-          personagens: row.personagens ?? [],
-          cenarios: row.cenarios ?? [],
-          simbolos: row.simbolos ?? [],
-          lucido: row.lucido ?? false,
-          periodo: row.periodo ?? 'indefinido',
-          paralisiaSono: row.paralisia_sono ?? 'nao_sei',
-        })))
+        setSonhos((data ?? []).map((row: any) => {
+          const qualidade = obterQualidade(row)
+
+          return {
+            id: String(row.id),
+            titulo: row.titulo,
+            relato: row.relato,
+            data: row.data,
+            registradoEm:
+              row.registradoEm ?? row.registradoem ?? row.created_at,
+            autor: row.autor,
+            visibilidade: row.visibilidade,
+            emocoes: row.emocoes ?? [],
+            personagens: row.personagens ?? [],
+            cenarios: row.cenarios ?? [],
+            simbolos: row.simbolos ?? [],
+            qualidade,
+            lucido: qualidade === 'lucido',
+            periodo: row.periodo ?? 'indefinido',
+            paralisiaSono: row.paralisia_sono ?? 'nao_sei',
+          }
+        }))
       }
 
       setCarregando(false)
@@ -241,7 +260,15 @@ export function MeusSonhos() {
       emocoes,
       personagens,
       meses,
-      lucidos: sonhos.filter((sonho) => sonho.lucido).length,
+      comuns: sonhos.filter(
+        (sonho) => (sonho.qualidade ?? (sonho.lucido ? 'lucido' : 'comum')) === 'comum',
+      ).length,
+      lucidos: sonhos.filter(
+        (sonho) => (sonho.qualidade ?? (sonho.lucido ? 'lucido' : 'comum')) === 'lucido',
+      ).length,
+      projecoesAstral: sonhos.filter(
+        (sonho) => sonho.qualidade === 'projecao_astral',
+      ).length,
       paralisias: sonhos.filter(
         (sonho) => sonho.paralisiaSono === 'sim',
       ).length,
@@ -688,8 +715,18 @@ export function MeusSonhos() {
 
                 <div className="meus-destaques">
                   <div className="meus-destaque">
+                    <strong>{estatisticas.comuns}</strong>
+                    <span>Sonhos comuns</span>
+                  </div>
+
+                  <div className="meus-destaque">
                     <strong>{estatisticas.lucidos}</strong>
                     <span>Sonhos lúcidos</span>
+                  </div>
+
+                  <div className="meus-destaque">
+                    <strong>{estatisticas.projecoesAstral}</strong>
+                    <span>Projeções astrais</span>
                   </div>
 
                   <div className="meus-destaque">
