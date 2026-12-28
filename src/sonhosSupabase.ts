@@ -1,12 +1,29 @@
 
 import { supabase } from './supabase'
-import type { Sonho, Comentario, Interpretacao } from './tipos'
+import type {
+  Sonho,
+  Comentario,
+  Interpretacao,
+  QualidadeSonho,
+} from './tipos'
 
 function validarSonhoId(sonhoId: string) {
   if (!/^\d+$/.test(sonhoId)) {
     throw new Error('Este sonho não possui um ID válido no banco de dados.')
   }
   return sonhoId
+}
+
+function obterQualidade(row: any): QualidadeSonho {
+  if (
+    row.qualidade === 'comum' ||
+    row.qualidade === 'lucido' ||
+    row.qualidade === 'projecao_astral'
+  ) {
+    return row.qualidade
+  }
+
+  return row.lucido === true ? 'lucido' : 'comum'
 }
 
 export async function salvarSonhoSupabase(
@@ -27,7 +44,8 @@ export async function salvarSonhoSupabase(
       personagens: sonho.personagens,
       cenarios: sonho.cenarios,
       simbolos: sonho.simbolos,
-      lucido: sonho.lucido,
+      qualidade: sonho.qualidade ?? 'comum',
+      lucido: sonho.qualidade === 'lucido',
       periodo: sonho.periodo,
       paralisia_sono: sonho.paralisiaSono,
     })
@@ -48,22 +66,27 @@ export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
 
   if (error) throw error
 
-  return (data ?? []).map((row: any) => ({
-    id: String(row.id),
-    titulo: row.titulo,
-    relato: row.relato,
-    data: row.data,
-    registradoEm: row.registradoEm ?? row.registradoem ?? row.created_at,
-    autor: row.autor,
-    visibilidade: row.visibilidade,
-    emocoes: row.emocoes ?? [],
-    personagens: row.personagens ?? [],
-    cenarios: row.cenarios ?? [],
-    simbolos: row.simbolos ?? [],
-    lucido: row.lucido ?? false,
-    periodo: row.periodo ?? 'indefinido',
-    paralisiaSono: row.paralisia_sono ?? 'nao_sei',
-  }))
+  return (data ?? []).map((row: any) => {
+    const qualidade = obterQualidade(row)
+
+    return {
+      id: String(row.id),
+      titulo: row.titulo,
+      relato: row.relato,
+      data: row.data,
+      registradoEm: row.registradoEm ?? row.registradoem ?? row.created_at,
+      autor: row.autor,
+      visibilidade: row.visibilidade,
+      emocoes: row.emocoes ?? [],
+      personagens: row.personagens ?? [],
+      cenarios: row.cenarios ?? [],
+      simbolos: row.simbolos ?? [],
+      qualidade,
+      lucido: qualidade === 'lucido',
+      periodo: row.periodo ?? 'indefinido',
+      paralisiaSono: row.paralisia_sono ?? 'nao_sei',
+    }
+  })
 }
 
 export async function carregarComentariosSupabase(
@@ -160,4 +183,3 @@ export async function salvarInterpretacaoSupabase(
     texto: data.conteudo,
   }
 }
-
