@@ -345,30 +345,6 @@ export function Registrar() {
         </div>
 
         <div className="campo">
-          <label>Qualidade do sonho</label>
-          <span className="ajuda">
-            Como você identifica a experiência que teve?
-          </span>
-          <div className="etiquetas">
-            {[
-              { valor: 'comum', rotulo: 'Comum' },
-              { valor: 'lucido', rotulo: 'Lúcido' },
-              { valor: 'projecao_astral', rotulo: 'Projeção Astral' },
-            ].map((opcao) => (
-              <button
-                key={opcao.valor}
-                type="button"
-                className={`etiqueta${qualidade === opcao.valor ? ' ativa' : ''}`}
-                onClick={() => setQualidade(opcao.valor as QualidadeSonho)}
-                aria-pressed={qualidade === opcao.valor}
-              >
-                {opcao.rotulo}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="campo">
           <label>Emoções do sonho</label>
           <div className="etiquetas">
             {[...new Set([...EMOCAO_SUGESTOES, ...emocoes])].map((nome) => (
@@ -567,6 +543,54 @@ export function Registrar() {
             ))}
         </div>
 
+        <div className="campo">
+          <label>Qualidade do sonho</label>
+          <span className="ajuda">
+            Como você identifica a experiência que teve?
+          </span>
+
+          <div className="etiquetas">
+            {[
+              {
+                valor: 'comum',
+                rotulo: 'Comum',
+                descricao: 'Você sonha sem perceber que está sonhando.',
+              },
+              {
+                valor: 'lucido',
+                rotulo: 'Lúcido',
+                descricao: 'Você percebe, durante o sonho, que está sonhando.',
+              },
+              {
+                valor: 'projecao_astral',
+                rotulo: 'Projeção Astral',
+                descricao: 'Você vivencia outro mundo com a mesma sensação de realidade da vigília.',
+              },
+            ].map((opcao) => (
+              <button
+                key={opcao.valor}
+                type="button"
+                className={`etiqueta${qualidade === opcao.valor ? ' ativa' : ''}`}
+                onClick={() => setQualidade(opcao.valor as QualidadeSonho)}
+                aria-pressed={qualidade === opcao.valor}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  textAlign: 'left',
+                  gap: 5,
+                  whiteSpace: 'normal',
+                }}
+              >
+                <strong>{opcao.rotulo}</strong>
+                <small style={{ fontWeight: 400, lineHeight: 1.4 }}>
+                  {opcao.descricao}
+                </small>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="form-acoes">
           <button
             type="button"
@@ -589,3 +613,4 @@ export function Registrar() {
     </>
   )
 }
+
