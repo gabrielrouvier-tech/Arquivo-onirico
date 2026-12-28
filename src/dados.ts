@@ -377,6 +377,134 @@ export const SIMBOLOS: Simbolo[] = [
     significados: ['companhia', 'proteção', 'vínculo'],
     nota: 'Animal que pode aparecer como companheiro, guardião, ameaça ou lembrança. A relação com o cachorro, seu comportamento e sua familiaridade são fundamentais para investigar a imagem.',
   },
+ 
+  {
+    id: 'peixe',
+    nome: 'Peixe',
+    dominio: 'aquatico',
+    significados: ['vida', 'abundância', 'profundidade'],
+    nota: 'O peixe habita um ambiente que nem sempre pode ser visto por quem está na superfície. Pode aparecer como alimento, presa, companheiro, ameaça ou presença misteriosa. Sua espécie, tamanho, movimento e relação com a água são fundamentais para investigar a imagem.'
+  },
+  {
+    id: 'ilha',
+    nome: 'Ilha',
+    dominio: 'terrestre',
+    significados: ['isolamento', 'refúgio', 'território'],
+    nota: 'Porção de terra cercada por água. Pode ser um lugar de proteção, isolamento, descoberta ou permanência. Sua relação com o continente, a distância da costa e a possibilidade de chegar ou partir modificam a experiência.'
+  },
+  {
+    id: 'barco',
+    nome: 'Barco',
+    dominio: 'aquatico',
+    significados: ['travessia', 'direção', 'deslocamento'],
+    nota: 'Embarcação que permite atravessar águas e estabelecer uma relação direta com o deslocamento. Pode representar trabalho, viagem, fuga, pesca, abrigo ou aventura. Importa observar quem conduz, quem acompanha e em que condições se navega.'
+  },
+  {
+    id: 'arvore',
+    nome: 'Árvore',
+    dominio: 'terrestre',
+    significados: ['ancestralidade', 'crescimento', 'enraizamento'],
+    nota: 'A árvore reúne raízes, tronco, galhos, folhas, flores e frutos. Pode ser investigada em relação à vida, à passagem do tempo, à memória familiar, ao território e à continuidade. Uma árvore seca, frutífera, cortada ou muito antiga apresenta imagens distintas.'
+  },
+  {
+    id: 'montanha',
+    nome: 'Montanha',
+    dominio: 'terrestre',
+    significados: ['elevação', 'obstáculo', 'contemplação'],
+    nota: 'Elevação natural que modifica a paisagem e a relação com o horizonte. Subir, descer, escalar ou observar uma montanha podem envolver esforço, distância, conquista, dificuldade ou recolhimento.'
+  },
+  {
+    id: 'chuva',
+    nome: 'Chuva',
+    dominio: 'aquatico',
+    significados: ['renovação', 'fertilidade', 'transformação'],
+    nota: 'A chuva altera a paisagem, alimenta a terra, modifica os caminhos e pode interromper atividades. Pode aparecer como garoa, tempestade, inundação ou chuva passageira. Sua intensidade e seus efeitos são fundamentais para a investigação.'
+  },
+  {
+    id: 'fogo',
+    nome: 'Fogo',
+    dominio: 'terrestre',
+    significados: ['transformação', 'destruição', 'calor'],
+    nota: 'Força que aquece, ilumina, cozinha, protege e também consome. Pode aparecer em uma vela, fogueira, incêndio, forno ou ritual. A origem, o controle e os efeitos do fogo modificam profundamente a experiência da imagem.'
+  },
+  {
+    id: 'cobra',
+    nome: 'Cobra',
+    dominio: 'terrestre',
+    significados: ['transformação', 'perigo', 'conhecimento'],
+    nota: 'Animal associado a diferentes histórias, cosmologias e tradições religiosas. Pode despertar medo, respeito, fascínio ou familiaridade. Sua espécie, comportamento, tamanho, cor e relação com o sonhador são mais importantes do que qualquer significado universal atribuído à serpente.'
+  },
+  {
+    id: 'cavalo',
+    nome: 'Cavalo',
+    dominio: 'terrestre',
+    significados: ['força', 'movimento', 'liberdade'],
+    nota: 'Animal ligado ao trabalho, ao transporte, à criação e a diferentes formas de convivência humana. Pode aparecer montado, solto, domesticado, selvagem ou ferido. A relação entre quem sonha e o animal modifica a experiência.'
+  },
+  {
+    id: 'gato',
+    nome: 'Gato',
+    dominio: 'terrestre',
+    significados: ['independência', 'mistério', 'vínculo'],
+    nota: 'Animal doméstico e também figura presente em narrativas populares e religiosas. Pode aparecer como companhia, presença estranha, ameaça ou familiaridade. Sua cor, comportamento e proximidade devem ser observados sem pressupor associações fixas.'
+  },
+  {
+    id: 'sangue',
+    nome: 'Sangue',
+    dominio: 'corporal',
+    significados: ['vida', 'parentesco', 'ferimento'],
+    nota: 'Fluido corporal ligado à vida, à circulação, ao nascimento e ao ferimento. Pode aparecer em pequenas marcas, sangramentos, transfusões ou grandes quantidades. Sua origem e as circunstâncias em que aparece são fundamentais.'
+  },
+  {
+    id: 'dente',
+    nome: 'Dente',
+    dominio: 'corporal',
+    significados: ['corpo', 'perda', 'força'],
+    nota: 'Elemento do corpo relacionado à alimentação, à fala e à aparência. Dentes que caem, quebram, crescem ou são arrancados produzem experiências distintas. Sensações físicas, dor e lembranças pessoais devem ser consideradas.'
+  },
+  {
+    id: 'cabelo',
+    nome: 'Cabelo',
+    dominio: 'corporal',
+    significados: ['identidade', 'aparência', 'transformação'],
+    nota: 'Parte do corpo que participa da identidade, da apresentação pessoal e de práticas culturais. Pode aparecer sendo cortado, penteado, perdido, transformado ou crescendo. Comprimento, textura, cor e relação afetiva com o cabelo importam.'
+  },
+  {
+    id: 'cranio',
+    nome: 'Crânio',
+    dominio: 'corporal',
+    significados: ['mortalidade', 'memória', 'finitude'],
+    nota: 'Estrutura óssea que protege o cérebro e imagem recorrente em representações da morte, da memória e da condição humana. Pode surgir como objeto, vestígio, parte de um corpo ou símbolo visual. Seu contexto modifica a leitura.'
+  },
+  {
+    id: 'bebe',
+    nome: 'Bebê',
+    dominio: 'corporal',
+    significados: ['nascimento', 'dependência', 'cuidado'],
+    nota: 'Figura humana em seus primeiros momentos de vida. Pode despertar cuidado, responsabilidade, ternura, preocupação ou estranhamento. Importa observar de quem é o bebê, quem cuida dele e quais condições de vida aparecem no sonho.'
+  },
+  {
+    id: 'crianca',
+    nome: 'Criança',
+    dominio: 'corporal',
+    significados: ['infância', 'aprendizado', 'vulnerabilidade'],
+    nota: 'Figura humana em desenvolvimento, relacionada a experiências de infância, vínculos familiares, brincadeira e aprendizado. Pode ser conhecida ou desconhecida, estar sozinha, acompanhada, protegida ou em perigo.'
+  },
+  {
+    id: 'relogio',
+    nome: 'Relógio',
+    dominio: 'abstrato',
+    significados: ['tempo', 'espera', 'urgência'],
+    nota: 'Objeto que mede e organiza o tempo. Pode estar funcionando, parado, atrasado, adiantado ou apresentar horários impossíveis. Sua relação com compromissos, lembranças e acontecimentos do sonho merece atenção.'
+  },
+  {
+    id: 'dinheiro',
+    nome: 'Dinheiro',
+    dominio: 'abstrato',
+    significados: ['valor', 'troca', 'segurança'],
+    nota: 'Representação material de valor e instrumento de troca. Pode aparecer como moeda, cédula, dívida, pagamento, perda ou descoberta. A situação econômica, as relações envolvidas e o sentimento diante do dinheiro modificam sua presença no sonho.'
+  },
+ 
 ]
 
 export const SONHOS: Sonho[] = []
