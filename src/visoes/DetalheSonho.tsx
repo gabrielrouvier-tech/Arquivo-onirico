@@ -9,7 +9,6 @@ import {
   SONHOS,
 } from '../dados'
 import {
-  carregarPerfil,
   carregarSonhosProprios,
   formatarData,
 } from '../dadosLocal'
@@ -19,6 +18,7 @@ import type {
   QualidadeSonho,
   Sonho,
 } from '../tipos'
+import { supabase } from '../supabase'
 import {
   carregarSonhosPublicosSupabase,
   carregarComentariosSupabase,
@@ -56,7 +56,9 @@ const ROTULO_QUALIDADE: Record<QualidadeSonho, string> = {
 export function DetalheSonho() {
   const { id } = useParams<{ id: string }>()
   const navegar = useNavigate()
-  const perfil = carregarPerfil()
+
+  const [pseudonimo, setPseudonimo] = useState('')
+  const [carregandoPerfil, setCarregandoPerfil] = useState(true)
 
   const [comentarios, setComentarios] = useState<Comentario[]>([])
   const [interpretacoes, setInterpretacoes] = useState<Interpretacao[]>([])
@@ -64,6 +66,65 @@ export function DetalheSonho() {
   const [novaInterpretacao, setNovaInterpretacao] = useState('')
   const [aba, setAba] = useState<'comentarios' | 'interpretacoes'>('comentarios')
   const [salvando, setSalvando] = useState(false)
+
+  // Busca o pseudônimo diretamente no Supabase,
+  // usando a mesma fonte de dados do cabeçalho.
+  useEffect(() => {
+    let ativo = true
+
+    async function carregarPerfil(usuarioId: string | null) {
+      if (!usuarioId) {
+        if (ativo) {
+          setPseudonimo('')
+          setCarregandoPerfil(false)
+        }
+        return
+      }
+
+      if (ativo) {
+        setCarregandoPerfil(true)
+      }
+
+      try {
+        const { data: perfil, error } = await supabase
+          .from('perfis')
+          .select('pseudonimo')
+          .eq('id', usuarioId)
+          .maybeSingle()
+
+        if (error) throw error
+
+        if (ativo) {
+          setPseudonimo(perfil?.pseudonimo ?? '')
+        }
+      } catch (erro) {
+        console.error('Erro ao carregar pseudônimo:', erro)
+
+        if (ativo) {
+          setPseudonimo('')
+        }
+      } finally {
+        if (ativo) {
+          setCarregandoPerfil(false)
+        }
+      }
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      carregarPerfil(data.session?.user.id ?? null)
+    })
+
+    const { data } = supabase.auth.onAuthStateChange(
+      (_evento, sessao) => {
+        carregarPerfil(sessao?.user.id ?? null)
+      },
+    )
+
+    return () => {
+      ativo = false
+      data.subscription.unsubscribe()
+    }
+  }, [])
 
   const sonhoLocal: Sonho | undefined = useMemo(() => {
     const demonstrativo = SONHOS.find((s) => s.id === id)
@@ -95,6 +156,7 @@ export function DetalheSonho() {
   }, [id])
 
   const sonho = sonhoLocal ?? sonhoRemoto
+
   const ehSonhoRemoto = Boolean(
     sonhoRemoto && sonho && sonhoRemoto.id === sonho.id,
   )
@@ -189,14 +251,21 @@ export function DetalheSonho() {
 
   async function publicarComentario() {
     const texto = novoComentario.trim()
-    if (!texto || !perfil || !ehSonhoRemoto || salvando) return
+
+    if (
+      !texto ||
+      !pseudonimo ||
+      !ehSonhoRemoto ||
+      salvando ||
+      carregandoPerfil
+    ) return
 
     setSalvando(true)
 
     try {
       const comentario = await salvarComentarioSupabase(
         sonhoId,
-        perfil.pseudonimo,
+        pseudonimo,
         texto,
       )
 
@@ -212,14 +281,21 @@ export function DetalheSonho() {
 
   async function publicarInterpretacao() {
     const texto = novaInterpretacao.trim()
-    if (!texto || !perfil || !ehSonhoRemoto || salvando) return
+
+    if (
+      !texto ||
+      !pseudonimo ||
+      !ehSonhoRemoto ||
+      salvando ||
+      carregandoPerfil
+    ) return
 
     setSalvando(true)
 
     try {
       const interpretacao = await salvarInterpretacaoSupabase(
         sonhoId,
-        perfil.pseudonimo,
+        pseudonimo,
         texto,
       )
 
@@ -233,7 +309,13 @@ export function DetalheSonho() {
     }
   }
 
-  const semPseudonimo = !perfil
+  const semPseudonimo = !pseudonimo
+
+  const mensagemPerfil = carregandoPerfil
+    ? 'Verificando pseudônimo...'
+    : semPseudonimo
+      ? 'Configure seu pseudônimo na sua conta para participar'
+      : `Como ${pseudonimo}`
 
   return (
     <article className="detalhe">
@@ -361,11 +443,9 @@ export function DetalheSonho() {
 
               <div className="linha">
                 <span className="lista-vazia">
-                  {!perfil
-                    ? 'Escolha um pseudônimo no topo para comentar'
-                    : !ehSonhoRemoto
-                      ? 'Comentários permanentes disponíveis em sonhos públicos cadastrados'
-                      : `Como ${perfil.pseudonimo}`}
+                  {!ehSonhoRemoto
+                    ? 'Comentários permanentes disponíveis em sonhos públicos cadastrados'
+                    : mensagemPerfil}
                 </span>
 
                 <button
@@ -376,6 +456,7 @@ export function DetalheSonho() {
                   disabled={
                     !novoComentario.trim() ||
                     semPseudonimo ||
+                    carregandoPerfil ||
                     !ehSonhoRemoto ||
                     salvando
                   }
@@ -420,11 +501,9 @@ export function DetalheSonho() {
 
               <div className="linha">
                 <span className="lista-vazia">
-                  {!perfil
-                    ? 'Escolha um pseudônimo no topo para interpretar'
-                    : !ehSonhoRemoto
-                      ? 'Interpretações permanentes disponíveis em sonhos públicos cadastrados'
-                      : `Como ${perfil.pseudonimo}`}
+                  {!ehSonhoRemoto
+                    ? 'Interpretações permanentes disponíveis em sonhos públicos cadastrados'
+                    : mensagemPerfil}
                 </span>
 
                 <button
@@ -435,6 +514,7 @@ export function DetalheSonho() {
                   disabled={
                     !novaInterpretacao.trim() ||
                     semPseudonimo ||
+                    carregandoPerfil ||
                     !ehSonhoRemoto ||
                     salvando
                   }
