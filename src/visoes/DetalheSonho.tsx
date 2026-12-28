@@ -13,7 +13,12 @@ import {
   carregarSonhosProprios,
   formatarData,
 } from '../dadosLocal'
-import type { Comentario, Interpretacao, Sonho } from '../tipos'
+import type {
+  Comentario,
+  Interpretacao,
+  QualidadeSonho,
+  Sonho,
+} from '../tipos'
 import {
   carregarSonhosPublicosSupabase,
   carregarComentariosSupabase,
@@ -28,6 +33,24 @@ function formatarQuando(iso: string): string {
     month: 'short',
     year: 'numeric',
   })
+}
+
+function obterQualidade(sonho: Sonho): QualidadeSonho {
+  if (
+    sonho.qualidade === 'comum' ||
+    sonho.qualidade === 'lucido' ||
+    sonho.qualidade === 'projecao_astral'
+  ) {
+    return sonho.qualidade
+  }
+
+  return sonho.lucido ? 'lucido' : 'comum'
+}
+
+const ROTULO_QUALIDADE: Record<QualidadeSonho, string> = {
+  comum: 'Comum',
+  lucido: 'Lúcido',
+  projecao_astral: 'Projeção Astral',
 }
 
 export function DetalheSonho() {
@@ -130,6 +153,7 @@ export function DetalheSonho() {
   }
 
   const sonhoId = sonho.id
+  const qualidade = obterQualidade(sonho)
 
   const nomesSimbolos = sonho.simbolos.map(
     (sid) => SIMBOLOS.find((s) => s.id === sid)?.nome ?? sid,
@@ -223,7 +247,8 @@ export function DetalheSonho() {
         <div className="detalhe-meta">
           <span className="lacre">
             {sonho.visibilidade === 'publico' ? 'Público' : 'Privado'}
-            {sonho.lucido ? ' · lúcido' : ''}
+            {' · '}
+            {ROTULO_QUALIDADE[qualidade]}
           </span>
           <span>{formatarData(sonho.data)}</span>
           <span>registrado por {sonho.autor}</span>
@@ -236,6 +261,11 @@ export function DetalheSonho() {
       </section>
 
       <section className="inventario">
+        <div className="pilar">
+          <small>Qualidade do sonho</small>
+          <em>{ROTULO_QUALIDADE[qualidade]}</em>
+        </div>
+
         <div className="pilar">
           <small>Período do sonho</small>
           <em>{rotuloPeriodo}</em>
