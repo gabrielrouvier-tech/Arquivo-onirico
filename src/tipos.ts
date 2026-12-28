@@ -5,6 +5,11 @@ export type PeriodoSonho = 'dia' | 'noite' | 'indefinido'
 
 export type ParalisiaSono = 'sim' | 'nao' | 'nao_sei'
 
+export type QualidadeSonho =
+  | 'comum'
+  | 'lucido'
+  | 'projecao_astral'
+
 export interface Emocao {
   nome: string
   tom: 'luz' | 'sombra' | 'neutro'
@@ -83,7 +88,13 @@ export interface Sonho {
   personagens: Personagem[]
   cenarios: string[]
   simbolos: string[]
+
+  // Novo campo de classificação
+  qualidade?: QualidadeSonho
+
+  // Compatibilidade temporária durante a migração
   lucido: boolean
+
   periodo: PeriodoSonho
   paralisiaSono: ParalisiaSono
 }
