@@ -413,7 +413,18 @@ export function DetalheSonho() {
         <h2>Relato original</h2>
         <blockquote>{sonho.relato}</blockquote>
       </section>
-
+<div style={{
+  padding: 10,
+  margin: '10px 0',
+  background: '#eee',
+  color: '#333',
+  fontSize: 12,
+}}>
+  <p>ID da página: {String(id)}</p>
+  <p>Sonho local: {sonhoLocal ? String(sonhoLocal.id) : 'Não encontrado'}</p>
+  <p>Sonho remoto: {sonhoRemoto ? String(sonhoRemoto.id) : 'Não carregado'}</p>
+  <p>Reconhecido como remoto: {String(ehSonhoRemoto)}</p>
+</div>
       {ehSonhoRemoto && (
         <div style={{ margin: '18px 0 28px' }}>
           <button
