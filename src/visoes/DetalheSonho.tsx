@@ -167,7 +167,7 @@ export function DetalheSonho() {
     }
   }, [id])
 
-  const sonho = sonhoLocal ?? sonhoRemoto
+  const sonho = sonhoRemoto ?? sonhoLocal
 
   const ehSonhoRemoto = Boolean(
     sonhoRemoto && sonho && sonhoRemoto.id === sonho.id,
