@@ -25,6 +25,9 @@ import {
   salvarComentarioSupabase,
   carregarInterpretacoesSupabase,
   salvarInterpretacaoSupabase,
+  carregarCurtidasSupabase,
+  salvarCurtidaSupabase,
+  removerCurtidaSupabase,
 } from '../sonhosSupabase'
 
 function formatarQuando(iso: string): string {
@@ -59,6 +62,7 @@ export function DetalheSonho() {
 
   const [pseudonimo, setPseudonimo] = useState('')
   const [carregandoPerfil, setCarregandoPerfil] = useState(true)
+  const [usuarioId, setUsuarioId] = useState<string | null>(null)
 
   const [comentarios, setComentarios] = useState<Comentario[]>([])
   const [interpretacoes, setInterpretacoes] = useState<Interpretacao[]>([])
@@ -67,13 +71,21 @@ export function DetalheSonho() {
   const [aba, setAba] = useState<'comentarios' | 'interpretacoes'>('comentarios')
   const [salvando, setSalvando] = useState(false)
 
-  // Busca o pseudônimo diretamente no Supabase,
-  // usando a mesma fonte de dados do cabeçalho.
+  const [totalCurtidas, setTotalCurtidas] = useState(0)
+  const [curtiu, setCurtiu] = useState(false)
+  const [carregandoCurtidas, setCarregandoCurtidas] = useState(true)
+  const [alterandoCurtida, setAlterandoCurtida] = useState(false)
+
+  // Perfil e autenticação
   useEffect(() => {
     let ativo = true
 
-    async function carregarPerfil(usuarioId: string | null) {
-      if (!usuarioId) {
+    async function carregarPerfil(usuarioIdAtual: string | null) {
+      if (ativo) {
+        setUsuarioId(usuarioIdAtual)
+      }
+
+      if (!usuarioIdAtual) {
         if (ativo) {
           setPseudonimo('')
           setCarregandoPerfil(false)
@@ -89,7 +101,7 @@ export function DetalheSonho() {
         const { data: perfil, error } = await supabase
           .from('perfis')
           .select('pseudonimo')
-          .eq('id', usuarioId)
+          .eq('id', usuarioIdAtual)
           .maybeSingle()
 
         if (error) throw error
@@ -161,6 +173,38 @@ export function DetalheSonho() {
     sonhoRemoto && sonho && sonhoRemoto.id === sonho.id,
   )
 
+  // Carrega as curtidas do sonho publicado
+  useEffect(() => {
+    if (!ehSonhoRemoto || !sonhoRemoto) {
+      setTotalCurtidas(0)
+      setCurtiu(false)
+      setCarregandoCurtidas(false)
+      return
+    }
+
+    let ativo = true
+
+    setCarregandoCurtidas(true)
+
+    carregarCurtidasSupabase(sonhoRemoto.id, usuarioId)
+      .then((resultado) => {
+        if (!ativo) return
+        setTotalCurtidas(resultado.total)
+        setCurtiu(resultado.curtiu)
+      })
+      .catch((erro) => {
+        console.error('Erro ao carregar curtidas:', erro)
+      })
+      .finally(() => {
+        if (ativo) setCarregandoCurtidas(false)
+      })
+
+    return () => {
+      ativo = false
+    }
+  }, [ehSonhoRemoto, sonhoRemoto?.id, usuarioId])
+
+  // Carrega comentários e interpretações
   useEffect(() => {
     if (!ehSonhoRemoto || !sonhoRemoto) return
 
@@ -248,6 +292,34 @@ export function DetalheSonho() {
   const interpretacoesDoSonho = interpretacoesFonte
     .filter((i) => i.sonhoId === sonhoId)
     .sort((a, b) => a.quando.localeCompare(b.quando))
+
+  async function alternarCurtida() {
+    if (!usuarioId || !ehSonhoRemoto || alterandoCurtida) {
+      if (!usuarioId) {
+        alert('Entre na sua conta para curtir este sonho.')
+      }
+      return
+    }
+
+    setAlterandoCurtida(true)
+
+    try {
+      if (curtiu) {
+        await removerCurtidaSupabase(sonhoId, usuarioId)
+        setCurtiu(false)
+        setTotalCurtidas((total) => Math.max(0, total - 1))
+      } else {
+        await salvarCurtidaSupabase(sonhoId, usuarioId)
+        setCurtiu(true)
+        setTotalCurtidas((total) => total + 1)
+      }
+    } catch (erro) {
+      console.error('Erro ao alterar curtida:', erro)
+      alert('Não foi possível registrar sua curtida. Tente novamente.')
+    } finally {
+      setAlterandoCurtida(false)
+    }
+  }
 
   async function publicarComentario() {
     const texto = novoComentario.trim()
@@ -341,6 +413,50 @@ export function DetalheSonho() {
         <h2>Relato original</h2>
         <blockquote>{sonho.relato}</blockquote>
       </section>
+
+      {ehSonhoRemoto && (
+        <div style={{ margin: '18px 0 28px' }}>
+          <button
+            type="button"
+            onClick={alternarCurtida}
+            disabled={carregandoCurtidas || alterandoCurtida}
+            aria-pressed={curtiu}
+            aria-label={curtiu ? 'Retirar curtida' : 'Curtir sonho'}
+            className="btn-fantasma"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 9,
+              border: '1px solid var(--cor-borda, #cfc6b8)',
+              borderRadius: 30,
+              padding: '9px 17px',
+              cursor: 'pointer',
+              opacity: carregandoCurtidas || alterandoCurtida ? 0.6 : 1,
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                fontSize: 21,
+                color: curtiu ? '#a34b50' : 'inherit',
+              }}
+            >
+              {curtiu ? '♥' : '♡'}
+            </span>
+            <span>
+              {carregandoCurtidas
+                ? 'Carregando...'
+                : `${totalCurtidas} ${totalCurtidas === 1 ? 'curtida' : 'curtidas'}`}
+            </span>
+          </button>
+
+          {!usuarioId && !carregandoPerfil && (
+            <p className="lista-vazia" style={{ marginTop: 8 }}>
+              Entre na sua conta para curtir este sonho.
+            </p>
+          )}
+        </div>
+      )}
 
       <section className="inventario">
         <div className="pilar">
