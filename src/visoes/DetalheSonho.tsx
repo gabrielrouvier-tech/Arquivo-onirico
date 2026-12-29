@@ -416,39 +416,32 @@ export function DetalheSonho() {
 
       {ehSonhoRemoto && (
         <div style={{ margin: '18px 0 28px' }}>
-          <button
-            type="button"
-            onClick={alternarCurtida}
-            disabled={carregandoCurtidas || alterandoCurtida}
-            aria-pressed={curtiu}
-            aria-label={curtiu ? 'Retirar curtida' : 'Curtir sonho'}
-            className="btn-fantasma"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 9,
-              border: '1px solid var(--cor-borda, #cfc6b8)',
-              borderRadius: 30,
-              padding: '9px 17px',
-              cursor: 'pointer',
-              opacity: carregandoCurtidas || alterandoCurtida ? 0.6 : 1,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              style={{
-                fontSize: 21,
-                color: curtiu ? '#a34b50' : 'inherit',
-              }}
-            >
-              {curtiu ? '♥' : '♡'}
-            </span>
-            <span>
-              {carregandoCurtidas
-                ? 'Carregando...'
-                : `${totalCurtidas} ${totalCurtidas === 1 ? 'curtida' : 'curtidas'}`}
-            </span>
-          </button>
+         <button
+  type="button"
+  onClick={alternarCurtida}
+  disabled={carregandoCurtidas || alterandoCurtida}
+  aria-pressed={curtiu}
+  aria-label={curtiu ? 'Retirar curtida' : 'Curtir sonho'}
+  style={{
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 5,
+    padding: '4px 0',
+    border: 'none',
+    background: 'transparent',
+    color: curtiu ? '#a34b50' : 'inherit',
+    fontSize: 13,
+    cursor: 'pointer',
+    opacity: alterandoCurtida ? 0.6 : 1,
+  }}
+>
+  <span style={{ fontSize: 16 }}>
+    {curtiu ? '♥' : '♡'}
+  </span>
+  <span>
+    {carregandoCurtidas ? '…' : totalCurtidas}
+  </span>
+</button>
 
           {!usuarioId && !carregandoPerfil && (
             <p className="lista-vazia" style={{ marginTop: 8 }}>
