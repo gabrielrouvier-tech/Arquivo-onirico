@@ -1356,6 +1356,7 @@ export const SIMBOLOS: Simbolo[] = [
       titulo: 'Montanha como lugar de devoção e recolhimento',
       contexto: 'Montanhas, morros e serras são utilizados como espaços de peregrinação, contemplação, devoção e recolhimento em diferentes tradições religiosas. No Brasil, santuários, capelas, cruzeiros e caminhos de romaria ocupam elevações em diversas regiões. A presença religiosa depende da história de cada lugar e não deve ser generalizada.',
       leitura: 'Uma montanha com capela, cruz, santuário ou local de oração pode estar relacionada à devoção, à busca de silêncio ou a uma experiência espiritual específica. Investigue se o lugar é reconhecido pelo sonhador e qual relação ele mantém com a tradição presente.'
+      fonte: 'Estudos sobre peregrinação, santuários e práticas devocionais em paisagens de montanha no Brasil.'
     },
     {
       titulo: 'Geologia e formação da paisagem',
@@ -1585,11 +1586,13 @@ export const SIMBOLOS: Simbolo[] = [
       titulo: 'Fogo doméstico — alimento, abrigo e convivência',
       contexto: 'O fogo doméstico participou historicamente da preparação de alimentos, do aquecimento de ambientes, da fabricação de utensílios e da organização de espaços de convivência. Fogões a lenha, fornos, fogueiras e braseiros possuem histórias regionais distintas. Em muitas comunidades, o preparo da comida no fogo também está relacionado à partilha e à transmissão de conhecimentos.',
       leitura: 'Uma fogueira ou um fogão a lenha pode evocar convivência, alimentação, memória familiar e proteção. Observe quem prepara o alimento, quem se reúne ao redor e se o fogo está sendo cuidado.'
+      fonte: 'Estudos de antropologia e história da alimentação no Brasil, com atenção ao papel do fogo, do fogão e da cozinha na organização da vida doméstica e comunitária.'
     },
     {
       titulo: 'Fogo e religiosidade — vela, chama e oferenda',
       contexto: 'O fogo participa de diferentes tradições religiosas, mas seus usos e sentidos não são iguais. Velas, lamparinas, fogueiras, incensos e outros elementos podem estar relacionados à oração, à devoção, à memória, à proteção e a práticas rituais. Em tradições afro-brasileiras, por exemplo, o uso de fogo e velas depende da casa, da entidade, do orixá e da orientação ritual. Não existe uma correspondência única entre chama e divindade.',
       leitura: 'Se o fogo aparece em um contexto religioso, investigue qual tradição está presente e o que está sendo realizado. Uma vela acesa, uma fogueira de festa e um incêndio são situações muito diferentes.'
+      fonte: 'Estudos de antropologia da religião e da história das religiões afro-brasileiras, com atenção ao uso ritual do fogo, das velas e das oferendas em diferentes tradições.'
     },
     {
       titulo: 'Fogo e transformação ambiental — Cerrado e regeneração',
@@ -1601,6 +1604,7 @@ export const SIMBOLOS: Simbolo[] = [
       titulo: 'Incêndios urbanos e florestais — perda e vulnerabilidade',
       contexto: 'Incêndios podem atingir florestas, áreas rurais, casas, edifícios e locais de trabalho. Seus efeitos envolvem perdas materiais, danos ambientais, deslocamento de populações e riscos à vida. As consequências dependem das condições de prevenção, infraestrutura, clima e acesso a meios de proteção.',
       leitura: 'Um incêndio fora de controle pode estar relacionado a situações concretas de insegurança, perda ou impotência. Observe o que está sendo consumido, quem está em risco e se existe alguma possibilidade de proteção ou resgate.'
+      fonte: 'Estudos de história urbana, geografia dos riscos e defesa civil no Brasil, com atenção aos incêndios em áreas densamente povoadas, à vulnerabilidade habitacional e aos processos de reconstrução.'
     }
   ],
 
