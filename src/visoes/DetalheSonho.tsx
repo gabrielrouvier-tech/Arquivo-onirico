@@ -167,13 +167,13 @@ export function DetalheSonho() {
     }
   }, [id])
 
-  const sonho = sonhoRemoto ?? sonhoLocal
+  const sonho = sonhoLocal ?? sonhoRemoto
 
   const ehSonhoRemoto = Boolean(
     sonhoRemoto && sonho && sonhoRemoto.id === sonho.id,
   )
 
-  // Carrega as curtidas do sonho público
+  // Carrega as curtidas do sonho publicado
   useEffect(() => {
     if (!ehSonhoRemoto || !sonhoRemoto) {
       setTotalCurtidas(0)
@@ -415,31 +415,38 @@ export function DetalheSonho() {
       </section>
 
       {ehSonhoRemoto && (
-        <div style={{ margin: '12px 0 24px' }}>
+        <div style={{ margin: '18px 0 28px' }}>
           <button
             type="button"
             onClick={alternarCurtida}
             disabled={carregandoCurtidas || alterandoCurtida}
             aria-pressed={curtiu}
             aria-label={curtiu ? 'Retirar curtida' : 'Curtir sonho'}
+            className="btn-fantasma"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 5,
-              padding: '4px 0',
-              border: 'none',
-              background: 'transparent',
-              color: curtiu ? '#a34b50' : 'inherit',
-              fontSize: 13,
+              gap: 9,
+              border: '1px solid var(--cor-borda, #cfc6b8)',
+              borderRadius: 30,
+              padding: '9px 17px',
               cursor: 'pointer',
-              opacity: alterandoCurtida ? 0.6 : 1,
+              opacity: carregandoCurtidas || alterandoCurtida ? 0.6 : 1,
             }}
           >
-            <span style={{ fontSize: 16 }}>
+            <span
+              aria-hidden="true"
+              style={{
+                fontSize: 21,
+                color: curtiu ? '#a34b50' : 'inherit',
+              }}
+            >
               {curtiu ? '♥' : '♡'}
             </span>
             <span>
-              {carregandoCurtidas ? '…' : totalCurtidas}
+              {carregandoCurtidas
+                ? 'Carregando...'
+                : `${totalCurtidas} ${totalCurtidas === 1 ? 'curtida' : 'curtidas'}`}
             </span>
           </button>
 
@@ -638,3 +645,4 @@ export function DetalheSonho() {
     </article>
   )
 }
+
