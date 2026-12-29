@@ -173,15 +173,9 @@ export function DetalheSonho() {
     sonhoRemoto && sonho && sonhoRemoto.id === sonho.id,
   )
 
-  const podeCurtir = Boolean(
-    sonho &&
-    sonho.visibilidade === 'publico' &&
-    /^\d+$/.test(sonho.id)
-  )
-
   // Carrega as curtidas do sonho público
   useEffect(() => {
-    if (!podeCurtir || !sonho) {
+    if (!ehSonhoRemoto || !sonhoRemoto) {
       setTotalCurtidas(0)
       setCurtiu(false)
       setCarregandoCurtidas(false)
@@ -192,7 +186,7 @@ export function DetalheSonho() {
 
     setCarregandoCurtidas(true)
 
-    carregarCurtidasSupabase(sonho.id, usuarioId)
+    carregarCurtidasSupabase(sonhoRemoto.id, usuarioId)
       .then((resultado) => {
         if (!ativo) return
         setTotalCurtidas(resultado.total)
@@ -208,7 +202,7 @@ export function DetalheSonho() {
     return () => {
       ativo = false
     }
-  }, [podeCurtir, sonho?.id, usuarioId])
+  }, [ehSonhoRemoto, sonhoRemoto?.id, usuarioId])
 
   // Carrega comentários e interpretações
   useEffect(() => {
@@ -300,7 +294,7 @@ export function DetalheSonho() {
     .sort((a, b) => a.quando.localeCompare(b.quando))
 
   async function alternarCurtida() {
-    if (!usuarioId || !podeCurtir || alterandoCurtida) {
+    if (!usuarioId || !ehSonhoRemoto || alterandoCurtida) {
       if (!usuarioId) {
         alert('Entre na sua conta para curtir este sonho.')
       }
@@ -420,7 +414,7 @@ export function DetalheSonho() {
         <blockquote>{sonho.relato}</blockquote>
       </section>
 
-      {podeCurtir && (
+      {ehSonhoRemoto && (
         <div style={{ margin: '12px 0 24px' }}>
           <button
             type="button"
