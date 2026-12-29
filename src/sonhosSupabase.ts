@@ -89,6 +89,71 @@ export async function carregarSonhosPublicosSupabase(): Promise<Sonho[]> {
   })
 }
 
+// CURTIDAS
+
+export async function carregarCurtidasSupabase(
+  sonhoId: string,
+  userId: string | null,
+): Promise<{ total: number; curtiu: boolean }> {
+  const id = validarSonhoId(sonhoId)
+
+  const consultaTotal = supabase
+    .from('curtidas')
+    .select('id', { count: 'exact', head: true })
+    .eq('sonho_id', id)
+
+  const consultaUsuario = userId
+    ? supabase
+        .from('curtidas')
+        .select('id')
+        .eq('sonho_id', id)
+        .eq('user_id', userId)
+        .maybeSingle()
+    : Promise.resolve({ data: null, error: null })
+
+  const [resultadoTotal, resultadoUsuario] = await Promise.all([
+    consultaTotal,
+    consultaUsuario,
+  ])
+
+  if (resultadoTotal.error) throw resultadoTotal.error
+  if (resultadoUsuario.error) throw resultadoUsuario.error
+
+  return {
+    total: resultadoTotal.count ?? 0,
+    curtiu: Boolean(resultadoUsuario.data),
+  }
+}
+
+export async function salvarCurtidaSupabase(
+  sonhoId: string,
+  userId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from('curtidas')
+    .insert({
+      sonho_id: validarSonhoId(sonhoId),
+      user_id: userId,
+    })
+
+  if (error) throw error
+}
+
+export async function removerCurtidaSupabase(
+  sonhoId: string,
+  userId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from('curtidas')
+    .delete()
+    .eq('sonho_id', validarSonhoId(sonhoId))
+    .eq('user_id', userId)
+
+  if (error) throw error
+}
+
+// COMENTÁRIOS
+
 export async function carregarComentariosSupabase(
   sonhoId: string,
 ): Promise<Comentario[]> {
@@ -134,6 +199,8 @@ export async function salvarComentarioSupabase(
     texto: data.conteudo,
   }
 }
+
+// INTERPRETAÇÕES
 
 export async function carregarInterpretacoesSupabase(
   sonhoId: string,
