@@ -1089,20 +1089,462 @@ export const SIMBOLOS: Simbolo[] = [
   ]
 },
 
-  {
-    id: 'arvore',
-    nome: 'Árvore',
-    dominio: 'terrestre',
-    significados: ['ancestralidade', 'crescimento', 'enraizamento'],
-    nota: 'A árvore reúne raízes, tronco, galhos, folhas, flores e frutos. Pode ser investigada em relação à vida, à passagem do tempo, à memória familiar, ao território e à continuidade. Uma árvore seca, frutífera, cortada ou muito antiga apresenta imagens distintas.'
-  },
-  {
-    id: 'montanha',
-    nome: 'Montanha',
-    dominio: 'terrestre',
-    significados: ['elevação', 'obstáculo', 'contemplação'],
-    nota: 'Elevação natural que modifica a paisagem e a relação com o horizonte. Subir, descer, escalar ou observar uma montanha podem envolver esforço, distância, conquista, dificuldade ou recolhimento.'
-  },
+
+{
+  id: 'arvore',
+  nome: 'Árvore',
+  dominio: 'terrestre',
+  significados: [
+    'crescimento',
+    'ancestralidade',
+    'enraizamento',
+    'continuidade',
+    'abrigo',
+    'transformação',
+    'pertencimento'
+  ],
+  nota: 'A árvore reúne diferentes tempos em um mesmo corpo: raízes que se aprofundam, um tronco que sustenta e galhos que continuam crescendo. É também alimento, abrigo, matéria de construção, remédio, referência territorial e presença viva nos espaços humanos. No imaginário brasileiro, árvores específicas possuem histórias próprias. A samaúma amazônica, o pindó na cosmologia Mbya-Guarani, a jurema em tradições religiosas do Nordeste e os grandes jequitibás da Mata Atlântica não são imagens intercambiáveis. Em um sonho, observe a espécie, o estado da árvore, sua localização e a relação estabelecida com ela. Uma árvore pode ser abrigo, obstáculo, alimento, lembrança, território ou uma presença que atravessa gerações.',
+
+  matrizes: [
+    {
+      titulo: 'Cosmologia Mbya-Guarani — o pindó e a territorialidade',
+      contexto: 'Na cosmologia Mbya-Guarani, a palmeira pindó possui importância que ultrapassa sua dimensão vegetal. Pesquisas realizadas na Tekoá Ka’aguy Porã registram sua relação com narrativas de criação, com a memória da presença indígena no território e com a construção da Opy, a casa de reza. A árvore participa de uma concepção de território em que elementos naturais, relações espirituais e história coletiva não estão separados.',
+      leitura: 'Uma palmeira ou árvore associada a um lugar específico pode ser investigada como marca de pertencimento, continuidade e memória territorial. A pergunta não é apenas o que a árvore representa, mas que relações ela mantém com as pessoas e com o espaço em que está plantada.',
+      fonte: 'A Tekoá Ka’aguy Porã: Espaço Ancestral e Produção de Subjetividade Mbya-Guarani, Psicologia: Ciência e Profissão, 2019.'
+    },
+    {
+      titulo: 'Samaúma amazônica — presença e dimensão da floresta',
+      contexto: 'A samaúma (Ceiba pentandra) é uma árvore de grande porte presente na Amazônia. Suas dimensões, raízes tabulares e posição na paisagem favorecem sua presença em narrativas e conhecimentos locais. Em determinados contextos culturais, ela recebe significados de grandeza, ligação entre planos e proteção da floresta. Essas atribuições variam e não devem ser apresentadas como crença uniforme de todos os povos amazônicos.',
+      leitura: 'Uma árvore gigantesca pode provocar uma experiência de pequenez, proteção, reverência ou contato com algo muito antigo. Observe se ela oferece abrigo, permite subir, bloqueia o caminho ou parece guardar alguma passagem.',
+      fonte: 'Aníbal Silva Cantalice, Marcela Mafort e Jean Carlos Miranda, A árvore sagrada da Amazônia, Ciência Hoje das Crianças, 2020.'
+    },
+    {
+      titulo: 'Jurema — planta, bebida e tradição religiosa',
+      contexto: 'A jurema está ligada a tradições religiosas do Nordeste brasileiro, especialmente à Jurema Sagrada. O nome designa diferentes espécies vegetais, e a preparação ritual da bebida utiliza partes específicas da planta. A tradição possui relações com ancestralidade indígena, mestres, mestras, caboclos, caboclas e cidades encantadas. Não se trata apenas de uma árvore como metáfora de crescimento, mas de uma planta inserida em práticas religiosas e conhecimentos próprios.',
+      leitura: 'Se a árvore do sonho for identificada como jurema, investigue as referências religiosas, familiares e territoriais que o sonhador possui. A planta pode evocar uma tradição, uma experiência ritual, uma memória ou uma relação com determinados lugares e entidades.',
+      fonte: 'Estudos antropológicos e históricos sobre a Jurema Sagrada e as religiões de matriz indígena no Nordeste brasileiro.'
+    },
+    {
+      titulo: 'Árvores e comunidades tradicionais — alimento e conhecimento',
+      contexto: 'Árvores participam de sistemas de alimentação, medicina tradicional, construção, coleta e organização territorial. Castanheiras, mangueiras, cajueiros, babaçus, umbuzeiros e outras espécies possuem funções diferentes conforme a região e as comunidades que convivem com elas. O conhecimento sobre seus ciclos, frutos, sementes e propriedades é transmitido entre gerações.',
+      leitura: 'Uma árvore frutífera pode estar relacionada à alimentação, à partilha, à infância, ao trabalho ou à memória familiar. Observe se seus frutos estão maduros, se alguém os recolhe, se são compartilhados ou se permanecem inacessíveis.',
+      fonte: 'Embrapa, publicações sobre sistemas agroflorestais, espécies nativas e conhecimentos tradicionais.'
+    },
+    {
+      titulo: 'Árvore e ancestralidade — gerações e memória',
+      contexto: 'Árvores de grande idade podem funcionar como referências de memória coletiva. Em diferentes localidades brasileiras, árvores antigas estão associadas a antigas moradias, locais de encontro, caminhos, festas, histórias familiares e marcos de ocupação. A relação com essas árvores depende da história particular de cada comunidade.',
+      leitura: 'Uma árvore antiga pode provocar a investigação de vínculos entre gerações. Quem a plantou? Quem viveu sob sua sombra? Ela permanece no mesmo lugar? O sonho pode trazer uma lembrança concreta de pessoas e acontecimentos associados a determinado território.',
+      fonte: 'Estudos de memória social, paisagem cultural e patrimônio natural.'
+    }
+  ],
+
+  perspectivas: [
+    {
+      abordagem: 'Perspectiva territorial e ancestral',
+      texto: 'A árvore pode estar relacionada à memória de um lugar, à continuidade de uma comunidade e às gerações que passaram por determinado território. Espécies específicas podem carregar referências culturais que precisam ser identificadas antes de qualquer interpretação.'
+    },
+    {
+      abordagem: 'Perspectiva ecológica',
+      texto: 'A árvore é um organismo que participa de relações com solo, água, luz, animais, fungos e outros vegetais. Sua condição pode revelar aspectos de um ambiente: uma árvore saudável, queimada, cortada, seca ou em regeneração apresenta situações distintas.'
+    },
+    {
+      abordagem: 'Perspectiva psicológica',
+      texto: 'A imagem pode ajudar a investigar crescimento, estabilidade, pertencimento e relação com a própria história. Contudo, não existe uma equivalência universal entre raízes e passado, galhos e futuro ou frutos e realizações. Essas associações dependem da experiência do sonhador.'
+    },
+    {
+      abordagem: 'Perspectiva religiosa e cultural',
+      texto: 'Determinadas árvores participam de tradições religiosas e cosmologias específicas. A jurema, o pindó e a samaúma possuem contextos distintos. É importante identificar a espécie e a tradição antes de atribuir qualquer significado.'
+    }
+  ],
+
+  polaridades: [
+    'Raiz ↔ Desenraizamento',
+    'Crescimento ↔ Estagnação',
+    'Abrigo ↔ Exposição',
+    'Frutificação ↔ Esterilidade',
+    'Permanência ↔ Corte',
+    'Vida ↔ Decomposição',
+    'Memória ↔ Esquecimento',
+    'Proteção ↔ Vulnerabilidade',
+    'Expansão ↔ Limite',
+    'Individualidade ↔ Ecossistema'
+  ],
+
+  anatomia: [
+    {
+      elemento: 'Raízes',
+      descricao: 'Estruturas que fixam a árvore e absorvem água e nutrientes. Podem estar visíveis, profundas, expostas, cortadas ou entrelaçadas com outras raízes.'
+    },
+    {
+      elemento: 'Tronco',
+      descricao: 'Estrutura que sustenta a copa e conduz água e nutrientes. Observe sua espessura, idade aparente, textura, ferimentos e estabilidade.'
+    },
+    {
+      elemento: 'Casca',
+      descricao: 'Camada externa de proteção. Pode estar íntegra, descascando, rachada, queimada ou coberta por musgos e outros organismos.'
+    },
+    {
+      elemento: 'Galhos',
+      descricao: 'Estruturas que sustentam folhas, flores e frutos. Observe sua direção, quantidade, distribuição e estado de conservação.'
+    },
+    {
+      elemento: 'Copa',
+      descricao: 'Conjunto de galhos e folhas que forma a parte superior da árvore. Pode ser ampla, fechada, rarefeita, iluminada ou escura.'
+    },
+    {
+      elemento: 'Folhas',
+      descricao: 'Podem estar verdes, secas, caindo, brotando ou ausentes. Sua aparência pode destacar os ciclos de crescimento e renovação.'
+    },
+    {
+      elemento: 'Flores',
+      descricao: 'Estruturas relacionadas à reprodução da planta. Observe sua cor, perfume, quantidade e o momento em que aparecem.'
+    },
+    {
+      elemento: 'Frutos',
+      descricao: 'Podem estar maduros, verdes, apodrecidos, abundantes ou inacessíveis. Observe quem os colhe e o que acontece com eles.'
+    },
+    {
+      elemento: 'Sementes',
+      descricao: 'Participam da reprodução e dispersão da espécie. Podem aparecer como elementos separados da árvore ou em processos de plantio.'
+    },
+    {
+      elemento: 'Oco',
+      descricao: 'Uma árvore oca pode servir de abrigo para animais ou apresentar sinais de decomposição e envelhecimento. Observe o que existe dentro dela.'
+    },
+    {
+      elemento: 'Sombra',
+      descricao: 'Espaço produzido pela copa, que pode oferecer descanso, proteção do sol, abrigo e encontro.'
+    },
+    {
+      elemento: 'Corte ou derrubada',
+      descricao: 'Uma árvore cortada, derrubada ou em processo de remoção introduz questões sobre perda, exploração, transformação do território e uso da madeira.'
+    },
+    {
+      elemento: 'Queimada',
+      descricao: 'Uma árvore atingida pelo fogo pode estar parcialmente danificada, morta ou em processo de recuperação. Observe se existem brotos e sinais de regeneração.'
+    }
+  ],
+
+  investigacoes: [
+    {
+      pergunta: 'Que espécie de árvore aparece?',
+      orientacao: 'Você reconhece a árvore? É uma mangueira, jaqueira, palmeira, samaúma, jurema, árvore frutífera ou uma espécie desconhecida?'
+    },
+    {
+      pergunta: 'Onde ela está plantada?',
+      orientacao: 'Floresta, quintal, rua, praça, terreno abandonado, beira de rio ou um lugar que não existe na vida cotidiana?'
+    },
+    {
+      pergunta: 'Como está sua condição?',
+      orientacao: 'Está viva, seca, florida, frutificando, queimada, cortada ou em crescimento?'
+    },
+    {
+      pergunta: 'Qual é o tamanho da árvore?',
+      orientacao: 'É pequena, jovem, muito antiga, gigantesca ou parece crescer durante o sonho?'
+    },
+    {
+      pergunta: 'Você consegue se aproximar?',
+      orientacao: 'Pode tocar o tronco, subir, colher frutos, descansar à sombra ou existe algum impedimento?'
+    },
+    {
+      pergunta: 'O que existe em suas raízes?',
+      orientacao: 'As raízes estão expostas, enterradas, cortadas ou conectadas a outras plantas? Há algo escondido entre elas?'
+    },
+    {
+      pergunta: 'A árvore oferece alguma coisa?',
+      orientacao: 'Frutos, flores, sombra, abrigo, madeira, alimento ou algum objeto desconhecido?'
+    },
+    {
+      pergunta: 'Existem outras árvores ao redor?',
+      orientacao: 'Ela está isolada, em um pomar, em uma floresta ou faz parte de um conjunto organizado?'
+    },
+    {
+      pergunta: 'Existe alguma relação afetiva ou cultural?',
+      orientacao: 'A árvore lembra uma pessoa, um lugar de infância, uma tradição religiosa, uma história familiar ou uma paisagem conhecida?'
+    },
+    {
+      pergunta: 'O que acontece com a árvore durante o sonho?',
+      orientacao: 'Ela cresce, cai, floresce, é cortada, queima, desaparece ou permanece imóvel?'
+    }
+  ],
+
+  relacoes: [
+    {
+      simboloId: 'floresta',
+      natureza: 'Relação ecológica',
+      descricao: 'A árvore pode fazer parte de uma floresta, mas também pode aparecer isolada em ambientes urbanos, rurais ou domésticos. A relação com outras espécies modifica sua presença.'
+    },
+    {
+      simboloId: 'chuva',
+      natureza: 'Relação de crescimento',
+      descricao: 'A chuva participa dos ciclos de água necessários à vida vegetal. Observe se a árvore recebe água, sofre com excesso ou permanece em período de estiagem.'
+    },
+    {
+      simboloId: 'fogo',
+      natureza: 'Relação de transformação',
+      descricao: 'O fogo pode destruir árvores, modificar ecossistemas e, em determinados ambientes, participar de processos de manejo e regeneração. A relação depende da intensidade e do contexto.'
+    },
+    {
+      simboloId: 'montanha',
+      natureza: 'Relação de paisagem',
+      descricao: 'A árvore pode ocupar encostas, cumes, vales e diferentes altitudes, compondo a paisagem de uma montanha.'
+    },
+    {
+      simboloId: 'raiz',
+      natureza: 'Relação de sustentação',
+      descricao: 'A imagem da raiz pode aparecer de forma independente ou destacar aquilo que mantém a árvore ligada ao solo.'
+    }
+  ],
+
+  referencias: [
+    {
+      autor: 'Autores de A Tekoá Ka’aguy Porã',
+      obra: 'A Tekoá Ka’aguy Porã: Espaço Ancestral e Produção de Subjetividade Mbya-Guarani',
+      contexto: 'Pesquisa sobre território, ancestralidade, a palmeira pindó e a cosmologia Mbya-Guarani.',
+      link: 'https://www.scielo.br/j/pcp/a/9F8Tsz8WySsjP7nXwLzZzxP/'
+    },
+    {
+      autor: 'Aníbal Silva Cantalice, Marcela Mafort e Jean Carlos Miranda',
+      obra: 'A árvore sagrada da Amazônia',
+      contexto: 'Texto de divulgação científica sobre a samaúma e suas referências culturais.',
+      link: 'https://www.chc.org.br/artigo/a-arvore-sagrada-da-amazonia/'
+    },
+    {
+      autor: 'Sergio Baptista da Silva',
+      obra: 'Cosmo-ontológica Mbyá-guarani: discutindo o estatuto de objetos e recursos naturais',
+      contexto: 'Discussão antropológica sobre território, natureza e cosmologia Guarani.',
+      link: 'https://doi.org/10.24885/sab.v26i1.367'
+    }
+  ]
+},
+
+{
+  id: 'montanha',
+  nome: 'Montanha',
+  dominio: 'terrestre',
+  significados: [
+    'elevação',
+    'obstáculo',
+    'esforço',
+    'perspectiva',
+    'território',
+    'isolamento',
+    'permanência'
+  ],
+  nota: 'A montanha modifica a relação entre o corpo e a paisagem. Exige esforço para ser alcançada, oferece pontos de observação e pode dificultar ou impedir a passagem. No Brasil, serras, chapadas, morros e picos participam de diferentes histórias: territórios indígenas, quilombolas, áreas de mineração, caminhos de tropeiros, espaços de devoção e paisagens urbanas. A montanha não é apenas um símbolo de superação. Pode ser morada, território sagrado, ameaça, lugar de trabalho, esconderijo ou obstáculo. Em um sonho, observe se o sonhador está subindo, descendo, atravessando, contemplando ou tentando encontrar uma passagem.',
+
+  matrizes: [
+    {
+      titulo: 'Chapada dos Veadeiros — território e paisagem do Cerrado',
+      contexto: 'A Chapada dos Veadeiros, em Goiás, reúne formações rochosas, campos, matas, nascentes e comunidades tradicionais. A região é atravessada por histórias de ocupação, agricultura, garimpo, conservação ambiental e presença de comunidades quilombolas Kalunga. Sua paisagem não pode ser separada das relações históricas e sociais que constituíram o território.',
+      leitura: 'Uma montanha ou chapada pode aparecer como território habitado e disputado, não apenas como desafio individual. Observe se há caminhos, moradias, áreas de cultivo, água, pessoas e sinais de atividade humana.',
+      fonte: 'Instituto Chico Mendes de Conservação da Biodiversidade, materiais sobre o Parque Nacional da Chapada dos Veadeiros e a região do Cerrado.'
+    },
+    {
+      titulo: 'Território Kalunga — serra, memória e permanência',
+      contexto: 'O território quilombola Kalunga está localizado na região da Chapada dos Veadeiros e em áreas vizinhas do nordeste goiano. A paisagem de serras, vales, rios e caminhos integra a história de formação e continuidade das comunidades. O território envolve relações de parentesco, trabalho, memória, circulação e resistência.',
+      leitura: 'Uma serra pode evocar a experiência de viver em um território, proteger uma comunidade ou preservar caminhos de circulação. Investigue se a montanha é um lugar de origem, refúgio, moradia ou uma barreira que separa pessoas.',
+      fonte: 'Instituto Socioambiental, Povos Indígenas no Brasil e materiais sobre o território quilombola Kalunga.'
+    },
+    {
+      titulo: 'Montanhas e mineração — extração e transformação',
+      contexto: 'Em diferentes regiões brasileiras, especialmente em Minas Gerais, a história das montanhas está ligada à mineração. A extração de ouro, ferro e outros minerais transformou paisagens, economias e relações de trabalho. Também produziu conflitos ambientais e sociais, além de episódios de destruição de territórios e comunidades.',
+      leitura: 'Uma montanha escavada, perfurada, desmoronando ou sendo explorada pode trazer questões sobre extração, trabalho, perda e transformação da paisagem. Observe quem realiza a atividade e quem sofre suas consequências.',
+      fonte: 'Estudos históricos e socioambientais sobre mineração em Minas Gerais e impactos da atividade mineradora.'
+    },
+    {
+      titulo: 'Montanha como lugar de devoção e recolhimento',
+      contexto: 'Montanhas, morros e serras são utilizados como espaços de peregrinação, contemplação, devoção e recolhimento em diferentes tradições religiosas. No Brasil, santuários, capelas, cruzeiros e caminhos de romaria ocupam elevações em diversas regiões. A presença religiosa depende da história de cada lugar e não deve ser generalizada.',
+      leitura: 'Uma montanha com capela, cruz, santuário ou local de oração pode estar relacionada à devoção, à busca de silêncio ou a uma experiência espiritual específica. Investigue se o lugar é reconhecido pelo sonhador e qual relação ele mantém com a tradição presente.'
+    },
+    {
+      titulo: 'Geologia e formação da paisagem',
+      contexto: 'Montanhas podem surgir por processos tectônicos, vulcânicos, erosivos e outros movimentos geológicos. No Brasil, serras e maciços apresentam histórias geológicas diversas. A aparência de uma montanha não revela necessariamente sua origem, e nem toda elevação possui a mesma estrutura.',
+      leitura: 'Uma montanha que se move, cresce, desmorona ou se abre pode destacar a instabilidade de algo que parecia permanente. Observe a textura, a composição e as mudanças da paisagem durante o sonho.',
+      fonte: 'Serviço Geológico do Brasil, materiais de geologia e geomorfologia das serras e planaltos brasileiros.'
+    }
+  ],
+
+  perspectivas: [
+    {
+      abordagem: 'Perspectiva territorial',
+      texto: 'A montanha pode ser um território de moradia, circulação, trabalho, devoção ou disputa. A presença de caminhos, construções, moradores e atividades humanas modifica sua interpretação.'
+    },
+    {
+      abordagem: 'Perspectiva corporal',
+      texto: 'Subir uma montanha exige esforço, equilíbrio e resistência. A experiência corporal da subida, da descida ou da permanência em uma encosta pode ser mais significativa do que a imagem da elevação em si.'
+    },
+    {
+      abordagem: 'Perspectiva psicológica',
+      texto: 'A montanha pode oferecer uma imagem para investigar desafios, distância, perspectiva e obstáculos. Entretanto, nem toda montanha representa uma meta a ser alcançada. Ela também pode ser lugar de descanso, proteção ou isolamento.'
+    },
+    {
+      abordagem: 'Perspectiva histórica e ambiental',
+      texto: 'Serras e montanhas brasileiras estão relacionadas a processos de ocupação, mineração, conservação, conflitos territoriais e formação de comunidades. Uma paisagem conhecida pode carregar referências históricas específicas.'
+    }
+  ],
+
+  polaridades: [
+    'Elevação ↔ Profundidade',
+    'Conquista ↔ Impedimento',
+    'Esforço ↔ Repouso',
+    'Visão ampla ↔ Isolamento',
+    'Permanência ↔ Desmoronamento',
+    'Abrigo ↔ Exposição',
+    'Acesso ↔ Inacessibilidade',
+    'Silêncio ↔ Movimento',
+    'Território ↔ Fronteira',
+    'Ascensão ↔ Queda'
+  ],
+
+  anatomia: [
+    {
+      elemento: 'Base',
+      descricao: 'Parte inferior da montanha, onde ela se encontra com a paisagem ao redor. Pode ser ampla, estreita, habitada ou de difícil acesso.'
+    },
+    {
+      elemento: 'Encosta',
+      descricao: 'Superfície inclinada que conduz ao cume ou ao vale. Observe sua inclinação, estabilidade e possibilidade de atravessá-la.'
+    },
+    {
+      elemento: 'Cume',
+      descricao: 'Ponto mais elevado da montanha. Pode oferecer visão panorâmica, sensação de conquista, exposição ou isolamento.'
+    },
+    {
+      elemento: 'Pico',
+      descricao: 'Ponto elevado e geralmente estreito. Observe se é possível alcançá-lo, permanecer nele ou observar a paisagem ao redor.'
+    },
+    {
+      elemento: 'Vale',
+      descricao: 'Área mais baixa entre elevações. Pode conter rios, vegetação, caminhos e moradias.'
+    },
+    {
+      elemento: 'Rochedos',
+      descricao: 'Formações de pedra que podem funcionar como obstáculos, abrigos, pontos de apoio ou elementos de contemplação.'
+    },
+    {
+      elemento: 'Caverna',
+      descricao: 'Abertura na montanha que pode oferecer abrigo, passagem ou esconderijo. Observe se é iluminada, habitada ou desconhecida.'
+    },
+    {
+      elemento: 'Trilha',
+      descricao: 'Caminho que permite subir, descer ou atravessar a montanha. Pode ser conhecido, estreito, perigoso, interrompido ou compartilhado.'
+    },
+    {
+      elemento: 'Vegetação',
+      descricao: 'A presença de floresta, campos, arbustos ou vegetação rasteira modifica a paisagem e as condições de circulação.'
+    },
+    {
+      elemento: 'Nascente',
+      descricao: 'Ponto em que a água emerge e pode dar origem a um curso d’água. Observe se está preservada, seca, escondida ou acessível.'
+    },
+    {
+      elemento: 'Desfiladeiro',
+      descricao: 'Passagem estreita entre grandes elevações. Pode destacar dificuldade de circulação, profundidade e sensação de exposição.'
+    },
+    {
+      elemento: 'Desmoronamento',
+      descricao: 'Queda de pedras ou de partes da encosta. Introduz instabilidade, transformação e possíveis riscos para quem está próximo.'
+    },
+    {
+      elemento: 'Neve ou neblina',
+      descricao: 'Elementos que podem reduzir a visibilidade e modificar a sensação de temperatura, orientação e distância.'
+    }
+  ],
+
+  investigacoes: [
+    {
+      pergunta: 'Que tipo de elevação aparece?',
+      orientacao: 'É uma serra, morro, chapada, pico, montanha rochosa ou uma paisagem desconhecida?'
+    },
+    {
+      pergunta: 'Você está subindo, descendo ou atravessando?',
+      orientacao: 'O movimento acontece com facilidade, exige esforço ou parece impossível?'
+    },
+    {
+      pergunta: 'O que existe no alto?',
+      orientacao: 'Há uma construção, uma cruz, uma floresta, uma nascente, uma pessoa ou apenas uma paisagem aberta?'
+    },
+    {
+      pergunta: 'A montanha é habitada?',
+      orientacao: 'Existem casas, comunidades, caminhos, trabalhadores, animais ou sinais de ocupação humana?'
+    },
+    {
+      pergunta: 'Você consegue enxergar o horizonte?',
+      orientacao: 'A altura oferece uma visão ampla ou a neblina e a vegetação impedem a observação?'
+    },
+    {
+      pergunta: 'A montanha representa segurança ou perigo?',
+      orientacao: 'Você sente proteção, liberdade, medo de cair, vertigem ou dificuldade para continuar?'
+    },
+    {
+      pergunta: 'Existe água na montanha?',
+      orientacao: 'Há rios, cachoeiras, nascentes, lagos ou áreas secas?'
+    },
+    {
+      pergunta: 'A paisagem está preservada ou modificada?',
+      orientacao: 'Existem cortes, minas, estradas, construções, queimadas ou sinais de desmoronamento?'
+    },
+    {
+      pergunta: 'Alguém acompanha você?',
+      orientacao: 'Você está sozinho, acompanhado ou depende de alguém para encontrar o caminho?'
+    },
+    {
+      pergunta: 'A montanha é familiar?',
+      orientacao: 'Ela lembra uma região conhecida, uma viagem, um lugar religioso ou uma paisagem que você já viu?'
+    }
+  ],
+
+  relacoes: [
+    {
+      simboloId: 'escada',
+      natureza: 'Relação de ascensão',
+      descricao: 'A escada pode oferecer uma estrutura artificial de subida, enquanto a montanha apresenta uma elevação natural. Observe se a passagem depende de esforço físico ou de um caminho construído.'
+    },
+    {
+      simboloId: 'floresta',
+      natureza: 'Relação de paisagem',
+      descricao: 'A floresta pode cobrir encostas e vales, oferecendo abrigo, alimento e caminhos dentro da montanha.'
+    },
+    {
+      simboloId: 'chuva',
+      natureza: 'Relação climática',
+      descricao: 'A chuva pode modificar a visibilidade, a estabilidade das encostas, os cursos d’água e as condições de deslocamento na montanha.'
+    },
+    {
+      simboloId: 'fogo',
+      natureza: 'Relação de transformação',
+      descricao: 'O fogo pode atingir a vegetação das encostas, alterar a paisagem e produzir riscos ou processos ecológicos específicos.'
+    },
+    {
+      simboloId: 'ilha',
+      natureza: 'Relação de isolamento territorial',
+      descricao: 'A montanha e a ilha podem surgir como territórios delimitados, de acesso particular e com paisagens próprias. Uma pode ser cercada por água; a outra, por vales e planícies.'
+    }
+  ],
+
+  referencias: [
+    {
+      autor: 'Instituto Socioambiental',
+      obra: 'Povos Indígenas no Brasil — Território Kalunga',
+      contexto: 'Materiais sobre história, território e continuidade das comunidades quilombolas Kalunga.',
+      link: 'https://pib.socioambiental.org/'
+    },
+    {
+      autor: 'Instituto Chico Mendes de Conservação da Biodiversidade',
+      obra: 'Parque Nacional da Chapada dos Veadeiros',
+      contexto: 'Informações sobre paisagem, conservação e características ambientais da Chapada dos Veadeiros.',
+      link: 'https://www.gov.br/icmbio/'
+    },
+    {
+      autor: 'Serviço Geológico do Brasil',
+      obra: 'Geologia e geomorfologia do território brasileiro',
+      contexto: 'Referência para compreender a formação das serras, chapadas, maciços e outras formas de relevo.',
+      link: 'https://www.sgb.gov.br/'
+    }
+  ]
+},
+
   {
     id: 'chuva',
     nome: 'Chuva',
@@ -1110,13 +1552,243 @@ export const SIMBOLOS: Simbolo[] = [
     significados: ['renovação', 'fertilidade', 'transformação'],
     nota: 'A chuva altera a paisagem, alimenta a terra, modifica os caminhos e pode interromper atividades. Pode aparecer como garoa, tempestade, inundação ou chuva passageira. Sua intensidade e seus efeitos são fundamentais para a investigação.'
   },
-  {
-    id: 'fogo',
-    nome: 'Fogo',
-    dominio: 'terrestre',
-    significados: ['transformação', 'destruição', 'calor'],
-    nota: 'Força que aquece, ilumina, cozinha, protege e também consome. Pode aparecer em uma vela, fogueira, incêndio, forno ou ritual. A origem, o controle e os efeitos do fogo modificam profundamente a experiência da imagem.'
-  },
+
+{
+  id: 'fogo',
+  nome: 'Fogo',
+  dominio: 'terrestre',
+  significados: [
+    'transformação',
+    'energia',
+    'destruição',
+    'calor',
+    'proteção',
+    'trabalho',
+    'renovação'
+  ],
+  nota: 'O fogo transforma a matéria e modifica o ambiente. Pode aquecer, iluminar, cozinhar, proteger, produzir ferramentas e participar de práticas agrícolas. Também pode destruir moradias, florestas e territórios. No Brasil, a relação com o fogo envolve conhecimentos indígenas e quilombolas, técnicas de manejo, práticas domésticas, festas populares e incêndios de grandes proporções. No Cerrado, por exemplo, o fogo participa de processos ecológicos e pode ser utilizado de forma controlada por comunidades que conhecem os ciclos da vegetação. Isso não significa que qualquer queimada seja benéfica: intensidade, época, condições ambientais e finalidade são decisivas. Em um sonho, observe se o fogo aquece, ilumina, cozinha, ameaça, consome ou permanece sob controle.',
+
+  matrizes: [
+    {
+      titulo: 'Povos indígenas do Cerrado — fogo como manejo',
+      contexto: 'Pesquisas sobre povos indígenas do Cerrado, incluindo os Xavante e os Kayapó, documentam o uso tradicional do fogo em atividades de caça, abertura de áreas de cultivo, manejo da vegetação, estímulo à rebrota e organização do território. Essas práticas envolvem conhecimento das condições ambientais, dos períodos de queima e dos efeitos sobre plantas e animais.',
+      leitura: 'Um fogo controlado pode estar relacionado ao trabalho, ao conhecimento, à preparação de um espaço ou à convivência com os ciclos naturais. É importante observar quem acende o fogo, com qual finalidade e em que ambiente. Não se deve interpretar toda presença de fogo como destruição.',
+      fonte: 'Ludivine Eloy et al., Manejo do fogo por povos indígenas e comunidades tradicionais no Brasil, Biodiversidade Brasileira, 2019.'
+    },
+    {
+      titulo: 'Comunidades quilombolas — práticas tradicionais e Cerrado',
+      contexto: 'Comunidades tradicionais possuem conhecimentos específicos sobre a vegetação, o clima e os ciclos de uso da terra. Estudos sobre o manejo tradicional do fogo mostram que técnicas locais podem contribuir para a agricultura e para a prevenção de incêndios de grandes proporções, desde que aplicadas de acordo com as condições ambientais e com conhecimento do território.',
+      leitura: 'O fogo pode aparecer como ferramenta de trabalho, experiência coletiva e prática transmitida entre gerações. Observe se há preparação, cuidado e intenção ou se o fogo se espalha sem controle.',
+      fonte: 'Rodrigo de Moraes Falleiro et al., Avaliação do manejo tradicional do fogo no Cerrado brasileiro, Biodiversidade Brasileira, 2019.'
+    },
+    {
+      titulo: 'Fogo doméstico — alimento, abrigo e convivência',
+      contexto: 'O fogo doméstico participou historicamente da preparação de alimentos, do aquecimento de ambientes, da fabricação de utensílios e da organização de espaços de convivência. Fogões a lenha, fornos, fogueiras e braseiros possuem histórias regionais distintas. Em muitas comunidades, o preparo da comida no fogo também está relacionado à partilha e à transmissão de conhecimentos.',
+      leitura: 'Uma fogueira ou um fogão a lenha pode evocar convivência, alimentação, memória familiar e proteção. Observe quem prepara o alimento, quem se reúne ao redor e se o fogo está sendo cuidado.'
+    },
+    {
+      titulo: 'Fogo e religiosidade — vela, chama e oferenda',
+      contexto: 'O fogo participa de diferentes tradições religiosas, mas seus usos e sentidos não são iguais. Velas, lamparinas, fogueiras, incensos e outros elementos podem estar relacionados à oração, à devoção, à memória, à proteção e a práticas rituais. Em tradições afro-brasileiras, por exemplo, o uso de fogo e velas depende da casa, da entidade, do orixá e da orientação ritual. Não existe uma correspondência única entre chama e divindade.',
+      leitura: 'Se o fogo aparece em um contexto religioso, investigue qual tradição está presente e o que está sendo realizado. Uma vela acesa, uma fogueira de festa e um incêndio são situações muito diferentes.'
+    },
+    {
+      titulo: 'Fogo e transformação ambiental — Cerrado e regeneração',
+      contexto: 'O fogo é um componente ecológico importante em diferentes ecossistemas, especialmente em savanas como o Cerrado. Algumas espécies vegetais apresentam adaptações relacionadas à ocorrência do fogo, enquanto determinadas práticas de manejo podem favorecer mosaicos de vegetação e reduzir o acúmulo de material combustível. Incêndios severos e fora das condições ecológicas adequadas podem causar danos graves.',
+      leitura: 'Uma paisagem queimada pode apresentar destruição, mas também sinais de regeneração. Observe se a vegetação está morta, se surgem brotos, se há animais retornando e se o fogo foi controlado ou desastroso.',
+      fonte: 'Mônica Martins Melo e Carlos Hiroo Saito, Regime de queima das caçadas com uso do fogo realizadas pelos Xavante no Cerrado, Biodiversidade Brasileira, 2011.'
+    },
+    {
+      titulo: 'Incêndios urbanos e florestais — perda e vulnerabilidade',
+      contexto: 'Incêndios podem atingir florestas, áreas rurais, casas, edifícios e locais de trabalho. Seus efeitos envolvem perdas materiais, danos ambientais, deslocamento de populações e riscos à vida. As consequências dependem das condições de prevenção, infraestrutura, clima e acesso a meios de proteção.',
+      leitura: 'Um incêndio fora de controle pode estar relacionado a situações concretas de insegurança, perda ou impotência. Observe o que está sendo consumido, quem está em risco e se existe alguma possibilidade de proteção ou resgate.'
+    }
+  ],
+
+  perspectivas: [
+    {
+      abordagem: 'Perspectiva ecológica',
+      texto: 'O fogo pode fazer parte da dinâmica de determinados ecossistemas e participar de processos de renovação da vegetação. Seus efeitos dependem do tipo de ambiente, da intensidade, da frequência e da época em que ocorre.'
+    },
+    {
+      abordagem: 'Perspectiva técnica e cultural',
+      texto: 'O fogo é uma tecnologia antiga utilizada na alimentação, na agricultura, na fabricação de materiais e na organização do território. Conhecimentos tradicionais de manejo não devem ser confundidos com incêndios descontrolados.'
+    },
+    {
+      abordagem: 'Perspectiva psicológica',
+      texto: 'O fogo pode ajudar a investigar intensidade, desejo, irritação, transformação, energia e situações que parecem consumir recursos emocionais. Mas não representa necessariamente raiva ou paixão: seu uso e seus efeitos na narrativa precisam ser observados.'
+    },
+    {
+      abordagem: 'Perspectiva religiosa',
+      texto: 'A chama pode participar de práticas devocionais, rituais e celebrações em diferentes tradições. É importante identificar a prática específica, sem atribuir um significado espiritual universal ao fogo.'
+    }
+  ],
+
+  polaridades: [
+    'Calor ↔ Frio',
+    'Proteção ↔ Ameaça',
+    'Transformação ↔ Destruição',
+    'Controle ↔ Descontrole',
+    'Luz ↔ Escuridão',
+    'Alimento ↔ Consumo',
+    'Renovação ↔ Perda',
+    'Energia ↔ Exaustão',
+    'Convivência ↔ Isolamento',
+    'Preservação ↔ Devastação'
+  ],
+
+  anatomia: [
+    {
+      elemento: 'Chama',
+      descricao: 'Parte visível da combustão. Observe sua altura, cor, intensidade, movimento e proximidade do sonhador.'
+    },
+    {
+      elemento: 'Brasa',
+      descricao: 'Material incandescente que permanece após a redução das chamas. Pode conservar calor e voltar a produzir fogo.'
+    },
+    {
+      elemento: 'Cinzas',
+      descricao: 'Resíduo da combustão. Podem cobrir o chão, permanecer em uma fogueira ou ser espalhadas pelo vento.'
+    },
+    {
+      elemento: 'Fumaça',
+      descricao: 'Produto da combustão que pode subir, se espalhar, encobrir a visão ou dificultar a respiração. Observe sua cor, densidade e direção.'
+    },
+    {
+      elemento: 'Faísca',
+      descricao: 'Pequena partícula incandescente que pode iniciar uma combustão ou se desprender de um fogo já existente.'
+    },
+    {
+      elemento: 'Lenha',
+      descricao: 'Material utilizado como combustível em fogueiras, fogões e fornos. Observe sua quantidade, estado e origem.'
+    },
+    {
+      elemento: 'Fogueira',
+      descricao: 'Fogo mantido em um espaço delimitado, frequentemente associado à reunião, ao aquecimento e à preparação de alimentos.'
+    },
+    {
+      elemento: 'Vela',
+      descricao: 'Pequena fonte de luz e calor que pode aparecer em ambientes domésticos, religiosos ou cerimoniais.'
+    },
+    {
+      elemento: 'Fogão e forno',
+      descricao: 'Estruturas que utilizam o calor para preparar alimentos ou transformar materiais. Observe o que está sendo produzido.'
+    },
+    {
+      elemento: 'Incêndio',
+      descricao: 'Fogo que se espalha sem controle e ameaça pessoas, construções ou ecossistemas. Observe a extensão, a velocidade e as possibilidades de proteção.'
+    },
+    {
+      elemento: 'Fogo subterrâneo',
+      descricao: 'Combustão que pode atingir matéria orgânica acumulada no solo e permanecer escondida. Em sonhos, pode surgir como calor ou fumaça sem uma chama visível.'
+    },
+    {
+      elemento: 'Árvore queimada',
+      descricao: 'Pode apresentar tronco carbonizado, galhos secos ou sinais de recuperação. Observe se a árvore permanece viva ou foi destruída.'
+    },
+    {
+      elemento: 'Extinção',
+      descricao: 'O fogo pode ser apagado por água, terra, areia, ausência de combustível ou outros meios. Observe quem realiza a ação e o que permanece depois.'
+    }
+  ],
+
+  investigacoes: [
+    {
+      pergunta: 'Onde o fogo aparece?',
+      orientacao: 'Em uma fogueira, cozinha, floresta, casa, templo, terreno aberto ou lugar desconhecido?'
+    },
+    {
+      pergunta: 'Qual é a intensidade das chamas?',
+      orientacao: 'É uma pequena chama, uma fogueira, um incêndio ou um fogo que parece não ter limites?'
+    },
+    {
+      pergunta: 'O fogo está sob controle?',
+      orientacao: 'Alguém o acende e cuida dele ou ele se espalha sem que ninguém consiga interromper?'
+    },
+    {
+      pergunta: 'O que está sendo queimado?',
+      orientacao: 'Lenha, alimento, objetos, vegetação, uma construção ou algo que não deveria estar pegando fogo?'
+    },
+    {
+      pergunta: 'O fogo oferece proteção?',
+      orientacao: 'Ele aquece, ilumina, permite cozinhar, afasta animais ou oferece um espaço de convivência?'
+    },
+    {
+      pergunta: 'Você sente calor ou dor?',
+      orientacao: 'O fogo está próximo, distante, agradável, insuportável ou não produz nenhuma sensação física?'
+    },
+    {
+      pergunta: 'Existe alguém cuidando da chama?',
+      orientacao: 'Você acende o fogo, outra pessoa o alimenta ou todos dependem de alguém para mantê-lo aceso?'
+    },
+    {
+      pergunta: 'O fogo está ligado a alguma prática cultural ou religiosa?',
+      orientacao: 'Há velas, fogueira de festa, preparo de alimentos, oferendas, celebrações ou rituais?'
+    },
+    {
+      pergunta: 'O que acontece com a paisagem?',
+      orientacao: 'A vegetação é consumida, surgem brotos, animais fogem, uma construção desaba ou o ambiente permanece preservado?'
+    },
+    {
+      pergunta: 'Como o fogo termina?',
+      orientacao: 'Ele se apaga, é controlado, continua queimando, se espalha ou deixa apenas cinzas?'
+    }
+  ],
+
+  relacoes: [
+    {
+      simboloId: 'chuva',
+      natureza: 'Relação de oposição e equilíbrio',
+      descricao: 'A chuva pode apagar chamas e modificar as condições de propagação do fogo. A relação entre ambos pode apresentar conflito, contenção ou transformação ambiental.'
+    },
+    {
+      simboloId: 'arvore',
+      natureza: 'Relação ecológica',
+      descricao: 'Árvores podem fornecer combustível para o fogo e também sofrer seus efeitos. Em determinados ecossistemas, algumas espécies apresentam adaptações relacionadas à ocorrência de queimadas.'
+    },
+    {
+      simboloId: 'floresta',
+      natureza: 'Relação ambiental',
+      descricao: 'O fogo pode modificar a composição de uma floresta, destruir áreas de vegetação ou participar de processos ecológicos específicos. O contexto ambiental é decisivo.'
+    },
+    {
+      simboloId: 'sol',
+      natureza: 'Relação de calor e energia',
+      descricao: 'O Sol e o fogo produzem luz e calor, mas são fenômenos distintos. Sua associação pode destacar luminosidade, energia e transformação.'
+    },
+    {
+      simboloId: 'casa',
+      natureza: 'Relação de abrigo e risco',
+      descricao: 'O fogo pode estar relacionado à preparação de alimentos e ao aquecimento da casa, mas também à possibilidade de incêndio e perda do espaço doméstico.'
+    }
+  ],
+
+  referencias: [
+    {
+      autor: 'Ludivine Eloy, Rossano Marchetti Ramos, Marcus Schmidt, Katia Y. Ono, Angela Steward e Joice Ferreira',
+      obra: 'Manejo do fogo por povos indígenas e comunidades tradicionais no Brasil',
+      contexto: 'Artigo sobre conhecimentos tradicionais, manejo integrado do fogo e conservação da biodiversidade.',
+      link: 'https://doi.org/10.37002/biodiversidadebrasileira.v9i1.1328'
+    },
+    {
+      autor: 'Rodrigo de Moraes Falleiro, Marcelo Trindade Santana, Pedro Paulo Xerente e José Adilson dos Santos',
+      obra: 'Avaliação do manejo tradicional do fogo no Cerrado brasileiro',
+      contexto: 'Pesquisa sobre manejo tradicional, conhecimento indígena e uso do fogo em ecossistemas do Cerrado.',
+      link: 'https://doi.org/10.37002/biodiversidadebrasileira.v9i1.926'
+    },
+    {
+      autor: 'Mônica Martins Melo e Carlos Hiroo Saito',
+      obra: 'Regime de queima das caçadas com uso do fogo realizadas pelos Xavante no Cerrado',
+      contexto: 'Estudo sobre práticas de manejo do fogo nas atividades de caça Xavante.',
+      link: 'https://doi.org/10.37002/biodiversidadebrasileira.v1i2.110'
+    },
+    {
+      autor: 'Antonio Carlos Diegues',
+      obra: 'O mito moderno da natureza intocada',
+      contexto: 'Referência para compreender as relações entre populações tradicionais, conservação ambiental e conhecimentos sobre a natureza.'
+    }
+  ]
+},
+
   {
     id: 'cobra',
     nome: 'Cobra',
