@@ -173,9 +173,15 @@ export function DetalheSonho() {
     sonhoRemoto && sonho && sonhoRemoto.id === sonho.id,
   )
 
-  // Carrega as curtidas do sonho publicado
+  const podeCurtir = Boolean(
+    sonho &&
+    sonho.visibilidade === 'publico' &&
+    /^\d+$/.test(sonho.id)
+  )
+
+  // Carrega as curtidas do sonho público
   useEffect(() => {
-    if (!ehSonhoRemoto || !sonhoRemoto) {
+    if (!podeCurtir || !sonho) {
       setTotalCurtidas(0)
       setCurtiu(false)
       setCarregandoCurtidas(false)
@@ -186,7 +192,7 @@ export function DetalheSonho() {
 
     setCarregandoCurtidas(true)
 
-    carregarCurtidasSupabase(sonhoRemoto.id, usuarioId)
+    carregarCurtidasSupabase(sonho.id, usuarioId)
       .then((resultado) => {
         if (!ativo) return
         setTotalCurtidas(resultado.total)
@@ -202,7 +208,7 @@ export function DetalheSonho() {
     return () => {
       ativo = false
     }
-  }, [ehSonhoRemoto, sonhoRemoto?.id, usuarioId])
+  }, [podeCurtir, sonho?.id, usuarioId])
 
   // Carrega comentários e interpretações
   useEffect(() => {
@@ -294,7 +300,7 @@ export function DetalheSonho() {
     .sort((a, b) => a.quando.localeCompare(b.quando))
 
   async function alternarCurtida() {
-    if (!usuarioId || !ehSonhoRemoto || alterandoCurtida) {
+    if (!usuarioId || !podeCurtir || alterandoCurtida) {
       if (!usuarioId) {
         alert('Entre na sua conta para curtir este sonho.')
       }
@@ -414,34 +420,34 @@ export function DetalheSonho() {
         <blockquote>{sonho.relato}</blockquote>
       </section>
 
-      {ehSonhoRemoto && (
-        <div style={{ margin: '18px 0 28px' }}>
-         <button
-  type="button"
-  onClick={alternarCurtida}
-  disabled={carregandoCurtidas || alterandoCurtida}
-  aria-pressed={curtiu}
-  aria-label={curtiu ? 'Retirar curtida' : 'Curtir sonho'}
-  style={{
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 5,
-    padding: '4px 0',
-    border: 'none',
-    background: 'transparent',
-    color: curtiu ? '#a34b50' : 'inherit',
-    fontSize: 13,
-    cursor: 'pointer',
-    opacity: alterandoCurtida ? 0.6 : 1,
-  }}
->
-  <span style={{ fontSize: 16 }}>
-    {curtiu ? '♥' : '♡'}
-  </span>
-  <span>
-    {carregandoCurtidas ? '…' : totalCurtidas}
-  </span>
-</button>
+      {podeCurtir && (
+        <div style={{ margin: '12px 0 24px' }}>
+          <button
+            type="button"
+            onClick={alternarCurtida}
+            disabled={carregandoCurtidas || alterandoCurtida}
+            aria-pressed={curtiu}
+            aria-label={curtiu ? 'Retirar curtida' : 'Curtir sonho'}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              padding: '4px 0',
+              border: 'none',
+              background: 'transparent',
+              color: curtiu ? '#a34b50' : 'inherit',
+              fontSize: 13,
+              cursor: 'pointer',
+              opacity: alterandoCurtida ? 0.6 : 1,
+            }}
+          >
+            <span style={{ fontSize: 16 }}>
+              {curtiu ? '♥' : '♡'}
+            </span>
+            <span>
+              {carregandoCurtidas ? '…' : totalCurtidas}
+            </span>
+          </button>
 
           {!usuarioId && !carregandoPerfil && (
             <p className="lista-vazia" style={{ marginTop: 8 }}>
