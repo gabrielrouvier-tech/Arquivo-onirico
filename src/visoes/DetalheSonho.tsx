@@ -413,56 +413,45 @@ export function DetalheSonho() {
         <h2>Relato original</h2>
         <blockquote>{sonho.relato}</blockquote>
       </section>
-<div style={{
-  padding: 10,
-  margin: '10px 0',
-  background: '#eee',
-  color: '#333',
-  fontSize: 12,
-}}>
-  <p>ID da página: {String(id)}</p>
-  <p>Sonho local: {sonhoLocal ? String(sonhoLocal.id) : 'Não encontrado'}</p>
-  <p>Sonho remoto: {sonhoRemoto ? String(sonhoRemoto.id) : 'Não carregado'}</p>
-  <p>Reconhecido como remoto: {String(ehSonhoRemoto)}</p>
-</div>
+
       {sonho.visibilidade === 'publico' && (
-        <div style={{ margin: '18px 0 28px' }}>
+        <div style={{ margin: '8px 0 18px' }}>
           <button
             type="button"
             onClick={alternarCurtida}
             disabled={carregandoCurtidas || alterandoCurtida}
             aria-pressed={curtiu}
             aria-label={curtiu ? 'Retirar curtida' : 'Curtir sonho'}
-            className="btn-fantasma"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 9,
-              border: '1px solid var(--cor-borda, #cfc6b8)',
-              borderRadius: 30,
-              padding: '9px 17px',
+              gap: 4,
+              padding: '2px 0',
+              border: 'none',
+              background: 'transparent',
+              color: curtiu ? '#a34b50' : 'inherit',
               cursor: 'pointer',
+              fontSize: 11,
               opacity: carregandoCurtidas || alterandoCurtida ? 0.6 : 1,
             }}
           >
             <span
               aria-hidden="true"
               style={{
-                fontSize: 21,
-                color: curtiu ? '#a34b50' : 'inherit',
+                fontSize: 14,
+                lineHeight: 1,
               }}
             >
               {curtiu ? '♥' : '♡'}
             </span>
+
             <span>
-              {carregandoCurtidas
-                ? 'Carregando...'
-                : `${totalCurtidas} ${totalCurtidas === 1 ? 'curtida' : 'curtidas'}`}
+              {carregandoCurtidas ? '…' : totalCurtidas}
             </span>
           </button>
 
           {!usuarioId && !carregandoPerfil && (
-            <p className="lista-vazia" style={{ marginTop: 8 }}>
+            <p className="lista-vazia" style={{ marginTop: 5 }}>
               Entre na sua conta para curtir este sonho.
             </p>
           )}
