@@ -425,7 +425,7 @@ export function DetalheSonho() {
   <p>Sonho remoto: {sonhoRemoto ? String(sonhoRemoto.id) : 'Não carregado'}</p>
   <p>Reconhecido como remoto: {String(ehSonhoRemoto)}</p>
 </div>
-      {ehSonhoRemoto && (
+      {sonho.visibilidade === 'publico' && (
         <div style={{ margin: '18px 0 28px' }}>
           <button
             type="button"
