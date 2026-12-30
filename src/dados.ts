@@ -1793,13 +1793,188 @@ export const SIMBOLOS: Simbolo[] = [
   ]
 },
 
-  {
-    id: 'cobra',
-    nome: 'Cobra',
-    dominio: 'terrestre',
-    significados: ['transformação', 'perigo', 'conhecimento'],
-    nota: 'Animal associado a diferentes histórias, cosmologias e tradições religiosas. Pode despertar medo, respeito, fascínio ou familiaridade. Sua espécie, comportamento, tamanho, cor e relação com o sonhador são mais importantes do que qualquer significado universal atribuído à serpente.'
-  },
+{
+  id: 'cobra',
+  nome: 'Cobra',
+  dominio: 'terrestre',
+
+  significados: [
+    'transformação',
+    'perigo',
+    'conhecimento',
+    'cura',
+    'proteção',
+    'mistério',
+    'força vital',
+    'renovação'
+  ],
+
+  nota: 'A cobra ocupa um lugar complexo no imaginário brasileiro. É um animal que desperta medo, respeito, fascínio e curiosidade, mas também aparece em narrativas míticas, cosmologias indígenas, tradições populares e religiões. A serpente pode ser ameaça, guardiã, força subterrânea, presença das águas ou agente de transformação. Sua espécie, comportamento, tamanho, cor, ambiente e relação com o sonhador são fundamentais para a investigação. Não existe um significado único para todas as cobras.',
+
+  matrizes: [
+    {
+      titulo: 'A serpente nas cosmologias indígenas',
+      contexto: 'Em diferentes povos indígenas das Américas, serpentes participam de narrativas sobre a origem do mundo, a organização das águas, a criação de paisagens e as relações entre humanos e seres não humanos. Essas narrativas não constituem uma mitologia única: cada povo possui seus próprios conhecimentos, personagens e modos de compreender esses seres.',
+      leitura: 'Uma cobra em um sonho pode convidar à investigação das relações entre território, natureza, ancestralidade e conhecimento. É importante observar se ela aparece como ameaça, protetora, criatura conhecida ou presença extraordinária. A interpretação deve respeitar a tradição específica quando houver uma referência cultural identificável.',
+      fonte: 'Claude Lévi-Strauss, Mitológicas: O cru e o cozido (1964), estudo comparativo de mitos indígenas das Américas.'
+    },
+    {
+      titulo: 'A Cobra Grande e os seres das águas',
+      contexto: 'No folclore amazônico, a Cobra Grande, também conhecida em narrativas regionais como Boiúna, aparece associada às profundezas dos rios, aos lagos, às noites e a acontecimentos extraordinários. Suas versões variam entre comunidades e regiões.',
+      leitura: 'Quando a cobra aparece ligada à água, pode ser interessante investigar a relação entre o animal e o ambiente aquático. Ela pode representar uma presença desconhecida nas profundezas, uma força que ultrapassa o controle humano ou um encontro com algo que habita os limites entre o visível e o invisível.',
+      fonte: 'Luís da Câmara Cascudo, Dicionário do Folclore Brasileiro (1954), verbetes sobre Cobra Grande e Boiúna.'
+    },
+    {
+      titulo: 'A troca de pele e a renovação',
+      contexto: 'A muda de pele é uma característica biológica das serpentes. Por ser um processo visível de renovação da cobertura corporal, tornou-se também uma imagem recorrente em diferentes sistemas simbólicos e interpretações culturais.',
+      leitura: 'Uma cobra trocando de pele pode suscitar questões sobre mudanças de identidade, encerramento de ciclos, amadurecimento e abandono de antigas formas de viver. A imagem não determina que uma transformação esteja acontecendo: é importante relacioná-la ao momento de vida e às emoções do sonhador.',
+      fonte: 'Estudos de zoologia e história comparada das representações simbólicas da serpente.'
+    },
+    {
+      titulo: 'Veneno, cura e conhecimento',
+      contexto: 'O veneno de algumas serpentes é uma substância biologicamente perigosa, mas também constitui objeto de pesquisa científica. Componentes de venenos são estudados por suas propriedades e aplicações biomédicas. Essa ambivalência entre perigo e conhecimento atravessa a relação humana com esses animais.',
+      leitura: 'Uma cobra venenosa pode despertar questões sobre vulnerabilidade, limites, confiança e percepção de risco. Em outra situação, pode representar fascínio por conhecimentos difíceis ou por aquilo que exige cuidado. A presença do veneno não deve ser interpretada automaticamente como maldade, traição ou doença.',
+      fonte: 'Instituto Butantan, materiais científicos e educativos sobre serpentes, venenos e produção de soros antiofídicos.'
+    },
+    {
+      titulo: 'A serpente nas tradições religiosas e populares',
+      contexto: 'A serpente possui sentidos diferentes em tradições religiosas e narrativas populares. Pode aparecer como criatura associada ao perigo, à sabedoria, à tentação, à proteção ou à força espiritual. Essas associações dependem dos contextos históricos e religiosos e não devem ser misturadas como se fossem uma única tradição.',
+      leitura: 'É importante perguntar ao sonhador quais referências culturais e religiosas fazem parte de sua vida. Uma cobra pode evocar uma história de infância, uma experiência religiosa, um ensinamento familiar ou uma memória concreta. O significado pessoal não precisa coincidir com interpretações tradicionais.',
+      fonte: 'Luís da Câmara Cascudo, Dicionário do Folclore Brasileiro (1954); Claude Lévi-Strauss, Mitológicas (1964–1971).'
+    }
+  ],
+
+  perspectivas: [
+    {
+      abordagem: 'Biológica e ecológica',
+      texto: 'A cobra é um animal com características e comportamentos específicos. Identificar a espécie, o ambiente e a ação observada pode ser mais esclarecedor do que partir de uma interpretação simbólica pronta. A serpente pode estar relacionada a uma experiência real com a natureza.'
+    },
+    {
+      abordagem: 'Cultural e antropológica',
+      texto: 'As serpentes aparecem em narrativas de diferentes povos e comunidades. É necessário reconhecer a diversidade dessas tradições, evitando atribuir a todos os povos indígenas, afro-brasileiros ou populações rurais uma mesma interpretação.'
+    },
+    {
+      abordagem: 'Pessoal e autobiográfica',
+      texto: 'A experiência individual com cobras é decisiva. Para alguém que trabalha com esses animais, a cobra pode despertar familiaridade; para alguém que sofreu uma picada ou possui medo intenso, pode trazer lembranças de perigo e vulnerabilidade.'
+    },
+    {
+      abordagem: 'Onírica e experiencial',
+      texto: 'A cobra pode ser observada como personagem do sonho, com intenção, movimento e comportamento próprios. Vale investigar se ela persegue, observa, protege, foge, ataca, conversa ou simplesmente atravessa a cena.'
+    }
+  ],
+
+  polaridades: [
+    'ameaça e proteção',
+    'medo e fascínio',
+    'veneno e conhecimento',
+    'ocultamento e revelação',
+    'imobilidade e movimento',
+    'renovação e permanência',
+    'instinto e consciência'
+  ],
+
+  anatomia: [
+    {
+      elemento: 'Pele',
+      descricao: 'A pele e sua troca periódica podem despertar associações com renovação, mudança de aparência, desprendimento e transformação.'
+    },
+    {
+      elemento: 'Olhos',
+      descricao: 'O olhar da serpente pode marcar a experiência do encontro. Observe se existe contato visual, sensação de vigilância, hipnose, reconhecimento ou indiferença.'
+    },
+    {
+      elemento: 'Língua',
+      descricao: 'A língua bifurcada participa da percepção química do ambiente. Na imagem onírica, pode chamar atenção para a percepção, a investigação e o reconhecimento de sinais.'
+    },
+    {
+      elemento: 'Veneno',
+      descricao: 'Quando presente, o veneno pode representar perigo concreto ou percebido, vulnerabilidade e consequências de um contato. Nem todas as serpentes são peçonhentas.'
+    },
+    {
+      elemento: 'Movimento',
+      descricao: 'O rastejar, o bote, o enrolar-se e o deslocamento silencioso são movimentos distintos. Cada um produz uma relação diferente entre a serpente, o ambiente e o sonhador.'
+    }
+  ],
+
+  investigacoes: [
+    {
+      pergunta: 'Que sensação a cobra despertava em você?',
+      orientacao: 'Observe se havia medo, respeito, curiosidade, repulsa, tranquilidade, fascínio ou reconhecimento.'
+    },
+    {
+      pergunta: 'Você reconhecia a espécie, a cor ou o tamanho?',
+      orientacao: 'Detalhes visuais podem ajudar a relacionar a imagem a uma experiência concreta, lembrança ou referência cultural.'
+    },
+    {
+      pergunta: 'O que a cobra estava fazendo?',
+      orientacao: 'Diferencie uma cobra que atacava de uma que apenas passava, observava, dormia, fugia ou permanecia imóvel.'
+    },
+    {
+      pergunta: 'Onde ela apareceu?',
+      orientacao: 'Observe se estava na mata, na água, dentro de casa, no quintal, na estrada, em uma árvore ou em outro ambiente.'
+    },
+    {
+      pergunta: 'Qual era sua relação com ela?',
+      orientacao: 'Você tentava fugir, capturá-la, alimentá-la, protegê-la ou apenas observava sua presença?'
+    },
+    {
+      pergunta: 'A cobra lembrava alguma história, pessoa ou tradição?',
+      orientacao: 'Investigue referências familiares, religiosas, culturais e experiências pessoais sem presumir que uma delas seja a resposta.'
+    }
+  ],
+
+  relacoes: [
+    {
+      simboloId: 'mar',
+      natureza: 'serpente e profundidade',
+      descricao: 'A relação entre a serpente e as águas pode evocar narrativas sobre criaturas aquáticas, forças desconhecidas e seres que habitam as profundezas.'
+    },
+    {
+      simboloId: 'rio',
+      natureza: 'serpente e correnteza',
+      descricao: 'Rios e serpentes aparecem juntos em diversas narrativas populares e míticas. A relação pode envolver território, movimento das águas e mistério.'
+    },
+    {
+      simboloId: 'floresta',
+      natureza: 'serpente e território',
+      descricao: 'A floresta é ambiente de vida para muitas serpentes. A associação pode trazer questões sobre natureza, sobrevivência, camuflagem e convivência entre espécies.'
+    },
+    {
+      simboloId: 'arvore',
+      natureza: 'serpente e altura',
+      descricao: 'A presença da cobra em uma árvore modifica sua relação com o espaço: ela pode estar escondida, em repouso, em deslocamento ou à espreita.'
+    },
+    {
+      simboloId: 'fogo',
+      natureza: 'serpente e transformação',
+      descricao: 'O encontro entre cobra e fogo pode reunir imagens de ameaça, calor, destruição, mudança e sobrevivência. A relação depende do que acontece na cena.'
+    }
+  ],
+
+  referencias: [
+    {
+      autor: 'Luís da Câmara Cascudo',
+      obra: 'Dicionário do Folclore Brasileiro',
+      contexto: 'Referência para o estudo de narrativas populares brasileiras, incluindo a Cobra Grande e a Boiúna.'
+    },
+    {
+      autor: 'Claude Lévi-Strauss',
+      obra: 'Mitológicas: O cru e o cozido',
+      contexto: 'Estudo comparativo de mitos indígenas das Américas e de suas relações com natureza, cultura e transformações.'
+    },
+    {
+      autor: 'Claude Lévi-Strauss',
+      obra: 'Mitológicas: Do mel às cinzas',
+      contexto: 'Continuação da investigação das relações entre narrativas míticas e elementos do mundo natural.'
+    },
+    {
+      autor: 'Instituto Butantan',
+      obra: 'Materiais científicos e educativos sobre serpentes',
+      contexto: 'Referência para informações biológicas sobre espécies, comportamento, venenos e conservação.'
+    }
+  ]
+}
+
   {
     id: 'cavalo',
     nome: 'Cavalo',
