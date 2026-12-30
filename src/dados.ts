@@ -1973,7 +1973,8 @@ export const SIMBOLOS: Simbolo[] = [
       contexto: 'Referência para informações biológicas sobre espécies, comportamento, venenos e conservação.'
     }
   ]
-}
+},
+
 
   {
     id: 'cavalo',
